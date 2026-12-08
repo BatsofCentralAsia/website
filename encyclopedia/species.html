@@ -10,6 +10,16 @@
   <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
   <script>document.documentElement.classList.add('js')</script>
   <script src="../js/site.js" defer></script>
+  <style>
+    .country-tags li.redbook-country, .redbook-key {
+      color: #ffd0cb;
+      background-color: #63353d;
+      border: 1px solid #de8a88;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .redbook-key { display: inline-block; padding: 1px 6px; font-size: .8em; }
+  </style>
 </head>
 <body>
   <header class="site-header" id="site-header"></header>
@@ -36,16 +46,17 @@
           <div class="chips" role="group" aria-label="Страна"><button class="chip" type="button" data-catalog-group="country" data-catalog-value="" aria-pressed="true">Все страны</button> <button class="chip" type="button" data-catalog-group="country" data-catalog-value="UZ" aria-pressed="false">Узбекистан</button> <button class="chip" type="button" data-catalog-group="country" data-catalog-value="KZ" aria-pressed="false">Казахстан</button> <button class="chip" type="button" data-catalog-group="country" data-catalog-value="KG" aria-pressed="false">Кыргызстан</button> <button class="chip" type="button" data-catalog-group="country" data-catalog-value="TJ" aria-pressed="false">Таджикистан</button> <button class="chip" type="button" data-catalog-group="country" data-catalog-value="TM" aria-pressed="false">Туркменистан</button></div>
         </div>
         <div class="filter-row">
-          <div class="chips" role="group" aria-label="Охранный статус"><button class="chip" type="button" data-catalog-group="status" data-catalog-value="" aria-pressed="true">Все виды</button> <button class="chip" type="button" data-catalog-group="status" data-catalog-value="in" aria-pressed="false">В Красной книге</button> <button class="chip" type="button" data-catalog-group="status" data-catalog-value="out" aria-pressed="false">Не включены</button></div>
+          <div class="chips" role="group" aria-label="Охранный статус"><button class="chip" type="button" data-catalog-group="status" data-catalog-value="" aria-pressed="true">Все виды</button> <button class="chip" type="button" data-catalog-group="status" data-catalog-value="in" aria-pressed="false">В Красной книге</button> <button class="chip" type="button" data-catalog-group="status" data-catalog-value="out" aria-pressed="false">Нет сведений в каталоге</button></div>
           <div class="chips" role="group" aria-label="Риск столкновения с ветряками"><span class="chips__label">Ветряки:</span> <button class="chip" type="button" data-catalog-group="wind" data-catalog-value="" aria-pressed="true">Любой риск</button> <button class="chip" type="button" data-catalog-group="wind" data-catalog-value="high" aria-pressed="false">Высокий</button> <button class="chip" type="button" data-catalog-group="wind" data-catalog-value="medium" aria-pressed="false">Средний</button> <button class="chip" type="button" data-catalog-group="wind" data-catalog-value="low" aria-pressed="false">Низкий</button></div>
           <p class="catalog-count" aria-live="polite"></p>
         </div>
       </div>
 
+      <p class="note"><span class="redbook-key" aria-hidden="true">KZ</span> Красная метка страны означает запись в её Красной книге. Подробности — на странице вида.</p>
       <div class="species-grid">
         <article class="species-card" data-countries="UZ KZ KG TJ TM" data-redbook="?" data-wind="unknown" data-search="Большой подковонос Rhinolophus ferrumequinum">
           <div class="species-avatar" style="--c: #eee6d0"><img src="../images/bat.svg" alt=""></div>
-          
+
           <span class="status-badge">IUCN: LC</span>
           <p class="species-card__latin">Rhinolophus ferrumequinum</p>
           <h2 class="species-card__name"><a href="1-rhinolophus-ferrumequinum.html">Большой подковонос</a></h2>
@@ -55,32 +66,34 @@
             <span class="species-card__more" aria-hidden="true"></span>
           </div>
         </article>
-        <article class="species-card" data-countries="UZ KZ KG TJ TM" data-redbook="?" data-wind="unknown" data-search="Бухарский подковонос Rhinolophus bocharicus">
+        <article class="species-card" data-countries="UZ KZ KG TJ TM" data-redbook="TJ" data-wind="unknown" data-search="Бухарский подковонос Rhinolophus bocharicus">
           <div class="species-avatar" style="--c: #e6e4ef"><img src="../images/bat.svg" alt=""></div>
           <span class="status-badge">IUCN: LC</span>
           <p class="species-card__latin">Rhinolophus bocharicus</p>
           <h2 class="species-card__name"><a href="2-rhinolophus-bocharicus.html">Бухарский подковонос</a></h2>
           <p class="species-card__desc">Подковонос, распространённый в Центральной Азии и соседних регионах.</p>
+
           <div class="species-card__foot">
-            <ul class="country-tags"><li title="Узбекистан">UZ</li><li title="Казахстан">KZ</li><li title="Кыргызстан">KG</li><li title="Таджикистан">TJ</li><li title="Туркменистан">TM</li></ul>
+            <ul class="country-tags"><li title="Узбекистан">UZ</li><li title="Казахстан">KZ</li><li title="Кыргызстан">KG</li><li class="redbook-country" title="Таджикистан — запись в Красной книге"><span aria-hidden="true">TJ</span><span class="visually-hidden">Таджикистан — запись в Красной книге</span></li><li title="Туркменистан">TM</li></ul>
             <span class="species-card__more" aria-hidden="true"></span>
           </div>
         </article>
-        <article class="species-card" data-countries="UZ KZ KG TJ TM" data-redbook="?" data-wind="unknown" data-search="Малый подковонос Rhinolophus hipposideros">
+        <article class="species-card" data-countries="UZ KZ KG TJ TM" data-redbook="UZ TJ" data-wind="unknown" data-search="Малый подковонос Rhinolophus hipposideros">
           <div class="species-avatar" style="--c: #f1ddd6"><img src="../images/bat.svg" alt=""></div>
-          
+
           <span class="status-badge">IUCN: LC</span>
           <p class="species-card__latin">Rhinolophus hipposideros</p>
           <h2 class="species-card__name"><a href="3-rhinolophus-hipposideros.html">Малый подковонос</a></h2>
           <p class="species-card__desc">Представитель семейства подковоносых с обширным ареалом, включающим Центральную Азию.</p>
+
           <div class="species-card__foot">
-            <ul class="country-tags"><li title="Узбекистан">UZ</li><li title="Казахстан">KZ</li><li title="Кыргызстан">KG</li><li title="Таджикистан">TJ</li><li title="Туркменистан">TM</li></ul>
+            <ul class="country-tags"><li class="redbook-country" title="Узбекистан — запись в Красной книге"><span aria-hidden="true">UZ</span><span class="visually-hidden">Узбекистан — запись в Красной книге</span></li><li title="Казахстан">KZ</li><li title="Кыргызстан">KG</li><li class="redbook-country" title="Таджикистан — запись в Красной книге"><span aria-hidden="true">TJ</span><span class="visually-hidden">Таджикистан — запись в Красной книге</span></li><li title="Туркменистан">TM</li></ul>
             <span class="species-card__more" aria-hidden="true"></span>
           </div>
         </article>
         <article class="species-card" data-countries="UZ KG TJ" data-redbook="?" data-wind="unknown" data-search="Кыргызский подковонос Rhinolophus kirghisorum">
           <div class="species-avatar" style="--c: #f1ddd6"><img src="../images/bat.svg" alt=""></div>
-          
+
           <span class="status-badge">IUCN: NE</span>
           <p class="species-card__latin">Rhinolophus kirghisorum</p>
           <h2 class="species-card__name"><a href="4-rhinolophus-kirghisorum.html">Кыргызский подковонос</a></h2>
@@ -90,33 +103,35 @@
             <span class="species-card__more" aria-hidden="true"></span>
           </div>
         </article>
-        <article class="species-card" data-countries="TM" data-redbook="?" data-wind="unknown" data-search="Средиземноморский подковонос Rhinolophus blasii">
+        <article class="species-card" data-countries="TM" data-redbook="TM" data-wind="unknown" data-search="Средиземноморский подковонос Rhinolophus blasii">
           <div class="species-avatar" style="--c: #f1ddd6"><img src="../images/bat.svg" alt=""></div>
-          
+
           <span class="status-badge">IUCN: LC</span>
           <p class="species-card__latin">Rhinolophus blasii</p>
           <h2 class="species-card__name"><a href="5-rhinolophus-blasii.html">Средиземноморский подковонос</a></h2>
           <p class="species-card__desc">Известен также как подковонос Блазиуса. В качестве убежищ использует преимущественно пещеры.</p>
+
           <div class="species-card__foot">
-            <ul class="country-tags"><li title="Туркменистан">TM</li></ul>
+            <ul class="country-tags"><li class="redbook-country" title="Туркменистан — запись в Красной книге"><span aria-hidden="true">TM</span><span class="visually-hidden">Туркменистан — запись в Красной книге</span></li></ul>
             <span class="species-card__more" aria-hidden="true"></span>
           </div>
         </article>
-        <article class="species-card" data-countries="" data-redbook="?" data-wind="unknown" data-search="Южный подковонос Rhinolophus euryale">
+        <article class="species-card" data-countries="TM" data-redbook="TM" data-wind="unknown" data-search="Южный подковонос Rhinolophus euryale">
           <div class="species-avatar" style="--c: #f1ddd6"><img src="../images/bat.svg" alt=""></div>
-          
+
           <span class="status-badge">IUCN: NT</span>
           <p class="species-card__latin">Rhinolophus euryale</p>
           <h2 class="species-card__name"><a href="6-rhinolophus-euryale.html">Южный подковонос</a></h2>
           <p class="species-card__desc">Подковонос, распространённый преимущественно в Средиземноморье и прилегающих областях.</p>
+
           <div class="species-card__foot">
-            <ul class="country-tags"><li title="Туркменистан">TM</li></ul>
+            <ul class="country-tags"><li class="redbook-country" title="Туркменистан — запись в Красной книге"><span aria-hidden="true">TM</span><span class="visually-hidden">Туркменистан — запись в Красной книге</span></li></ul>
             <span class="species-card__more" aria-hidden="true"></span>
           </div>
         </article>
         <article class="species-card" data-countries="UZ KZ KG TJ TM" data-redbook="?" data-wind="unknown" data-search="Остроухая ночница Myotis blythii">
           <div class="species-avatar" style="--c: #e3ead8"><img src="../images/MBLY.JPG" alt=""></div>
-          
+
           <span class="status-badge">IUCN: LC</span>
           <p class="species-card__latin">Myotis blythii</p>
           <h2 class="species-card__name"><a href="7-myotis-blythii.html">Остроухая ночница</a></h2>
@@ -126,21 +141,22 @@
             <span class="species-card__more" aria-hidden="true"></span>
           </div>
         </article>
-        <article class="species-card" data-countries="UZ TJ" data-redbook="?" data-wind="unknown" data-search="Бухарская ночница Myotis bucharensis">
+        <article class="species-card" data-countries="UZ TJ" data-redbook="UZ" data-wind="unknown" data-search="Бухарская ночница Myotis bucharensis">
           <div class="species-avatar" style="--c: #e3ead8"><img src="../images/bat.svg" alt=""></div>
-          
+
           <span class="status-badge">IUCN: DD</span>
           <p class="species-card__latin">Myotis bucharensis</p>
           <h2 class="species-card__name"><a href="8-myotis-bucharensis.html">Бухарская ночница</a></h2>
           <p class="species-card__desc">Малоизученная ночница Центральной Азии. Для оценки риска исчезновения пока недостаточно данных.</p>
+
           <div class="species-card__foot">
-            <ul class="country-tags"><li title="Узбекистан">UZ</li><li title="Таджикистан">TJ</li></ul>
+            <ul class="country-tags"><li class="redbook-country" title="Узбекистан — запись в Красной книге"><span aria-hidden="true">UZ</span><span class="visually-hidden">Узбекистан — запись в Красной книге</span></li><li title="Таджикистан">TJ</li></ul>
             <span class="species-card__more" aria-hidden="true"></span>
           </div>
         </article>
         <article class="species-card" data-countries="" data-redbook="?" data-wind="unknown" data-search="Длиннопалая ночница Myotis capaccinii">
           <div class="species-avatar" style="--c: #e3ead8"><img src="../images/bat.svg" alt=""></div>
-          
+
           <span class="status-badge">IUCN: VU</span>
           <p class="species-card__latin">Myotis capaccinii</p>
           <h2 class="species-card__name"><a href="9-myotis-capaccinii.html">Длиннопалая ночница</a></h2>
@@ -150,33 +166,35 @@
             <span class="species-card__more" aria-hidden="true"></span>
           </div>
         </article>
-        <article class="species-card" data-countries="TM" data-redbook="?" data-wind="unknown" data-search="Чулийская ночница Myotis tschuliensis">
+        <article class="species-card" data-countries="TM" data-redbook="TM" data-wind="unknown" data-search="Чулийская ночница Myotis tschuliensis">
           <div class="species-avatar" style="--c: #e3ead8"><img src="../images/bat.svg" alt=""></div>
-          
+
           <span class="status-badge">IUCN: NE</span>
           <p class="species-card__latin">Myotis tschuliensis</p>
           <h2 class="species-card__name"><a href="10-myotis-tschuliensis.html">Чулийская ночница</a></h2>
           <p class="species-card__desc">Вид из группы ночницы Наттерера. Первоначально описан из Копетдага как Myotis nattereri tschuliensis.</p>
+
           <div class="species-card__foot">
-            <ul class="country-tags"><li title="Туркменистан">TM</li></ul>
+            <ul class="country-tags"><li class="redbook-country" title="Туркменистан — запись в Красной книге"><span aria-hidden="true">TM</span><span class="visually-hidden">Туркменистан — запись в Красной книге</span></li></ul>
             <span class="species-card__more" aria-hidden="true"></span>
           </div>
         </article>
-        <article class="species-card" data-countries="UZ KZ KG TJ TM" data-redbook="?" data-wind="unknown" data-search="Трёхцветная ночница Myotis emarginatus">
+        <article class="species-card" data-countries="UZ KZ KG TJ TM" data-redbook="TJ" data-wind="unknown" data-search="Трёхцветная ночница Myotis emarginatus">
           <div class="species-avatar" style="--c: #e3ead8"><img src="../images/MEMA.JPG" alt=""></div>
-          
+
           <span class="status-badge">IUCN: LC</span>
           <p class="species-card__latin">Myotis emarginatus</p>
           <h2 class="species-card__name"><a href="11-myotis-emarginatus.html">Трёхцветная ночница</a></h2>
           <p class="species-card__desc">Представитель рода ночниц, ареал которого охватывает часть Европы, Северной Африки и Азии.</p>
+
           <div class="species-card__foot">
-            <ul class="country-tags"><li title="Узбекистан">UZ</li><li title="Казахстан">KZ</li><li title="Кыргызстан">KG</li><li title="Таджикистан">TJ</li><li title="Туркменистан">TM</li></ul>
+            <ul class="country-tags"><li title="Узбекистан">UZ</li><li title="Казахстан">KZ</li><li title="Кыргызстан">KG</li><li class="redbook-country" title="Таджикистан — запись в Красной книге"><span aria-hidden="true">TJ</span><span class="visually-hidden">Таджикистан — запись в Красной книге</span></li><li title="Туркменистан">TM</li></ul>
             <span class="species-card__more" aria-hidden="true"></span>
           </div>
         </article>
         <article class="species-card" data-countries="UZ KZ KG TJ TM" data-redbook="?" data-wind="unknown" data-search="Степная ночница Myotis davidii Myotis aurascens ночница Давида">
           <div class="species-avatar" style="--c: #e3ead8"><img src="../images/bat.svg" alt=""></div>
-          
+
           <span class="status-badge">IUCN: LC</span>
           <p class="species-card__latin">Myotis davidii</p>
           <h2 class="species-card__name"><a href="12-myotis-davidii.html">Степная ночница</a></h2>
@@ -186,21 +204,22 @@
             <span class="species-card__more" aria-hidden="true"></span>
           </div>
         </article>
-        <article class="species-card" data-countries="UZ KZ KG TJ TM" data-redbook="?" data-wind="unknown" data-search="Горный кожан Hypsugo savii">
+        <article class="species-card" data-countries="UZ KZ KG TJ TM" data-redbook="TJ" data-wind="unknown" data-search="Горный кожан Hypsugo savii">
           <div class="species-avatar" style="--c: #eee6d0"><img src="../images/bat.svg" alt=""></div>
-          
+
           <span class="status-badge">IUCN: LC</span>
           <p class="species-card__latin">Hypsugo savii</p>
           <h2 class="species-card__name"><a href="13-hypsugo-savii.html">Кожановидный нетопырь</a></h2>
           <p class="species-card__desc"></p>
+
           <div class="species-card__foot">
-            <ul class="country-tags"><li title="Узбекистан">UZ</li><li title="Казахстан">KZ</li><li title="Кыргызстан">KG</li><li title="Таджикистан">TJ</li><li title="Туркменистан">TM</li></ul>
+            <ul class="country-tags"><li title="Узбекистан">UZ</li><li title="Казахстан">KZ</li><li title="Кыргызстан">KG</li><li class="redbook-country" title="Таджикистан — запись в Красной книге"><span aria-hidden="true">TJ</span><span class="visually-hidden">Таджикистан — запись в Красной книге</span></li><li title="Туркменистан">TM</li></ul>
             <span class="species-card__more" aria-hidden="true"></span>
           </div>
         </article>
         <article class="species-card" data-countries="" data-redbook="?" data-wind="unknown" data-search="Кожан Штуббе Hypsugo stubbei">
           <div class="species-avatar" style="--c: #eee6d0"><img src="../images/bat.svg" alt=""></div>
-          
+
           <span class="status-badge">IUCN: NE</span>
           <p class="species-card__latin">Hypsugo stubbei</p>
           <h2 class="species-card__name"><a href="14-hypsugo-stubbei.html">Кожан Штуббе</a></h2>
@@ -210,47 +229,51 @@
             <span class="species-card__more" aria-hidden="true"></span>
           </div>
         </article>
-        <article class="species-card" data-countries="UZ KZ KG TJ TM" data-redbook="?" data-wind="unknown" data-search="Поздний кожан Cnephaeus serotinus Eptesicus serotinus">
+        <article class="species-card" data-countries="UZ KZ KG TJ TM" data-redbook="TJ" data-wind="unknown" data-search="Поздний кожан Cnephaeus serotinus Eptesicus serotinus">
           <div class="species-avatar" style="--c: #eee6d0"><img src="../images/CSER.JPG" alt=""></div>
           <span class="status-badge">IUCN: LC</span>
           <p class="species-card__latin">Cnephaeus serotinus</p>
           <h2 class="species-card__name"><a href="15-cnephaeus-serotinus.html">Поздний кожан</a></h2>
           <p class="species-card__desc">Широко распространённый евразийский кожан. В современной систематике отнесён к роду Cnephaeus; прежнее сочетание — Eptesicus serotinus.</p>
+
           <div class="species-card__foot">
-            <ul class="country-tags"><li title="Узбекистан">UZ</li><li title="Казахстан">KZ</li><li title="Кыргызстан">KG</li><li title="Таджикистан">TJ</li><li title="Туркменистан">TM</li></ul>
+            <ul class="country-tags"><li title="Узбекистан">UZ</li><li title="Казахстан">KZ</li><li title="Кыргызстан">KG</li><li class="redbook-country" title="Таджикистан — запись в Красной книге"><span aria-hidden="true">TJ</span><span class="visually-hidden">Таджикистан — запись в Красной книге</span></li><li title="Туркменистан">TM</li></ul>
             <span class="species-card__more" aria-hidden="true"></span>
           </div>
         </article>
-        <article class="species-card" data-countries="UZ KZ KG TJ TM" data-redbook="?" data-wind="unknown" data-search="Кожан Огнева Cnephaeus ognevi Eptesicus ognevi">
+        <article class="species-card" data-countries="UZ KZ KG TJ TM" data-redbook="TJ" data-wind="unknown" data-search="Кожан Огнева Cnephaeus ognevi Eptesicus ognevi">
           <div class="species-avatar" style="--c: #eee6d0"><img src="../images/COGN.JPG" alt=""></div>
           <span class="status-badge">IUCN: LC</span>
           <p class="species-card__latin">Cnephaeus ognevi</p>
           <h2 class="species-card__name"><a href="16-cnephaeus-ognevi.html">Кожан Огнева</a></h2>
           <p class="species-card__desc">Кожан, распространённый в Центральной Азии и соседних регионах. Ранее его включали в состав кожана Ботта; встречается также название Eptesicus ognevi.</p>
+
           <div class="species-card__foot">
-            <ul class="country-tags"><li title="Узбекистан">UZ</li><li title="Казахстан">KZ</li><li title="Кыргызстан">KG</li><li title="Таджикистан">TJ</li><li title="Туркменистан">TM</li></ul>
+            <ul class="country-tags"><li title="Узбекистан">UZ</li><li title="Казахстан">KZ</li><li title="Кыргызстан">KG</li><li class="redbook-country" title="Таджикистан — запись в Красной книге"><span aria-hidden="true">TJ</span><span class="visually-hidden">Таджикистан — запись в Красной книге</span></li><li title="Туркменистан">TM</li></ul>
             <span class="species-card__more" aria-hidden="true"></span>
           </div>
         </article>
-        <article class="species-card" data-countries="KZ KG TJ" data-redbook="?" data-wind="unknown" data-search="Гобийский кожанок Cnephaeus gobiensis Eptesicus gobiensis">
+        <article class="species-card" data-countries="KZ KG TJ" data-redbook="KZ" data-wind="unknown" data-search="Гобийский кожанок Cnephaeus gobiensis Eptesicus gobiensis">
           <div class="species-avatar" style="--c: #eee6d0"><img src="../images/bat.svg" alt=""></div>
           <span class="status-badge">IUCN: LC</span>
           <p class="species-card__latin">Cnephaeus gobiensis</p>
           <h2 class="species-card__name"><a href="17-cnephaeus-gobiensis.html">Гобийский кожанок</a></h2>
           <p class="species-card__desc">Азиатский представитель кожанов, известный также как Eptesicus gobiensis. В трактовке MDD включает форму bobrinskoi.</p>
+
           <div class="species-card__foot">
-            <ul class="country-tags"><li title="Казахстан">KZ</li><li title="Кыргызстан">KG</li><li title="Таджикистан">TJ</li></ul>
+            <ul class="country-tags"><li class="redbook-country" title="Казахстан — запись в Красной книге"><span aria-hidden="true">KZ</span><span class="visually-hidden">Казахстан — запись в Красной книге</span></li><li title="Кыргызстан">KG</li><li title="Таджикистан">TJ</li></ul>
             <span class="species-card__more" aria-hidden="true"></span>
           </div>
         </article>
-        <article class="species-card" data-countries="UZ KZ KG TJ TM" data-redbook="?" data-wind="unknown" data-search="Двухцветный кожан Vespertilio murinus">
+        <article class="species-card" data-countries="UZ KZ KG TJ TM" data-redbook="TJ" data-wind="unknown" data-search="Двухцветный кожан Vespertilio murinus">
           <div class="species-avatar" style="--c: #eee6d0"><img src="../images/VMUR.JPG" alt=""></div>
           <span class="status-badge">IUCN: LC</span>
           <p class="species-card__latin">Vespertilio murinus</p>
           <h2 class="species-card__name"><a href="18-vespertilio-murinus.html">Двухцветный кожан</a></h2>
           <p class="species-card__desc">Светлые кончики волос придают спине серебристый оттенок. Использует в том числе убежища в зданиях и способен к дальним сезонным перемещениям.</p>
+
           <div class="species-card__foot">
-            <ul class="country-tags"><li title="Узбекистан">UZ</li><li title="Казахстан">KZ</li><li title="Кыргызстан">KG</li><li title="Таджикистан">TJ</li><li title="Туркменистан">TM</li></ul>
+            <ul class="country-tags"><li title="Узбекистан">UZ</li><li title="Казахстан">KZ</li><li title="Кыргызстан">KG</li><li class="redbook-country" title="Таджикистан — запись в Красной книге"><span aria-hidden="true">TJ</span><span class="visually-hidden">Таджикистан — запись в Красной книге</span></li><li title="Туркменистан">TM</li></ul>
             <span class="species-card__more" aria-hidden="true"></span>
           </div>
         </article>
@@ -287,14 +310,15 @@
             <span class="species-card__more" aria-hidden="true"></span>
           </div>
         </article>
-        <article class="species-card" data-countries="UZ KZ KG TJ TM" data-redbook="?" data-wind="unknown" data-search="Рыжая вечерница Nyctalus noctula">
+        <article class="species-card" data-countries="UZ KZ KG TJ TM" data-redbook="TJ" data-wind="unknown" data-search="Рыжая вечерница Nyctalus noctula">
           <div class="species-avatar" style="--c: #eee6d0"><img src="../images/bat.svg" alt=""></div>
           <span class="status-badge">IUCN: LC</span>
           <p class="species-card__latin">Nyctalus noctula</p>
           <h2 class="species-card__name"><a href="22-nyctalus-noctula.html">Рыжая вечерница</a></h2>
           <p class="species-card__desc">Вечерница с рыжевато-коричневой шерстью и быстрым полётом. Использует дупла деревьев, а также убежища в зданиях.</p>
+
           <div class="species-card__foot">
-            <ul class="country-tags"><li title="Узбекистан">UZ</li><li title="Казахстан">KZ</li><li title="Кыргызстан">KG</li><li title="Таджикистан">TJ</li><li title="Туркменистан">TM</li></ul>
+            <ul class="country-tags"><li title="Узбекистан">UZ</li><li title="Казахстан">KZ</li><li title="Кыргызстан">KG</li><li class="redbook-country" title="Таджикистан — запись в Красной книге"><span aria-hidden="true">TJ</span><span class="visually-hidden">Таджикистан — запись в Красной книге</span></li><li title="Туркменистан">TM</li></ul>
             <span class="species-card__more" aria-hidden="true"></span>
           </div>
         </article>
@@ -309,36 +333,39 @@
             <span class="species-card__more" aria-hidden="true"></span>
           </div>
         </article>
-        <article class="species-card" data-countries="UZ KG TJ TM" data-redbook="?" data-wind="unknown" data-search="Каспийская широкоушка Barbastella caspica азиатская широкоушка">
+        <article class="species-card" data-countries="UZ KG TJ TM KZ" data-redbook="TJ KZ TM" data-wind="unknown" data-search="Каспийская широкоушка Barbastella caspica азиатская широкоушка">
           <div class="species-avatar" style="--c: #eee6d0"><img src="../images/bat.svg" alt=""></div>
           <span class="status-badge">IUCN: NE</span>
           <p class="species-card__latin">Barbastella caspica</p>
           <h2 class="species-card__name"><a href="24-barbastella-caspica.html">Каспийская широкоушка</a></h2>
           <p class="species-card__desc">Известна также как азиатская широкоушка. Самостоятельность вида обоснована морфологическими и генетическими данными; в старой литературе использовалась более широкая трактовка Barbastella leucomelas.</p>
+
           <div class="species-card__foot">
-            <ul class="country-tags"><li title="Узбекистан">UZ</li><li title="Кыргызстан">KG</li><li title="Таджикистан">TJ</li><li title="Туркменистан">TM</li></ul>
+            <ul class="country-tags"><li title="Узбекистан">UZ</li><li title="Кыргызстан">KG</li><li class="redbook-country" title="Таджикистан — запись в Красной книге"><span aria-hidden="true">TJ</span><span class="visually-hidden">Таджикистан — запись в Красной книге</span></li><li class="redbook-country" title="Туркменистан — запись в Красной книге"><span aria-hidden="true">TM</span><span class="visually-hidden">Туркменистан — запись в Красной книге</span></li><li class="redbook-country" title="Казахстан — запись в Красной книге"><span aria-hidden="true">KZ</span><span class="visually-hidden">Казахстан — запись в Красной книге</span></li></ul>
             <span class="species-card__more" aria-hidden="true"></span>
           </div>
         </article>
-        <article class="species-card" data-countries="UZ KZ KG TJ TM" data-redbook="?" data-wind="unknown" data-search="Белобрюхий стрелоух Otonycteris leucophaea туркестанский стрелоух">
+        <article class="species-card" data-countries="UZ KZ KG TJ TM" data-redbook="UZ TJ KZ" data-wind="unknown" data-search="Белобрюхий стрелоух Otonycteris leucophaea туркестанский стрелоух">
           <div class="species-avatar" style="--c: #eee6d0"><img src="../images/OLEU.JPG" alt=""></div>
           <span class="status-badge">IUCN: DD</span>
           <p class="species-card__latin">Otonycteris leucophaea</p>
           <h2 class="species-card__name"><a href="25-otonycteris-leucophaea.html">Белобрюхий стрелоух</a></h2>
           <p class="species-card__desc">Летучая мышь с очень крупными ушами, не соприкасающимися на лбу. Выделена из состава Otonycteris hemprichii; данных для оценки риска исчезновения пока недостаточно.</p>
+
           <div class="species-card__foot">
-            <ul class="country-tags"><li title="Узбекистан">UZ</li><li title="Казахстан">KZ</li><li title="Кыргызстан">KG</li><li title="Таджикистан">TJ</li><li title="Туркменистан">TM</li></ul>
+            <ul class="country-tags"><li class="redbook-country" title="Узбекистан — запись в Красной книге"><span aria-hidden="true">UZ</span><span class="visually-hidden">Узбекистан — запись в Красной книге</span></li><li class="redbook-country" title="Казахстан — запись в Красной книге"><span aria-hidden="true">KZ</span><span class="visually-hidden">Казахстан — запись в Красной книге</span></li><li title="Кыргызстан">KG</li><li class="redbook-country" title="Таджикистан — запись в Красной книге"><span aria-hidden="true">TJ</span><span class="visually-hidden">Таджикистан — запись в Красной книге</span></li><li title="Туркменистан">TM</li></ul>
             <span class="species-card__more" aria-hidden="true"></span>
           </div>
         </article>
-        <article class="species-card" data-countries="KZ KG TJ" data-redbook="?" data-wind="unknown" data-search="Ушан Стрелкова Plecotus strelkovi">
+        <article class="species-card" data-countries="KZ KG TJ" data-redbook="TJ" data-wind="unknown" data-search="Ушан Стрелкова Plecotus strelkovi">
           <div class="species-avatar" style="--c: #eee6d0"><img src="../images/PSTR.JPG" alt=""></div>
           <span class="status-badge">IUCN: LC</span>
           <p class="species-card__latin">Plecotus strelkovi</p>
           <h2 class="species-card__name"><a href="26-plecotus-strelkovi.html">Ушан Стрелкова</a></h2>
           <p class="species-card__desc">Ушан, описанный как самостоятельный вид в 2006 году. Населяет сухие и полусухие ландшафты, в том числе предгорья и среднегорья Центральной Азии.</p>
+
           <div class="species-card__foot">
-            <ul class="country-tags"><li title="Казахстан">KZ</li><li title="Кыргызстан">KG</li><li title="Таджикистан">TJ</li></ul>
+            <ul class="country-tags"><li title="Казахстан">KZ</li><li title="Кыргызстан">KG</li><li class="redbook-country" title="Таджикистан — запись в Красной книге"><span aria-hidden="true">TJ</span><span class="visually-hidden">Таджикистан — запись в Красной книге</span></li></ul>
             <span class="species-card__more" aria-hidden="true"></span>
           </div>
         </article>
@@ -353,32 +380,101 @@
             <span class="species-card__more" aria-hidden="true"></span>
           </div>
         </article>
-        <article class="species-card" data-countries="TM" data-redbook="?" data-wind="unknown" data-search="Бледный длиннокрыл Miniopterus pallidus">
+        <article class="species-card" data-countries="TM" data-redbook="TM" data-wind="unknown" data-search="Бледный длиннокрыл Miniopterus pallidus">
           <div class="species-avatar" style="--c: #eee6d0"><img src="../images/bat.svg" alt=""></div>
           <span class="status-badge">IUCN: NT</span>
           <p class="species-card__latin">Miniopterus pallidus</p>
           <h2 class="species-card__name"><a href="28-miniopterus-pallidus.html">Бледный длиннокрыл</a></h2>
           <p class="species-card__desc">Вид длиннокрылов, ранее рассматривавшийся в составе Miniopterus schreibersii. Относится к отдельному семейству длиннокрыловых — Miniopteridae.</p>
+
           <div class="species-card__foot">
-            <ul class="country-tags"><li title="Туркменистан">TM</li></ul>
+            <ul class="country-tags"><li class="redbook-country" title="Туркменистан — запись в Красной книге"><span aria-hidden="true">TM</span><span class="visually-hidden">Туркменистан — запись в Красной книге</span></li></ul>
             <span class="species-card__more" aria-hidden="true"></span>
           </div>
         </article>
-        <article class="species-card" data-countries="UZ KZ KG TJ TM" data-redbook="?" data-wind="unknown" data-search="Широкоухий складчатогуб Tadarida teniotis">
+        <article class="species-card" data-countries="UZ KZ KG TJ TM" data-redbook="UZ TJ KZ" data-wind="unknown" data-search="Широкоухий складчатогуб Tadarida teniotis">
           <div class="species-avatar" style="--c: #eee6d0"><img src="../images/TTEN.JPG" alt=""></div>
           <span class="status-badge">IUCN: LC</span>
           <p class="species-card__latin">Tadarida teniotis</p>
           <h2 class="species-card__name"><a href="29-tadarida-teniotis.html">Широкоухий складчатогуб</a></h2>
           <p class="species-card__desc">Представитель семейства складчатогубых — Molossidae. Его ареал охватывает Средиземноморье и часть Азии, включая Центральную Азию.</p>
+
           <div class="species-card__foot">
-            <ul class="country-tags"><li title="Узбекистан">UZ</li><li title="Казахстан">KZ</li><li title="Кыргызстан">KG</li><li title="Таджикистан">TJ</li><li title="Туркменистан">TM</li></ul>
+            <ul class="country-tags"><li class="redbook-country" title="Узбекистан — запись в Красной книге"><span aria-hidden="true">UZ</span><span class="visually-hidden">Узбекистан — запись в Красной книге</span></li><li class="redbook-country" title="Казахстан — запись в Красной книге"><span aria-hidden="true">KZ</span><span class="visually-hidden">Казахстан — запись в Красной книге</span></li><li title="Кыргызстан">KG</li><li class="redbook-country" title="Таджикистан — запись в Красной книге"><span aria-hidden="true">TJ</span><span class="visually-hidden">Таджикистан — запись в Красной книге</span></li><li title="Туркменистан">TM</li></ul>
             <span class="species-card__more" aria-hidden="true"></span>
           </div>
         </article>
+        <article class="species-card" data-countries="KZ" data-redbook="?" data-wind="unknown" data-search="Восточная водяная ночница Myotis petax">
+  <div class="species-avatar"><img src="../images/bat.svg" alt=""></div>
+  <span class="status-badge">IUCN: LC</span><p class="species-card__latin">Myotis petax</p>
+  <h2 class="species-card__name"><a href="30-myotis-petax.html">Восточная водяная ночница</a></h2><p class="species-card__desc">Казахстан входит в ареал вида по данным Mammal Diversity Database.</p>
+  <div class="species-card__foot"><ul class="country-tags"><li title="Казахстан">KZ</li></ul></div>
+</article>
+        <article class="species-card" data-countries="KZ" data-redbook="?" data-wind="unknown" data-search="Водяная ночница Myotis daubentonii">
+  <div class="species-avatar"><img src="../images/bat.svg" alt=""></div>
+  <span class="status-badge">IUCN: LC</span><p class="species-card__latin">Myotis daubentonii</p>
+  <h2 class="species-card__name"><a href="31-myotis-daubentonii.html">Водяная ночница</a></h2><p class="species-card__desc">Казахстан входит в ареал вида по данным Mammal Diversity Database.</p>
+  <div class="species-card__foot"><ul class="country-tags"><li title="Казахстан">KZ</li></ul></div>
+</article>
+        <article class="species-card" data-countries="KZ" data-redbook="?" data-wind="unknown" data-search="Прудовая ночница Myotis dasycneme">
+  <div class="species-avatar"><img src="../images/bat.svg" alt=""></div>
+  <span class="status-badge">IUCN: NT</span><p class="species-card__latin">Myotis dasycneme</p>
+  <h2 class="species-card__name"><a href="32-myotis-dasycneme.html">Прудовая ночница</a></h2><p class="species-card__desc">Казахстан входит в ареал вида по данным Mammal Diversity Database.</p>
+  <div class="species-card__foot"><ul class="country-tags"><li title="Казахстан">KZ</li></ul></div>
+</article>
+        <article class="species-card" data-countries="KZ" data-redbook="?" data-wind="unknown" data-search="Ночница Брандта Myotis brandtii">
+  <div class="species-avatar"><img src="../images/bat.svg" alt=""></div>
+  <span class="status-badge">IUCN: LC</span><p class="species-card__latin">Myotis brandtii</p>
+  <h2 class="species-card__name"><a href="33-myotis-brandtii.html">Ночница Брандта</a></h2><p class="species-card__desc">Казахстан входит в ареал вида по данным Mammal Diversity Database.</p>
+  <div class="species-card__foot"><ul class="country-tags"><li title="Казахстан">KZ</li></ul></div>
+</article>
+        <article class="species-card" data-countries="" data-redbook="?" data-wind="unknown" data-search="Сибирская ночница Myotis sibiricus">
+  <div class="species-avatar"><img src="../images/bat.svg" alt=""></div>
+  <span class="status-badge">IUCN: LC</span><p class="species-card__latin">Myotis sibiricus</p>
+  <h2 class="species-card__name"><a href="34-myotis-sibiricus.html">Сибирская ночница</a></h2><p class="species-card__desc">Вид представлен на региональном постере. Страна находки в пяти республиках уточняется.</p>
+  <div class="species-card__foot"><ul class="country-tags"></ul></div>
+</article>
+        <article class="species-card" data-countries="KZ" data-redbook="KZ" data-wind="unknown" data-search="Ночница Иконникова Myotis ikonnikovi">
+  <div class="species-avatar"><img src="../images/bat.svg" alt=""></div>
+  <span class="status-badge">IUCN: LC</span><p class="species-card__latin">Myotis ikonnikovi</p>
+  <h2 class="species-card__name"><a href="35-myotis-ikonnikovi.html">Ночница Иконникова</a></h2><p class="species-card__desc">Казахстан входит в ареал вида по данным Mammal Diversity Database.</p>
+
+          <div class="species-card__foot"><ul class="country-tags"><li class="redbook-country" title="Казахстан — запись в Красной книге"><span aria-hidden="true">KZ</span><span class="visually-hidden">Казахстан — запись в Красной книге</span></li></ul></div>
+</article>
+        <article class="species-card" data-countries="KZ" data-redbook="?" data-wind="unknown" data-search="Северный кожанок Cnephaeus nilssonii Eptesicus nilssonii">
+  <div class="species-avatar"><img src="../images/bat.svg" alt=""></div>
+  <span class="status-badge">IUCN: LC</span><p class="species-card__latin">Cnephaeus nilssonii</p>
+  <h2 class="species-card__name"><a href="36-cnephaeus-nilssonii.html">Северный кожанок</a></h2><p class="species-card__desc">На постере приведён под названием Eptesicus nilssonii. Для Кыргызстана MDD отмечает присутствие как возможное.</p>
+  <div class="species-card__foot"><ul class="country-tags"><li title="Казахстан">KZ</li></ul></div>
+</article>
+        <article class="species-card" data-countries="KZ" data-redbook="?" data-wind="unknown" data-search="Малая вечерница Nyctalus leisleri">
+  <div class="species-avatar"><img src="../images/bat.svg" alt=""></div>
+  <span class="status-badge">IUCN: LC</span><p class="species-card__latin">Nyctalus leisleri</p>
+  <h2 class="species-card__name"><a href="37-nyctalus-leisleri.html">Малая вечерница</a></h2><p class="species-card__desc">В казахстанской базе млекопитающих приведена находка из Джамбейты в Западном Казахстане.</p>
+  <div class="species-card__foot"><ul class="country-tags"><li title="Казахстан">KZ</li></ul></div>
+</article>
+        <article class="species-card" data-countries="KZ" data-redbook="?" data-wind="unknown" data-search="Ушан Огнёва Plecotus ognevi">
+  <div class="species-avatar"><img src="../images/bat.svg" alt=""></div>
+  <span class="status-badge">IUCN: LC</span><p class="species-card__latin">Plecotus ognevi</p>
+  <h2 class="species-card__name"><a href="38-plecotus-ognevi.html">Ушан Огнёва</a></h2><p class="species-card__desc">Казахстан входит в ареал вида по данным Mammal Diversity Database.</p>
+  <div class="species-card__foot"><ul class="country-tags"><li title="Казахстан">KZ</li></ul></div>
+</article>
+        <article class="species-card" data-countries="" data-redbook="?" data-wind="unknown" data-search="Гобийский ушан Plecotus gobiensis">
+  <div class="species-avatar"><img src="../images/bat.svg" alt=""></div>
+  <span class="status-badge">IUCN: NE</span><p class="species-card__latin">Plecotus gobiensis</p>
+  <h2 class="species-card__name"><a href="39-plecotus-gobiensis.html">Гобийский ушан</a></h2><p class="species-card__desc">Вид представлен на постере. MDD указывает Монголию. Находка в одной из пяти республик требует подтверждения.</p>
+  <div class="species-card__foot"><ul class="country-tags"></ul></div>
+</article>
+        <article class="species-card" data-countries="" data-redbook="?" data-wind="unknown" data-search="Трубконос Хильгендорфа Murina hilgendorfi">
+  <div class="species-avatar"><img src="../images/bat.svg" alt=""></div>
+  <span class="status-badge">IUCN: LC</span><p class="species-card__latin">Murina hilgendorfi</p>
+  <h2 class="species-card__name"><a href="40-murina-hilgendorfi.html">Трубконос Хильгендорфа</a></h2><p class="species-card__desc">Вид представлен на постере. В MDD присутствие в Казахстане отмечено вопросительным знаком.</p>
+  <div class="species-card__foot"><ul class="country-tags"></ul></div>
+</article>
       </div>
       <p class="catalog-empty" hidden>Ничего не найдено. Попробуйте изменить фильтры.</p>
-      <p class="note">Источники: <a href="https://www.mammaldiversity.org/taxon/1005661/">Mammal Diversity Database</a>; <a href="https://doi.org/10.2305/IUCN.UK.2017-2.RLTS.T85295233A85295274.en">IUCN: глобальная оценка DD</a>; <a href="https://zmmu.msu.ru/bats/rusbats/ohempr.html">Зоологический музей МГУ</a>. Сверено 16.11.2026. Поля «Уточняется» оставлены для дальнейшего заполнения.</p>
-      <p class="note">Каталог находится в разработке. В каталоге 30 видовых страниц. Статусы IUCN — глобальные и не равнозначны национальной охране. Страны указаны по источникам на страницах видов; спорные записи требуют уточнения.</p>
+      <p class="note">В каталоге представлены 40 видов с постера <i>Bats of Central Asia</i> (Dietz и соавт., версия 6). Перечень стран включает подтверждённые для карточки сведения. Национальные категории приведены для указанного издания. По Кыргызстану сведения о Красной книге пока не внесены.</p>
+      <p class="note">В <a href="https://shipunov.depo.msu.ru/shipunov/school/books/kr_kn_tadzhikist_2017_2.pdf">Красной книге Таджикистана (2017, с. 418)</a> усатая ночница приведена как <i>Myotis mystacinus</i>, VU. Привязка этой исторической записи к современной видовой карточке уточняется.</p>
     </div>
   </main>
 
@@ -396,8 +492,8 @@
     cards.forEach(card => {
       const d = card.dataset;
       const redbook = (d.redbook || '').split(/\s+/).filter(Boolean);
-      const protectedHere = filters.country ? redbook.includes(filters.country) : redbook.length > 0;
-      const statusMatches = !filters.status || (d.redbook !== '?' && (filters.status === 'in' ? protectedHere : !protectedHere));
+      const protectedHere = filters.country ? redbook.includes(filters.country) : redbook.some(code => code !== '?');
+      const statusMatches = !filters.status || (filters.status === 'in' ? protectedHere : !protectedHere);
       const show = terms.every(term => normalise(d.search || card.textContent).includes(term))
         && (!filters.country || (d.countries || '').split(/\s+/).includes(filters.country))
         && statusMatches && (!filters.wind || d.wind === filters.wind);
