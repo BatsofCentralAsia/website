@@ -29,6 +29,13 @@
 .sections__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; margin-bottom: 36px; }
 .sections__title { margin: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(2.4rem, 4.4vw, 4rem); line-height: 1.02; letter-spacing: -.01em; }
 .sections__caps { margin: 14px 0 0; font-size: .78rem; }
+.bat-facts { display: grid; }
+.bat-facts > span { grid-area: 1 / 1; }
+.bat-facts > .inactive { visibility: hidden; }
+.fact-toggle {
+  margin-top: .5rem; padding: .2rem 0; background: transparent; border: 0;
+  color: inherit; font: inherit; font-size: .85rem; text-decoration: underline; cursor: pointer;
+}
 .sections__note {
   flex: 0 0 200px; margin: 6px 0 0; padding-bottom: 20px; border-bottom: 1px solid var(--ochre);
   font-family: var(--serif); font-style: italic; font-size: 1.2rem; line-height: 1.35; color: var(--muted);
