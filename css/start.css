@@ -32,11 +32,6 @@
 .bat-facts { display: grid; }
 .bat-facts > span { grid-area: 1 / 1; }
 .bat-facts > .inactive { visibility: hidden; }
-.fact-toggle:not(:focus-visible) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; margin: 0; }
-.fact-toggle {
-  margin-top: .5rem; padding: .2rem 0; background: transparent; border: 0;
-  color: inherit; font: inherit; font-size: .85rem; text-decoration: underline; cursor: pointer;
-}
 .sections__note {
   flex: 0 0 200px; margin: 6px 0 0; padding-bottom: 20px; border-bottom: 1px solid var(--ochre);
   font-family: var(--serif); font-style: italic; font-size: 1.2rem; line-height: 1.35; color: var(--muted);
@@ -65,11 +60,11 @@
 
 .swatch__name { display: flex; flex-direction: column; }
 .swatch__name strong { font-family: var(--serif); font-weight: 700; font-size: 1.55rem; line-height: 1.15; transition: color .2s; }
-.swatch:is(:hover, :focus-visible) .swatch__desc { color: #f5f1ea; }
+.swatch:is(:hover, :focus-visible) .swatch__desc { color: #fff; }
 .swatch:is(:hover, :focus-visible) .swatch__name strong { color: var(--sand); }
 .swatch__code { margin-top: 7px; font-size: .74rem; letter-spacing: .2em; }
 .swatch__role { margin-top: 2px; font-size: .9rem; color: var(--muted); letter-spacing: .03em; }
-.swatch__desc { padding-left: 28px; border-left: 1px solid var(--line); font-size: .92rem; line-height: 1.6; color: var(--muted); }
+.swatch__desc { padding-left: 28px; border-left: 1px solid var(--line); font-size: .92rem; line-height: 1.6; color: #a6bcd6; }
 
 @media (prefers-reduced-motion: reduce) {
   .swatch__circle img { transition: none; }
