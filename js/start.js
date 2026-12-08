@@ -19,6 +19,8 @@
   var toggle = document.querySelector('.fact-toggle');
   if (facts.length < 2 || !toggle) return;
 
+  var note = toggle.parentElement;
+  var hovering = false;
   var current = Math.floor(Math.random() * facts.length);
   var timer;
   var playing = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,7 +36,7 @@
     window.clearInterval(timer);
     toggle.textContent = playing ? 'Пауза' : 'Продолжить';
     toggle.setAttribute('aria-label', playing ? 'Приостановить смену фактов' : 'Продолжить смену фактов');
-    if (playing && !document.hidden) {
+    if (playing && !hovering && !document.hidden) {
       timer = window.setInterval(function () {
         current = (current + 1) % facts.length;
         showFact();
@@ -42,6 +44,14 @@
     }
   }
 
+  note.addEventListener('mouseenter', function () {
+    hovering = true;
+    syncPlayback();
+  });
+  note.addEventListener('mouseleave', function () {
+    hovering = false;
+    syncPlayback();
+  });
   toggle.hidden = false;
   toggle.addEventListener('click', function () {
     playing = !playing;
