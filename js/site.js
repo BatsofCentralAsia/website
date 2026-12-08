@@ -16,7 +16,7 @@
   ];
 
   // Пункты главного меню
-  var NAV = ['help.html', 'myths.html', 'encyclopedia.html', 'materials.html'];
+  var NAV = ['help.html', 'myths.html', 'encyclopedia.html', 'materials.html', 'about.html'];
 
   // Соцсети
   var SOCIAL = [
@@ -35,7 +35,7 @@
 
   var T = {
     ru: {
-      nav: { 'encyclopedia.html': 'Летучие мыши Центральной Азии', 'help.html': 'Помощь летучим мышам', 'myths.html': 'Они опасные?', 'materials.html': 'Материалы' },
+      nav: { 'encyclopedia.html': 'Летучие мыши Центральной Азии', 'help.html': 'Помощь летучим мышам', 'myths.html': 'Они опасные?', 'materials.html': 'Материалы', 'about.html': 'О нас' },
       title: 'Летучие мыши Центральной Азии', tagline: 'Центр помощи летучим мышам',
       contact: 'Связаться с нами', search: 'Поиск по сайту',
       skip: 'Перейти к содержимому', menu: 'Меню', mainNav: 'Главное меню', langs: 'Выбор языка', social: 'Соцсети',
@@ -46,7 +46,7 @@
       footerDraft: 'Сайт в разработке.'
     },
     en: {
-      nav: { 'encyclopedia.html': 'Bats of Central Asia', 'help.html': 'Help bats', 'myths.html': 'Are they dangerous?', 'materials.html': 'Materials' },
+      nav: { 'encyclopedia.html': 'Bats of Central Asia', 'help.html': 'Help bats', 'myths.html': 'Are they dangerous?', 'materials.html': 'Materials', 'about.html': 'About us' },
       title: 'Bats of Central Asia', tagline: 'Bat Rescue Centre',
       contact: 'Contact us', search: 'Search the site',
       skip: 'Skip to content', menu: 'Menu', mainNav: 'Main navigation', langs: 'Choose language', social: 'Social media',
@@ -54,7 +54,7 @@
       footerDraft: 'Site under construction.'
     },
     uz: {
-      nav: { 'encyclopedia.html': 'Markaziy Osiyo koʻrshapalaklari', 'help.html': 'Koʻrshapalaklarga yordam', 'myths.html': 'Ular xavflimi?', 'materials.html': 'Materiallar' },
+      nav: { 'encyclopedia.html': 'Markaziy Osiyo koʻrshapalaklari', 'help.html': 'Koʻrshapalaklarga yordam', 'myths.html': 'Ular xavflimi?', 'materials.html': 'Materiallar', 'about.html': 'Biz haqimizda' },
       title: 'Markaziy Osiyo koʻrshapalaklari', tagline: 'Koʻrshapalaklarga yordam markazi',
       contact: 'Biz bilan bogʻlanish', search: 'Saytdan qidirish',
       skip: 'Asosiy mazmunga oʻtish', menu: 'Menyu', mainNav: 'Asosiy menyu', langs: 'Tilni tanlash', social: 'Ijtimoiy tarmoqlar',
