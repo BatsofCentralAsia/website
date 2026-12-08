@@ -34,8 +34,8 @@
 
   function syncPlayback() {
     window.clearInterval(timer);
-    toggle.textContent = playing ? 'Пауза' : 'Продолжить';
-    toggle.setAttribute('aria-label', playing ? 'Приостановить смену фактов' : 'Продолжить смену фактов');
+    toggle.textContent = playing ? 'Пауза' : '▶';
+    toggle.setAttribute('aria-label', playing ? 'Приостановить смену фактов' : 'Возобновить смену фактов');
     if (playing && !hovering && !document.hidden) {
       timer = window.setInterval(function () {
         current = (current + 1) % facts.length;
