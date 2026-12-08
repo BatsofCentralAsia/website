@@ -17,26 +17,24 @@ h3 { font-size: 1.3rem; }
   max-width: var(--max); margin: 0 auto; padding: 18px 56px 16px;
   display: grid; column-gap: 40px; align-items: center;
   grid-template-columns: 96px 1fr;
-  grid-template-areas: "brand panel" "brand tagline";
+  grid-template-areas: "brand panel";
 }
 .brand { grid-area: brand; display: block; }
 .brand img { display: block; width: 96px; }
-.tagline {
-  grid-area: tagline; margin: 6px 0 0; text-align: center;
-  font-family: var(--serif); font-style: italic; font-size: 1.35rem; color: var(--muted);
-}
+
 
 .site-panel { grid-area: panel; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
 .site-nav { flex: 1; min-width: 0; }
 .site-nav ul { display: flex; list-style: none; margin: 0; padding: 0; }
-.site-nav li { flex: 1 1 0; display: flex; }
+.site-nav li { flex: 1 1 auto; display: flex; }
 .site-nav li + li { border-left: 1px solid var(--line); }
 .site-nav a {
-  width: 100%; min-height: 60px; padding: 4px 12px;
+  width: 100%; min-height: 44px; padding: 4px clamp(6px, .8vw, 12px);
   display: flex; align-items: center; justify-content: center; text-align: center;
   font-size: .7rem; line-height: 1.5; letter-spacing: .18em; text-transform: uppercase;
   color: var(--text); text-decoration: none; transition: color .2s;
 }
+.site-nav a span { text-wrap: balance; }
 .site-nav a:hover { color: var(--sand); }
 .site-nav a[aria-current="page"] { color: var(--ochre); }
 
@@ -68,10 +66,10 @@ h3 { font-size: 1.3rem; }
   .site-header__inner {
     padding: 8px 16px; column-gap: 12px;
     grid-template-columns: auto 1fr auto;
-    grid-template-areas: "brand tagline toggle" "panel panel panel";
+    grid-template-areas: "brand . toggle" "panel panel panel";
   }
   .brand img { width: 44px; }
-  .tagline { margin: 0; text-align: left; font-size: 1.1rem; color: var(--text); }
+
   .js .nav-toggle { display: inline-flex; }
   .site-panel { flex-direction: column; align-items: stretch; gap: 16px; padding: 12px 0 16px; }
   .js .site-panel { display: none; }
@@ -452,3 +450,7 @@ a.tag-btn:hover { background: var(--sand); color: var(--night); }
 }
 .help-contacts h2 { margin-top: 0; }
 .help-contacts ul { padding-left: 20px; }
+
+.about-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
+.about-layout .help-contacts { margin: 0; padding: 24px clamp(20px, 3vw, 40px); scroll-margin-top: 6rem; }
+@media (max-width: 800px) { .about-layout { grid-template-columns: 1fr; } }

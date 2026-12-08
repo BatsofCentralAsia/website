@@ -35,8 +35,8 @@
 
   var T = {
     ru: {
-      nav: { 'encyclopedia.html': 'Летучие мыши Центральной Азии', 'help.html': 'Помощь летучим мышам', 'myths.html': 'Они опасные?', 'materials.html': 'Материалы', 'about.html': 'О нас' },
-      title: 'Летучие мыши Центральной Азии', tagline: 'Центр помощи летучим мышам',
+      nav: { 'encyclopedia.html': 'Летучие&nbsp;мыши Центральной&nbsp;Азии', 'help.html': 'Помощь летучим&nbsp;мышам', 'myths.html': 'Они опасные?', 'materials.html': 'Материалы', 'about.html': 'О&nbsp;нас' },
+      title: 'Летучие мыши Центральной Азии',
       contact: 'Связаться с нами', search: 'Поиск по сайту',
       skip: 'Перейти к содержимому', menu: 'Меню', mainNav: 'Главное меню', langs: 'Выбор языка', social: 'Соцсети',
       speciesCount: function (n, total) {
@@ -47,7 +47,7 @@
     },
     en: {
       nav: { 'encyclopedia.html': 'Bats of Central Asia', 'help.html': 'Help bats', 'myths.html': 'Are they dangerous?', 'materials.html': 'Materials', 'about.html': 'About us' },
-      title: 'Bats of Central Asia', tagline: 'Bat Rescue Centre',
+      title: 'Bats of Central Asia',
       contact: 'Contact us', search: 'Search the site',
       skip: 'Skip to content', menu: 'Menu', mainNav: 'Main navigation', langs: 'Choose language', social: 'Social media',
       speciesCount: function (n, total) { return n + ' of ' + total + ' species'; },
@@ -55,7 +55,7 @@
     },
     uz: {
       nav: { 'encyclopedia.html': 'Markaziy Osiyo koʻrshapalaklari', 'help.html': 'Koʻrshapalaklarga yordam', 'myths.html': 'Ular xavflimi?', 'materials.html': 'Materiallar', 'about.html': 'Biz haqimizda' },
-      title: 'Markaziy Osiyo koʻrshapalaklari', tagline: 'Koʻrshapalaklarga yordam markazi',
+      title: 'Markaziy Osiyo koʻrshapalaklari',
       contact: 'Biz bilan bogʻlanish', search: 'Saytdan qidirish',
       skip: 'Asosiy mazmunga oʻtish', menu: 'Menyu', mainNav: 'Asosiy menyu', langs: 'Tilni tanlash', social: 'Ijtimoiy tarmoqlar',
       speciesCount: function (n, total) { return total + ' ta turdan ' + n + ' tasi'; },
@@ -89,7 +89,7 @@
     var nav = '';
     for (var n = 0; n < NAV.length; n++) {
       nav += '<li><a href="' + base + NAV[n] + '"' + (isActive(NAV[n]) ? ' aria-current="page"' : '') + '>' +
-        t.nav[NAV[n]] + '</a></li>';
+        '<span>' + t.nav[NAV[n]] + '</span></a></li>';
     }
     var langs = '';
     for (var l = 0; l < LANGS.length; l++) {
@@ -104,7 +104,6 @@
         '<a class="brand" href="' + base + current.start + '">' +
           '<img src="' + root + 'images/logo-full-night2.png" alt="Bats of Central Asia — ' + t.title + '" width="1080" height="1350">' +
         '</a>' +
-        '<p class="tagline">' + t.tagline + '</p>' +
         '<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-panel">' +
           '<span class="nav-toggle__bar" aria-hidden="true"></span><span class="visually-hidden">' + t.menu + '</span>' +
         '</button>' +
@@ -122,7 +121,7 @@
                 '<ul class="lang__list">' + langs + '</ul>' +
               '</details>' +
             '</div>' +
-            '<a class="contact-btn" href="' + base + 'help.html#contacts">' + t.contact + '</a>' +
+            '<a class="contact-btn" href="' + base + 'about.html#contacts">' + t.contact + '</a>' +
           '</div>' +
         '</div>' +
       '</div>';

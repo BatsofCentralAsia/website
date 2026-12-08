@@ -16,10 +16,9 @@
     if (langBox.open && !langBox.contains(e.target)) langBox.open = false;
   });
   var facts = document.querySelectorAll('.bat-facts > span');
-  var toggle = document.querySelector('.fact-toggle');
-  if (facts.length < 2 || !toggle) return;
+  var note = document.querySelector('.bat-facts');
+  if (facts.length < 2 || !note) return;
 
-  var note = toggle.parentElement;
   var hovering = false;
   var current = Math.floor(Math.random() * facts.length);
   var timer;
@@ -34,9 +33,7 @@
 
   function syncPlayback() {
     window.clearInterval(timer);
-    toggle.textContent = playing ? 'Пауза' : '▶';
-    toggle.setAttribute('aria-label', playing ? 'Приостановить смену фактов' : 'Возобновить смену фактов');
-    if (playing && !hovering && !document.hidden) {
+    if (playing && !hovering && document.activeElement !== note && !document.hidden) {
       timer = window.setInterval(function () {
         current = (current + 1) % facts.length;
         showFact();
@@ -52,11 +49,8 @@
     hovering = false;
     syncPlayback();
   });
-  toggle.hidden = false;
-  toggle.addEventListener('click', function () {
-    playing = !playing;
-    syncPlayback();
-  });
+  note.addEventListener('focus', syncPlayback);
+  note.addEventListener('blur', syncPlayback);
   document.addEventListener('visibilitychange', syncPlayback);
   showFact();
   syncPlayback();
