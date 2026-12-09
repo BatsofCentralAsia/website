@@ -1,0 +1,76 @@
+/* ================= Шапка ================= */
+/* Шапку рисует js/site.js — резервируем место, чтобы страница не «прыгала» */
+.site-header { position: relative; z-index: 50; min-height: 120px; background: var(--night); border-bottom: 1px solid var(--line); }
+.site-header__inner {
+  max-width: var(--max); margin: 0 auto; padding: 18px 56px 16px;
+  display: grid; column-gap: 0; align-items: center;
+  grid-template-columns: 96px 1fr;
+  grid-template-areas: "brand panel";
+}
+.site-header .brand { grid-area: brand; display: block; }
+.site-header .brand img { display: block; width: 96px; }
+
+
+.site-panel { grid-area: panel; display: flex; align-items: center; justify-content: space-between; gap: 0; }
+.site-nav { flex: 1; min-width: 0; }
+.site-nav ul { display: flex; justify-content: center; list-style: none; margin: 0; padding: 0; }
+.site-nav li { flex: none; display: flex; }
+.site-nav li + li { border-left: 1px solid var(--line); }
+.site-nav a {
+  width: 100%; min-height: 44px; padding: 4px clamp(6px, .8vw, 12px);
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-size: .7rem; line-height: 1.5; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--text); text-decoration: none; transition: color .2s;
+}
+@media (min-width: 1000px) {
+  .site-nav li { flex: 1 0 min-content; }
+  .site-nav a { width: auto; flex: 1; }
+  .site-nav a span { width: min-content; }
+}
+.site-nav a:hover { color: var(--sand); }
+.site-nav a[aria-current="page"] { color: var(--ochre); }
+
+.tools { flex: 0 0 300px; display: flex; flex-direction: column; gap: 10px; }
+.tools__row { display: flex; align-items: center; gap: 14px; }
+.tools .social { gap: 10px; }
+.tools .social svg { width: 18px; height: 18px; }
+
+/* Поиск, переключатель языков и «Связаться с нами» — в base.css (общие со стартовой страницей) */
+
+.nav-toggle {
+  grid-area: toggle; display: none; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0; cursor: pointer;
+  background: none; border: 1px solid var(--line); border-radius: 10px;
+}
+.nav-toggle__bar, .nav-toggle__bar::before, .nav-toggle__bar::after {
+  content: ""; display: block; position: relative; width: 20px; height: 2px; background: var(--text);
+}
+.nav-toggle__bar::before { position: absolute; top: -6px; }
+.nav-toggle__bar::after { position: absolute; top: 6px; }
+
+@media (max-width: 1100px) {
+  .site-header__inner { padding: 16px 32px; column-gap: 0; }
+  .tools { flex-basis: 250px; }
+  .site-nav a { letter-spacing: .1em; padding: 4px 8px; }
+}
+@media (max-width: 999px) {
+  .site-header { position: sticky; top: 0; min-height: 72px; }
+  .site-header__inner {
+    padding: 8px 16px; column-gap: 12px;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "brand . toggle" "panel panel panel";
+  }
+  .site-header .brand img { width: 44px; }
+
+  .js .nav-toggle { display: inline-flex; }
+  .site-panel { flex-direction: column; align-items: stretch; gap: 16px; padding: 12px 0 16px; }
+  .js .site-panel { display: none; }
+  .js .site-panel.is-open { display: flex; }
+  .site-nav ul { flex-direction: column; }
+  .site-nav li + li { border-left: 0; border-top: 1px solid var(--line); }
+  .site-nav a { min-height: 48px; justify-content: flex-start; text-align: left; font-size: .78rem; }
+  .tools { flex-basis: auto; }
+  .search { height: 38px; }
+  .search__icon { top: 11px; }
+  .contact-btn { padding: 10px; }
+}
