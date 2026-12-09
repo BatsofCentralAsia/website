@@ -27,7 +27,7 @@
 
 .sections { padding-left: 56px; border-left: 1px solid var(--line); }
 .sections__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
-.sections__title { margin: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(1.65rem, 2.6vw, 2.25rem); line-height: 1.02; letter-spacing: -.01em; }
+.sections__title { margin: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(2.65rem, 2.6vw, 2.25rem); line-height: 1.02; letter-spacing: -.01em; }
 .sections__caps { margin: 14px 0 0; font-size: .78rem; }
 .bat-facts { display: grid; }
 .bat-facts > span { grid-area: 1 / 1; }
