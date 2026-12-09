@@ -381,3 +381,32 @@ a.tag-btn:hover { background: var(--sand); color: var(--night); }
 .about-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
 .about-layout .help-contacts { margin: 0; padding: 24px clamp(20px, 3vw, 40px); scroll-margin-top: 6rem; }
 @media (max-width: 800px) { .about-layout { grid-template-columns: 1fr; } }
+
+<nav class="topic-tiles topic-tiles--materials" aria-label="Разделы материалов">
+  <a class="topic-tile topic-tile--posters" href="materials/posters.html">
+    <span class="topic-tile__title">Просвещение</span>
+    <span class="topic-tile__description">Плакаты и памятки для уроков и лекций.</span>
+  </a>
+
+  <a class="topic-tile topic-tile--builders" href="materials/builders.html">
+    <span class="topic-tile__title">Строителям</span>
+    <span class="topic-tile__description">Что делать, если при ремонте или сносе здания нашли летучих мышей.</span>
+  </a>
+
+  <a class="topic-tile topic-tile--ornithologists" href="materials/ornithologists.html">
+    <span class="topic-tile__title">Орнитологам</span>
+    <span class="topic-tile__description">Как помочь летучей мыши, если она попала в орнитологическую сеть.</span>
+  </a>
+
+  <a class="topic-tile topic-tile--wind-farms" href="materials/wind-farms.html">
+    <span class="topic-tile__title">Ветропаркам</span>
+    <span class="topic-tile__description">Как оценить и снизить риски для рукокрылых на ветроэлектростанциях.</span>
+  </a>
+
+  <!-- <a class="topic-tile topic-tile--stickers-calendars" href="materials/stickers-calendars.html">Наклейки и календари</a> -->
+
+  <a class="topic-tile topic-tile--articles" href="materials/articles.html">
+    <span class="topic-tile__title">Специалистам</span>
+    <span class="topic-tile__description">Статьи и рекомендации по изучению и охране рукокрылых.</span>
+  </a>
+</nav>
