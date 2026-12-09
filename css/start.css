@@ -34,7 +34,7 @@
 .bat-facts > .inactive { display: none; }
 .sections__note {
   flex: 0 0 200px; margin: 6px 0 0; padding-bottom: 20px; border-bottom: 1px solid var(--ochre);
-  font-family: var(--sans); font-style: italic; font-size: 1.2rem; line-height: 1.35; color: var(--muted);
+  font-family: var(--sans); font-style: italic; font-size: 1rem; line-height: 1.35; color: #b8a894;
 }
 
 /* ---------- Строки-разделы ---------- */
@@ -64,7 +64,7 @@
 .swatch:is(:hover, :focus-visible) .swatch__name strong { color: var(--sand); }
 .swatch__code { margin-top: 7px; font-size: .74rem; letter-spacing: .2em; }
 .swatch__role { margin-top: 2px; font-size: .9rem; color: var(--muted); letter-spacing: .03em; }
-.swatch__desc { padding-left: 28px; border-left: 1px solid var(--line); font-size: .92rem; line-height: 1.6; color: #a6bcd6; }
+.swatch__desc { padding-left: 28px; border-left: 1px solid var(--line); font-size: .92rem; line-height: 1.6; color: #e1d5c6; }
 
 @media (prefers-reduced-motion: reduce) {
   .swatch__circle img { transition: none; }
