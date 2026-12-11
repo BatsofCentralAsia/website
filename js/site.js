@@ -8,11 +8,14 @@
  * Переводы одной страницы лежат по одинаковому пути в папке своего языка.
  */
 (function () {
-  // Языки: папка '' — язык по умолчанию (корень сайта); start — стартовая страница языка
   var LANGS = [
-    { code: 'ru', dir: '',    name: 'Русский',   start: 'index.html' },
-    { code: 'en', dir: 'en/', name: 'English',   start: 'index.html' },
-    { code: 'uz', dir: 'uz/', name: 'Oʻzbekcha', start: 'index.html' }
+    { code: 'en', name: 'English' },
+    { code: 'kk', name: 'Қазақша' },
+    { code: 'ky', name: 'Кыргызча' },
+    { code: 'ru', name: 'Русский' },
+    { code: 'tg', name: 'Тоҷикӣ' },
+    { code: 'tk', name: 'Türkmençe' },
+    { code: 'uz', name: 'Oʻzbekcha' }
   ];
 
   // Пункты главного меню
@@ -69,9 +72,7 @@
   var path = doc.getAttribute('data-path') || 'index.html';
   var t = T[lang] || T.ru;
 
-  var current = LANGS[0];
-  for (var i = 0; i < LANGS.length; i++) if (LANGS[i].code === lang) current = LANGS[i];
-  var base = root + current.dir;
+  var base = root + (lang === 'ru' ? '' : lang + '/');
 
   function isActive(item) {
     return path === item || path.indexOf(item.replace('.html', '/')) === 0;
@@ -92,16 +93,21 @@
         '<span>' + t.nav[NAV[n]] + '</span></a></li>';
     }
     var langs = '';
+    var original = 'https://batsca.org/' + path + location.search + location.hash;
     for (var l = 0; l < LANGS.length; l++) {
       var L = LANGS[l];
-      langs += '<li><a href="' + root + L.dir + path + '" hreflang="' + L.code + '" lang="' + L.code + '"' +
-        (L.code === lang ? ' aria-current="true"' : '') + '>' + L.code.toUpperCase() + ' · ' + L.name + '</a></li>';
+      var href = root + path;
+      if (L.code !== 'ru') {
+        href = 'https://translate.google.com/translate?sl=ru&amp;tl=' + L.code + '&amp;u=' + encodeURIComponent(original);
+      }
+      langs += '<li><a href="' + href + '" hreflang="' + L.code + '" lang="' + L.code + '"' +
+        (L.code === lang ? ' aria-current="true"' : ' title="Автоматический перевод Google"') + '>' + L.code.toUpperCase() + ' · ' + L.name + '</a></li>';
     }
 
     header.insertAdjacentHTML('beforebegin', '<a class="skip-link" href="#main">' + t.skip + '</a>');
     header.innerHTML =
       '<div class="site-header__inner">' +
-        '<a class="brand" href="' + base + current.start + '">' +
+        '<a class="brand" href="' + base + 'index.html">' +
           '<img src="' + root + 'images/logo-full-night2.png" alt="Bats of Central Asia — ' + t.title + '" width="1080" height="1350">' +
         '</a>' +
         '<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-panel">' +
@@ -118,7 +124,7 @@
               '</form>' +
               '<details class="lang">' +
                 '<summary class="lang__current" aria-label="' + t.langs + '">' + lang.toUpperCase() + '</summary>' +
-                '<ul class="lang__list">' + langs + '</ul>' +
+                '<ul class="lang__list" translate="no">' + langs + '</ul>' +
               '</details>' +
             '</div>' +
             '<a class="contact-btn" href="' + base + 'about.html#contacts">' + t.contact + '</a>' +
