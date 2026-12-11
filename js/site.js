@@ -41,7 +41,7 @@
       nav: { 'encyclopedia.html': 'Летучие&nbsp;мыши Центральной&nbsp;Азии', 'help.html': 'Помощь летучим&nbsp;мышам', 'myths.html': 'Они опасные?', 'materials.html': 'Материалы', 'about.html': 'О&nbsp;нас' },
       title: 'Летучие мыши Центральной Азии',
       contact: 'Связаться с нами', search: 'Поиск по сайту',
-      skip: 'Перейти к содержимому', menu: 'Меню', mainNav: 'Главное меню', langs: 'Выбор языка', social: 'Соцсети',
+      skip: 'Перейти к содержимому', menu: 'Меню', mainNav: 'Главное меню', language: 'Язык', langs: 'Выбор языка', social: 'Соцсети',
       speciesCount: function (n, total) {
         var f = n % 10 === 1 && n % 100 !== 11 ? 'вид' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'вида' : 'видов';
         return n + ' ' + f + ' из ' + total;
@@ -52,7 +52,7 @@
       nav: { 'encyclopedia.html': 'Bats of Central Asia', 'help.html': 'Help bats', 'myths.html': 'Are they dangerous?', 'materials.html': 'Materials', 'about.html': 'About us' },
       title: 'Bats of Central Asia',
       contact: 'Contact us', search: 'Search the site',
-      skip: 'Skip to content', menu: 'Menu', mainNav: 'Main navigation', langs: 'Choose language', social: 'Social media',
+      skip: 'Skip to content', menu: 'Menu', mainNav: 'Main navigation', language: 'Language', langs: 'Choose language', social: 'Social media',
       speciesCount: function (n, total) { return n + ' of ' + total + ' species'; },
       footerDraft: 'Site under construction.'
     },
@@ -60,7 +60,7 @@
       nav: { 'encyclopedia.html': 'Markaziy Osiyo koʻrshapalaklari', 'help.html': 'Koʻrshapalaklarga yordam', 'myths.html': 'Ular xavflimi?', 'materials.html': 'Materiallar', 'about.html': 'Biz haqimizda' },
       title: 'Markaziy Osiyo koʻrshapalaklari',
       contact: 'Biz bilan bogʻlanish', search: 'Saytdan qidirish',
-      skip: 'Asosiy mazmunga oʻtish', menu: 'Menyu', mainNav: 'Asosiy menyu', langs: 'Tilni tanlash', social: 'Ijtimoiy tarmoqlar',
+      skip: 'Asosiy mazmunga oʻtish', menu: 'Menyu', mainNav: 'Asosiy menyu', language: 'Til', langs: 'Tilni tanlash', social: 'Ijtimoiy tarmoqlar',
       speciesCount: function (n, total) { return total + ' ta turdan ' + n + ' tasi'; },
       footerDraft: 'Sayt ishlab chiqilmoqda.'
     }
@@ -101,7 +101,7 @@
         href = 'https://translate.google.com/translate?sl=ru&amp;tl=' + L.code + '&amp;u=' + encodeURIComponent(original);
       }
       langs += '<li><a href="' + href + '" hreflang="' + L.code + '" lang="' + L.code + '"' +
-        (L.code === lang ? ' aria-current="true"' : ' title="Автоматический перевод Google"') + '>' + L.code.toUpperCase() + ' · ' + L.name + '</a></li>';
+        (L.code === 'ru' ? '' : ' title="Автоматический перевод Google"') + '>' + L.code.toUpperCase() + ' · ' + L.name + '</a></li>';
     }
 
     header.insertAdjacentHTML('beforebegin', '<a class="skip-link" href="#main">' + t.skip + '</a>');
@@ -123,7 +123,7 @@
                 '<input class="search__input" type="search" name="q" aria-label="' + t.search + '" placeholder="' + t.search + '">' +
               '</form>' +
               '<details class="lang">' +
-                '<summary class="lang__current" aria-label="' + t.langs + '">' + lang.toUpperCase() + '</summary>' +
+                '<summary class="lang__current" aria-label="' + t.langs + '">' + t.language + '</summary>' +
                 '<ul class="lang__list" translate="no">' + langs + '</ul>' +
               '</details>' +
             '</div>' +
