@@ -9,6 +9,18 @@
   <link rel="stylesheet" href="css/page.css?v=full-width-nav">
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <script>document.documentElement.classList.add('js')</script>
+  <script>
+    // Сохраняем ссылки из старых публикаций и закладок.
+    function openHelpTopic() {
+      const topic = location.hash.slice(1).replace(/-title$/, '');
+      if (['indoors', 'ground', 'house', 'demolition'].includes(topic)) {
+        location.replace('help/' + topic + '.html' + location.search);
+      }
+    }
+    openHelpTopic();
+    window.addEventListener('hashchange', openHelpTopic);
+    window.addEventListener('pageshow', openHelpTopic);
+  </script>
   <script src="js/site.js" defer></script>
 </head>
 <body>
@@ -19,155 +31,13 @@
       <h1 class="page-title">Если вы обнаружили летучую мышь</h1>
       <p class="page-subtitle help-page__lead">Если вы обнаружили летучую мышь в необычном месте — скорее всего, она в беде. Но вы можете ей помочь!</p>
 
-      <nav class="situations" aria-label="Выберите ситуацию">
-        <a class="situation" href="#indoors">Летучая мышь залетела в квартиру или помещение</a>
-        <a class="situation" href="#ground">Нашли летучую мышь на земле на улице, она не летает</a>
-        <a class="situation" href="#house">Летучие мыши поселились во внешней части дома<small>(на чердаке, за шифером, в других местах)</small></a>
-        <a class="situation" href="#demolition">Летучие мыши живут в доме, который собираются снести</a>
+      <nav id="situations" class="situations" aria-label="Выберите ситуацию">
+        <a class="situation" href="help/indoors.html">Летучая мышь залетела в квартиру или помещение</a>
+        <a class="situation" href="help/ground.html">Нашли летучую мышь на земле на улице, она не летает</a>
+        <a class="situation" href="help/house.html">Летучие мыши поселились во внешней части дома<small>(на чердаке, за шифером, в других местах)</small></a>
+        <a class="situation" href="help/demolition.html">Летучие мыши живут в доме, который собираются снести или отремонтировать</a>
       </nav>
       <p class="help-page__cta"><a class="gold-btn" href="#contacts">Контакты специалистов (бесплатно, круглосуточно)</a></p>
-
-      <section class="help-block help-block--indoors" id="indoors" aria-labelledby="indoors-title">
-        <h2 class="help-block__title" id="indoors-title">Летучая мышь летает по моей квартире/помещению</h2>
-        <p class="help-block__intro">Иногда летучие мыши могут залетать в квартиры. Бояться не нужно — они не нападают на человека, и от них невозможно чем-то заразиться, если соблюдать простые правила. Инструкция с пояснениями как помочь летучей мышке безопасно вернуться на волю. </p>
-        <p class="help-block__links"><span class="tag-btn tag-btn--soon"><a href="https://youtu.be/6FKgPAZWjz0?si=B75dc0uHNyJB7J_O&t=110" target="_blank" rel="noopener">Видеоинструкция</a></span></p>
-        <div class="help-block__body">
-          <ol class="help-steps">
-          <li class="help-step">
-            <span class="help-step__num" aria-hidden="true">1</span>
-            <p><span class="visually-hidden">Шаг 1. </span>Уберите из комнаты домашних животных и закройте дверь в комнату. В вечернее теплое время отдёрните шторы и откройте окно. Не выключайте свет и оставайтесь в комнате: <u>проследите за тем, как летучая мышь вылетит из квартиры</u>, или <u>куда она сядет</u>. Не пытайтесь сбить её полотенцем или другими предметами — вы погубите редкое и полезное для человека существо <!-- <s>(и будете навеки прокляты)</s>. Рано или поздно она куда-то приземлится — ваша задача увидеть, куда именно.--> </p>
-          </li>
-          <li class="help-step">
-            <span class="help-step__num" aria-hidden="true">2</span>
-            <p><span class="visually-hidden">Шаг 2. </span>Если летучая мышь не вылетела, подождите: рано или поздно она куда-то приземлится. Важно заметить куда именно. Не упуская зверька из вида, найдите закрывающуюся коробку, сделайте небольшие дырочки для воздуха, наденьте плотные перчатки или возьмите полотенце. <u>Не трогайте летучую мышь голыми руками.</u></p>
-          </li>
-          <li class="help-step">
-            <span class="help-step__num" aria-hidden="true">3</span>
-            <p><span class="visually-hidden">Шаг 3. </span>Аккуратно и нежно накройте летучую мышь полотенцем и вместе с ним положите в коробку. Летучая мышь может издавать громкие звуки — не пугайтесь, её можно понять.
-Поставьте коробку в тёмное и прохладное место подальше от батарей и сквозняков. <u>Свяжитесь со специалистами.</u> Летучие мыши — мирные животные, но в случае опасности как и все могут кусаться и издавать пугающие звуки. Будьте к этому готовы, но не бойтесь: если вы действуете по инструкции, вам ничего не угрожает.</u></p>
-          </li>
-          <li class="help-step">
-            <span class="help-step__num" aria-hidden="true">4</span>
-            <p><span class="visually-hidden">Шаг 4. </span>Даже если в вашем городе нет специалистов — можно связаться с любым реабилитационным центром рукокрылых. Там подскажут как лучше поступить, исходя из ситуации. Однако в случае ядерной войны, вам придётся выпускать летучую мышь самостоятельно. Пожалуйста, пользуйтесь дальнейшей инструкцией только если у вас действительно нет возможности связаться с реабилитаторами.</p>
-          </li>
-		  <li class="help-step">
-            <span class="help-step__num" aria-hidden="true">5</span>
-            <p><span class="visually-hidden">Шаг 5. </span>Убедитесь что температура воздуха выше +15 °C, нет ветра и в течение ночи не обещают осадков. Выходите после наступления темноты <s>на кладбище</s> во двор. Наденьте перчатки, откройте коробку и подождите, когда летучая мышь <u>вылетит сама</u>. Может пройти несколько минут или даже десятков минут — летучей мыши надо разогреться и сориентироваться. 
-(Параллельно можете позвать детей со всего двора и рассказать про летучих мышей — они будут в восторге, когда оно вылетит, и непременно начнут здороваться с вами при каждой встрече).</p>
-          </li>
-			<li class="help-step">
-            <span class="help-step__num" aria-hidden="true">6</span>
-            <p><span class="visually-hidden">Шаг 6. </span><u>Расскажите своим друзьям</u> про эту историю, замечательных летучих мышей и ваш смелый благородный поступок. Теперь вы - хранитель великого тайного знания, что летучие мыши - друзья человека, амбассадор рукокрылых, и просто хороший человек.</p>
-          </li>
-          </ol>
-          <aside class="nots">
-            <h3 class="nots__title">Шесть «не» </h3>
-            <ul>
-            <li>Не трогайте зверька голыми руками.</li>
-            <li>Ни в коем случае не сбивайте её в полете.</li>
-			<li>Не выбрасывайте на улицу и не оставляйте на земле.</li>
-            <li>Не кормите без консультации со специалистом.</li>
-            <li>Не оставляйте её дома.</li>
-            <li>Не выпускайте днём или в холод (ниже +10 °C).</li>
-            
-            </ul>
-          </aside>
-        </div>
-        <!-- TODO: заменить заглушки фотографиями — внутрь figure.photo-slot вместо span положить img с alt -->
-      <!--   <div class="photo-strip">
-          <figure class="photo-slot"><span>Фото</span></figure>
-          <figure class="photo-slot"><span>Фото</span></figure>
-          <figure class="photo-slot"><span>Фото</span></figure>
-          <figure class="photo-slot"><span>Фото</span></figure>
-          <figure class="photo-slot"><span>Фото</span></figure>
-        </div> -->
-        <p class="help-block__poster"><a class="tag-btn" href="materials/posters.html">Постер</a></p>
-      </section>
-      <section class="help-block help-block--ground" id="ground" aria-labelledby="ground-title">
-        <h2 class="help-block__title" id="ground-title">Летучая мышь на земле</h2>
-        <p class="help-block__intro">Если летучая мышь лежит на земле — это ненормально, и ей нужна помощь человека. Не переживайте, это не сложно, и вам возможно даже понравится.</p>
-        <div class="help-block__body">
-          <ol class="help-steps">
-          <li class="help-step">
-            <span class="help-step__num" aria-hidden="true">1</span>
-            <p><span class="visually-hidden">Шаг 1. </span>Огородите летучую мышь, чтобы ее не повредили люди и другие животные. Свяжитесь со специалистами, опишите ситуацию. </p>
-          </li>
-          <li class="help-step">
-            <span class="help-step__num" aria-hidden="true">2</span>
-            <p><span class="visually-hidden">Шаг 2. </span>В идеальной ситуации: наденьте плотные перчатки или возьмите плотную ткань. Найдите коробку с крышкой, сделайте дырочки для воздуха. Аккуратно накройте летучую мышь тканью и переложите в коробку с небольшими отверстиями для воздуха. <u>Переходите к пункту 3 если лм залетела к вам домой</u> </p>
-          </li>
-			  <!--Надо подчеркнутый в предыдущем абзаце текст снабдить ссылкой-переходом на п3 -->
-          <li class="help-step">
-            <span class="help-step__num" aria-hidden="true">3</span>
-            <p><span class="visually-hidden">Шаг 3. </span>В неидеальной ситуации (которые обычно и случаются), например, если вы находитесь далеко от города и нет возможности помочь.
-Найдите что-то что может защитить ваши руки или даже картонка, посадите летучую мышь в темное и прохладное место (например, на ствол дерева), сделайте фото и сообщите нам координаты. </p>
-          </li>
-          <li class="help-step">
-            <span class="help-step__num" aria-hidden="true">4</span>
-            <p><span class="visually-hidden">Шаг 4. </span>Свяжитесь со специалистами. Ослабленную или раненую летучую мышь нельзя просто выпустить — сначала её должен осмотреть специалист.</p>
-          </li>
-          </ol>
-        </div>
-        <!-- TODO: заменить заглушки фотографиями — внутрь figure.photo-slot вместо span положить img с alt -->
-       <!--  <div class="photo-strip">
-          <figure class="photo-slot"><span>Фото</span></figure>
-          <figure class="photo-slot"><span>Фото</span></figure>
-          <figure class="photo-slot"><span>Фото</span></figure>
-        </div>-->
-      </section>
-      <section class="help-block help-block--house" id="house" aria-labelledby="house-title">
-        <h2 class="help-block__title" id="house-title">Летучие мыши поселились у вас в доме?</h2>
-        <p class="help-block__intro">Колония на чердаке, за шифером или обшивкой — не повод для паники: летучие мыши ничего не грызут, не переносят заболевания и не портят дом. Многие люди даже покупают домики для летучих мышей, чтобы привлечь их на свой участок. Меньше комаров, меньше вредителей, меньше пестицидов...</p>
-        <div class="help-block__body">
-          <ol class="help-steps">
-          <li class="help-step">
-            <span class="help-step__num" aria-hidden="true">1</span>
-            <p><span class="visually-hidden">Шаг 1. </span>Если летучие мыши вам не мешают — просто наслаждайтесь сожительством. Оберегайте колонию. <u>Она не нанесет вам вреда. </u></p>
-          </li>
-          <li class="help-step">
-            <span class="help-step__num" aria-hidden="true">2</span>
-            <p><span class="visually-hidden">Шаг 2. </span>Помёт летучих мышей сухой и почти без запаха. Подстелите плёнку под местом, где они живут, и убирайте его в перчатках. Кстати, это отличное удобрение.</p>
-          </li>
-          <li class="help-step">
-            <span class="help-step__num" aria-hidden="true">3</span>
-            <p><span class="visually-hidden">Шаг 3. </span>Если колония всё-таки вам мешает — свяжитесь со специалистами, мы бесплатно поможем безопасно и грамотно переселить ее.</p>
-          </li>
-          <li class="help-step">
-            <span class="help-step__num" aria-hidden="true">4</span>
-            <p><span class="visually-hidden">Шаг 4. </span>Пожалуйста, не тревожьте колонию в период размножения (апрель -август), когда детёныши не умеют летать, и в зимнее время, когда рукокрылые находятся в спячке.</p>
-          </li>
-		  
-          </ol>
-        </div>
-        <!-- TODO: заменить заглушки фотографиями — внутрь figure.photo-slot вместо span положить img с alt -->
-       <!--  <div class="photo-strip">
-          <figure class="photo-slot"><span>Фото</span></figure>
-          <figure class="photo-slot"><span>Фото</span></figure>
-          <figure class="photo-slot"><span>Фото</span></figure>
-        </div>-->
-      </section>
-      <section class="help-block help-block--demolition" id="demolition" aria-labelledby="demolition-title">
-        <h2 class="help-block__title" id="demolition-title">Летучие мыши живут в доме, который собираются снести или отремонтировать</h2>
-        <p class="help-block__intro">Снос или реконструкция здания с колонией внутри — это гибель десятков или сотен животных. </p>
-        <div class="help-block__body">
-          <ol class="help-steps">
-          <li class="help-step">
-            <span class="help-step__num" aria-hidden="true">1</span>
-            <p><span class="visually-hidden">Шаг 1. </span>Пожалуйста, <u>свяжитесь со специалистами</u> как можно раньше.</p>
-          </li>
-          <li class="help-step">
-            <span class="help-step__num" aria-hidden="true">2</span>
-            <p><span class="visually-hidden">Шаг 2. </span>Специалисты обследуют здание и определят, когда животные его покидают или переселят колонию.</p>
-          </li>
-                    </ol>
-        </div>
-        <!-- TODO: заменить заглушки фотографиями — внутрь figure.photo-slot вместо span положить img с alt -->
-       <!-- <div class="photo-strip">
-          <figure class="photo-slot"><span>Фото</span></figure>
-          <figure class="photo-slot"><span>Фото</span></figure>
-          <figure class="photo-slot"><span>Фото</span></figure>
-        </div> -->
-      </section>
 
       <section class="help-contacts" id="contacts" aria-labelledby="contacts-title">
         <h2 id="contacts-title">Контакты специалистов</h2>
