@@ -4,12 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Специалистам — Летучие мыши Центральной Азии</title>
-  <meta name="description" content="Красные книги пяти стран Центральной Азии и сведения об охранном статусе рукокрылых.">
+  <meta name="description" content="Научная литература о рукокрылых и Красные книги пяти стран Центральной Азии.">
   <meta name="theme-color" content="#162D39">
   <link rel="stylesheet" href="../css/page.css?v=full-width-nav">
   <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
   <script>document.documentElement.classList.add('js')</script>
   <script src="../js/site.js" defer></script>
+  <style>
+    .lit-nav { display: flex; flex-wrap: wrap; gap: .6rem 1rem; margin: 1rem 0; }
+    .lit-nav a { display: inline-block; padding: .35rem .75rem; border: 1px solid var(--line); border-radius: 1.5rem; color: var(--sand); }
+    .lit-nav a:hover, .lit-nav a:focus-visible { color: var(--night); background: var(--sand); }
+    .prose [id] { scroll-margin-top: 9rem; }
+    .prose li { overflow-wrap: anywhere; }
+    .prose li + li { margin-top: 1rem; }
+    #literature h3 { color: var(--sand); margin: 1.6rem 0 .6rem; }
+  </style>
 </head>
 <body>
   <header class="site-header" id="site-header"></header>
@@ -25,14 +34,15 @@
       </nav>
       <h1>Специалистам</h1>
       <div class="prose">
+        <nav class="lit-nav" aria-label="Материалы для специалистов"><a href="#literature">Научная литература</a><a href="#red-books">Красные книги</a></nav>
         <h2 id="red-books">Красные книги стран Центральной Азии</h2>
         <p>В <a href="../encyclopedia/species.html">каталоге рукокрылых</a> выберите страну и включите фильтр по Красной книге. На странице каждого вида рядом с категорией указан источник.</p>
         <ul>
           <li><strong>Казахстан</strong> · 5-е издание, 2026. Том 1 «Животные».<br>
             <a href="https://kazredbook.kz/ru/">Электронная Красная книга Казахстана</a></li>
-          <li id="kg"><strong>Кыргызстан</strong> · 2-е издание, 2006.<br>
-            <a href="https://fauna.kg/wp-content/uploads/2020/07/Red_Book_KR-2-2007.pdf">Красная книга Кыргызской Республики (PDF)</a> ·
-            <a href="https://faolex.fao.org/docs/pdf/kyr104340.pdf#page=8">Утверждённый перечень видов (PDF)</a></li>
+          <li id="kg"><strong>Кыргызстан</strong> · 2-е издание, 2006. Ниже приведены ссылки на утверждённые списки видов. Категории указаны по книге.<br>
+            <a href="https://cbd.minjust.gov.kg/7-10707/edition/354076/ru">Постановление № 170 на сайте Минюста КР</a> ·
+            <a href="https://faolex.fao.org/docs/pdf/kyr104340.pdf#page=8">Перечень видов в базе ФАО (PDF)</a></li>
           <li><strong>Таджикистан</strong> · 3-е издание, 2024. Том 2 «Животные».<br>
             <a href="https://khkt.tj/ru/fehrist/kitob/item/kitobi-surkhi-um-urii-to-ikiston-2.html">Библиографическая запись тома</a> ·
             <a href="https://khovar.tj/rus/2025/07/prezentovano-trete-izdanie-krasnoj-knigi-tadzhikistana-kuda-voshli-304-vida-rastenij-i-242-vida-zhivotnyh/">Презентация издания в 2025 году</a></li>
@@ -45,6 +55,49 @@
         <h2>Как сверять названия и категории</h2>
         <p>В Красной книге Кыргызстана пять видов рукокрылых. Каспийскую широкоушку (<i>Barbastella caspica</i>) ищите по названию «азиатская широкоушка» (<i>Barbastella leucomelas</i>), а туркестанского стрелоуха (<i>Otonycteris leucophaea</i>) — по названию «белобрюхий стрелоух» (<i>Otonycteris hemprichii</i>).</p>
         <p>В карточках видов для Таджикистана пока приведены категории из издания 2017 года. При цитировании указывайте год того издания, по которому проверили статус.</p>
+        <section id="literature" aria-labelledby="lit-title">
+          <h2 id="lit-title">Рукокрылые Центральной Азии в научной литературе</h2>
+          <p>Для проверки видового состава начните с регионального списка. За сведениями о конкретных находках, убежищах и численности обратитесь к работам по странам. В старых сводках виды могут быть объединены под одним названием.</p>
+          <nav class="lit-nav" aria-label="Публикации по странам">
+            <a href="#lit-kz">Казахстан</a> <a href="#lit-kg">Кыргызстан</a> <a href="#lit-tj">Таджикистан</a> <a href="#lit-tm">Туркменистан</a> <a href="#lit-uz">Узбекистан</a>
+          </nav>
+          <h3>Все пять стран</h3>
+          <ul>
+            <li>Adzhigildyaev P. (2026). <a href="https://ipt.wingeds.world/resource?r=central_asia_mammals">Checklist of the mammals of Central Asia</a>. Обновляемый список млекопитающих. Для отбора рукокрылых используйте название отряда <i>Chiroptera</i>. Набор данных доступен на условиях CC0.</li>
+            <li>Benda P., Hanák V., Červený J. (2011). <a href="https://nm.cz/admin/files/PM/download/zivotopisy-publikace/benda2011aszb.pdf">Bats from Transcaucasia and West Turkestan in collection of the National Museum, Prague</a> (PDF). <i>Acta Societatis Zoologicae Bohemicae</i>, 75, 159–222. Музейные экземпляры из пяти стран, в том числе с юга Казахстана. Для Кыргызстана представлены 15 видов из 14 местонахождений.</li>
+          </ul>
+          <h3 id="lit-kz">Казахстан</h3>
+          <ul>
+            <li>Бекенов А. и др. (1985). <a href="https://rusmam.ru/literature/view?id=3328">Млекопитающие Казахстана. Т. 4. Насекомоядные и рукокрылые</a>. Алма-Ата, 280 с. Библиографическая запись общереспубликанской сводки.</li>
+            <li>Шакула Г. В., Шакула Ф. В. (2022). <a href="https://journals.bsu.ru/content/articles/3206.pdf">Летучие мыши (Chiroptera) Туркестанской области Казахстана</a> (PDF). <i>Природа Внутренней Азии</i>, 2–3, 78–88. Очерки о распространении и биологии 16 видов на юге страны.</li>
+          </ul>
+          <h3 id="lit-kg">Кыргызстан</h3>
+          <ul>
+            <li>Янушевич А. И. и др. (1972). <a href="https://search.rsl.ru/ru/record/01007376786">Млекопитающие Киргизии</a>. Фрунзе, Илим, 463 с. Историческая сводка по всей стране в каталоге Российской государственной библиотеки.</li>
+            <li>Рыбин С. Н. (1980). Рукокрылые южной Киргизии. В кн. <i>Вопросы териологии. Рукокрылые (Chiroptera)</i>. Москва, Наука, с. 87–95.</li>
+            <li>Rybin S. N., Horáček I., Červený J. (1989). Bats of southern Kirghizia: distribution and faunal status. <i>European Bat Research 1987</i>, 421–441. Сводка по распространению рукокрылых юга Кыргызстана.</li>
+            <li>Dundarova H. et al. (2021). <a href="https://www.acta-zoologica-bulgarica.eu/2021/002569.pdf">Underground Habitats as a Unit for Bat Conservation in Southwestern Kyrgyzstan</a> (PDF). <i>Acta Zoologica Bulgarica</i>, 73(4), 597–605. Летние и зимние обследования подземных убежищ, оценки численности и угрозы для колоний на юго-западе страны.</li>
+          </ul>
+          <h3 id="lit-tj">Таджикистан</h3>
+          <ul>
+            <li>Хабилов Т. К. (1992). <i>Фауна Республики Таджикистан. Т. XX, ч. VII. Млекопитающие. Рукокрылые</i>. Душанбе, Дониш, 351 с. Национальная монография для сравнения с более поздними исследованиями.</li>
+            <li>Хабилов Т. К., Таджибаева Д. Э. (2016). <i>Рукокрылые Таджикистана</i>. LAP Lambert Academic Publishing. ISBN 978-3-659-95138-1. Сборник работ 2011–2016 годов.</li>
+            <li>Хабилов Т. К., Таджибаева Д. Э. (2021). <a href="https://zmmu.msu.ru/bats/biblio/plec24/p35_49.pdf">О современном статусе представителей отряда рукокрылых (Chiroptera) на территории Таджикистана</a> (PDF). <i>Plecotus et al.</i>, 24, 35–49. Распространение по районам и изменения численности за 45 лет наблюдений.</li>
+            <li>Benda P. et al. (2024). <a href="https://repozitar.cz/repo/96986/88-1.pdf?obdobi=77%3Bkod%3DT583%3Blang%3Den">New records of bats and their ectoparasites from Tajikistan with a review of these faunas of the country including a description of a new species of horseshoe bat</a> (PDF). <i>Acta Societatis Zoologicae Bohemicae</i>, 88, 1–213. Обзор не менее 416 регистраций, карты распространения и описание нового вида подковоноса. <a href="https://zenodo.org/records/18034954">Библиографическая запись</a>.</li>
+          </ul>
+          <h3 id="lit-tm">Туркменистан</h3>
+          <ul>
+            <li>Рустамов А. К. (2011). <a href="https://tehranconvention.org/system/files/turkmenistan/turkmenistan_fauna_its_protection_book.pdf">Животный мир Туркменистана и его охрана (на примере позвоночных животных)</a> (PDF). Ашхабад, Ылым. В разделе о млекопитающих для рукокрылых указаны районы распространения и типы убежищ.</li>
+            <li>Марочкина В. В., Банникова А. А., Крускоп С. В., Лебедев В. С. (2013). Таксономический обзор современной фауны млекопитающих Туркменистана. В сб. <a href="https://zmmu.msu.ru/menzbir/publ/Collection%20of%20articles.pdf#page=207">Изучение биоразнообразия Туркменистана (позвоночные животные)</a> (PDF), с. 207–243. Для сверки видового состава и систематики.</li>
+          </ul>
+          <h3 id="lit-uz">Узбекистан</h3>
+          <ul>
+            <li>Богданов О. П. (1953). <i>Фауна Узбекской ССР. Т. III. Млекопитающие. Вып. 2. Рукокрылые</i>. Ташкент, Издательство АН УзССР, 158 с. Базовая сводка по стране для работы с историческими находками.</li>
+            <li>Грицина М. А., Нуриджанов Д. А., Абдураупов Т. В. (2013). <a href="https://zmmu.msu.ru/bats/biblio/plec16/uzbek14.pdf">Некоторые новые находки рукокрылых в Узбекистане</a> (PDF). <i>Plecotus et al.</i>, 15–16, 44–52. Дополнение к сведениям о распространении по материалам полевых исследований.</li>
+          </ul>
+          <p class="note">Публикации открываются на сайтах журналов, научных организаций и репозиториев. Для работ без ссылки приведены данные для поиска в библиотеках. Перед перепечаткой текста, карт или фотографий проверьте условия использования у правообладателя.</p>
+          <p><a href="#red-books">К Красным книгам</a></p>
+        </section>
       </div>
     </article>
   </main>
