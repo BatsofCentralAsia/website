@@ -36,7 +36,7 @@
       padding:8px 10px; font:500 .78rem/1.4 var(--sans);
       letter-spacing:.13em; text-transform:uppercase; color:var(--sand);
     }
-    .group-heading svg { width:22px; height:22px }
+    .group-heading { min-height:42px }
     .group-toggle { display:none }
     .group-list { position:relative; list-style:none; margin:0; padding:0 0 0 var(--branch) }
     .group-link {
@@ -103,16 +103,16 @@
       font:500 .86rem var(--sans); color:var(--sand); background:var(--night-2);
       border:1px solid var(--line); border-radius:12px;
     }
-    .view-switch svg { width:20px; height:20px; transition:transform .2s }
-    .view-switch[aria-expanded="false"] svg { transform:rotate(180deg) }
+    .view-switch svg { width:22px; height:22px }
     .view-switch:hover, .view-switch:focus-visible { color:white; border-color:var(--sand) }
     .view-switch span, .catalog-layout.is-flat .group-heading,
     .catalog-layout.is-flat .group-toggle, .catalog-layout.is-flat .group-body,
     .catalog-layout.is-flat .catalog-results, .classic-grid[hidden] { display:none }
     .classic-grid { margin:0; min-width:0 }
     @media(min-width:1000px) and (hover:hover) {
-      .js .group-nav { margin-left:-48px; padding-left:48px; z-index:2 }
-      .view-switch { position:sticky; top:0; float:left; margin-left:-48px }
+      .js .group-nav { z-index:2 }
+      .view-switch { position:sticky; top:0; float:right; z-index:1 }
+      .is-flat .view-switch { float:left; margin-left:-48px }
       .catalog-layout.is-flat { grid-template-columns:0 minmax(0,1fr); gap:0 }
       .catalog-layout.is-flat .group-nav { border:0; padding-right:0; overflow:visible }
     }
@@ -123,7 +123,6 @@
       .is-flat .view-switch { width:100%; justify-content:flex-start; padding:0 12px }
       .is-flat .view-switch span { display:inline }
     }
-    @media(prefers-reduced-motion:reduce) { .view-switch svg { transition:none } }
   </style>
 </head>
 <body>
@@ -161,12 +160,10 @@
       <div class="catalog-layout">
         <nav class="group-nav" aria-label="Роды рукокрылых">
           <button type="button" class="view-switch" aria-expanded="true" aria-controls="genera" title="Скрыть филогению и вернуть исходный порядок" aria-label="Скрыть филогению и вернуть исходный порядок">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 12h4V4h14M6 12v5h6M12 12v9m0-9h8m-8 9h8"/><circle cx="20" cy="4" r="1.5"/><circle cx="20" cy="12" r="1.5"/><circle cx="20" cy="21" r="1.5"/></svg>
             <span>Показать роды и дерево</span>
           </button>
-          <div class="group-heading">Роды
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 12h4V4h14M6 12v5h6M12 12v9m0-9h8m-8 9h8"/><circle cx="20" cy="4" r="1.5"/><circle cx="20" cy="12" r="1.5"/><circle cx="20" cy="21" r="1.5"/></svg>
-          </div>
+          <div class="group-heading">Роды</div>
           <button type="button" class="group-toggle" aria-expanded="false" aria-controls="genera">Роды</button>
           <div class="group-body" id="genera">
             <svg class="group-tree" viewBox="0 0 72 520" preserveAspectRatio="none" role="img" aria-label="Упрощённое филогенетическое дерево родов каталога">
