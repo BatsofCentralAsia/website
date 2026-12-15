@@ -74,71 +74,87 @@
     #situations .flying { fill: var(--night-2); }
     #situations .wing-left { transform-origin: 38px 24px; }
     #situations .wing-right { transform-origin: 44px 24px; }
-    @media (prefers-reduced-motion: no-preference) {
-      #situations .situation { transition: background-color .2s, border-color .2s; }
-      #situations .situation.playing .ground-bat {
-        transform-origin: 24px 36px;
-        animation: try-lift 1.35s linear 2;
-      }
-      #situations .situation.playing .roost {
-        transform-origin: 35px 18px;
-        animation: roost-sway 1.6s ease-in-out;
-      }
-      #situations .situation.playing .pane {
-        transform-origin: 22px 23px;
-        animation: open-pane 1.2s ease-in-out;
-      }
-      #situations .situation.playing .tool {
-        transform-origin: 30px 26px;
-        animation: turn-tool .7s ease-in-out 2;
-      }
-      #situations .situation.playing .flying {
-        transform-origin: 41px 23px;
-        animation: fly-by 3.6s ease-in-out;
-      }
-      #situations .situation.playing .wing-left {
-        animation: beat-left .36s ease-in-out 10;
-      }
-      #situations .situation.playing .wing-right {
-        animation: beat-right .36s ease-in-out 10;
-      }
-      @keyframes beat-left { 50% { transform: rotate(-52deg); } }
-      @keyframes beat-right { 50% { transform: rotate(52deg); } }
-      @keyframes fly-by {
-        25% { transform: translate(3px,-11px) rotate(12deg); }
-        70% { transform: translate(0,9px) rotate(-10deg); }
-      }
-      @media (min-width: 36.01em) {
-        #situations .situation.playing .flying {
-          animation-name: fly-across;
-        }
-        @keyframes fly-across {
-          24% { transform: translate(calc(42cqw - 2.8rem), -12px) rotate(14deg); }
-          48% { transform: translate(-2rem, -27px) rotate(-10deg); }
-          70% { transform: translate(calc(-42cqw + .55rem), 10px) rotate(-15deg); }
-          88% { transform: translate(-4rem, -16px) rotate(12deg); }
-        }
-      }
-      #situations .flutter-left { transform-origin: 18px 30px; --lift: 29deg; }
-      #situations .flutter-right { transform-origin: 30px 30px; --lift: -29deg; }
-      #situations .situation.playing .ground-bat :is(.flutter-left, .flutter-right) {
-        animation: ground-flutter 1.35s ease-in-out 2;
-      }
-      @keyframes ground-flutter {
-        0%, 14%, 28%, 42%, 100% { transform: skewY(0deg); }
-        7%, 21%, 35% { transform: skewY(var(--lift)); }
-      }
-      @keyframes try-lift {
-        0%, 14% { transform: translateY(0); animation-timing-function: ease-out; }
-        40% { transform: translateY(-14px) rotate(-6deg); animation-timing-function: ease-in; }
-        63% { transform: translateY(0); animation-timing-function: ease-out; }
-        70% { transform: translateY(-2px) rotate(2deg); animation-timing-function: ease-in; }
-        78%, 100% { transform: translateY(0); }
-      }
-      @keyframes roost-sway { 25% { transform: rotate(19deg); } 65% { transform: rotate(-14deg); } }
-      @keyframes open-pane { 50% { transform: scaleX(1.3); } }
-      @keyframes turn-tool { 50% { transform: rotate(-28deg); } }
+    #card-motion:not([hidden]) {
+      display: block;
+      margin: 0 auto 1rem;
+      padding: .55rem 1rem;
+      min-height: 44px;
+      font: inherit;
+      color: var(--sand);
+      background: var(--night-2);
+      border: 1px solid currentColor;
+      border-radius: 2rem;
+      cursor: pointer;
     }
+    #card-motion:is(:hover, :focus-visible) { color: var(--text); }
+    @media (prefers-reduced-motion: reduce) {
+      #situations:not(.motion-enabled) .situation svg * { animation: none !important; }
+      #situations:not(.motion-enabled) .situation { transition: none !important; }
+    }
+    #situations .situation.restarting svg * { animation: none !important; }
+    #situations .situation { transition: background-color .2s, border-color .2s; }
+    #situations .situation:is(.playing, :hover, :focus-visible) .ground-bat {
+      transform-origin: 24px 36px;
+      animation: try-lift 1.35s linear 2;
+    }
+    #situations .situation:is(.playing, :hover, :focus-visible) .roost {
+      transform-origin: 35px 18px;
+      animation: roost-sway 1.6s ease-in-out;
+    }
+    #situations .situation:is(.playing, :hover, :focus-visible) .pane {
+      transform-origin: 22px 23px;
+      animation: open-pane 1.2s ease-in-out;
+    }
+    #situations .situation:is(.playing, :hover, :focus-visible) .tool {
+      transform-origin: 30px 26px;
+      animation: turn-tool .7s ease-in-out 2;
+    }
+    #situations .situation:is(.playing, :hover, :focus-visible) .flying {
+      transform-origin: 41px 23px;
+      animation: fly-by 3.6s ease-in-out;
+    }
+    #situations .situation:is(.playing, :hover, :focus-visible) .wing-left {
+      animation: beat-left .36s ease-in-out 10;
+    }
+    #situations .situation:is(.playing, :hover, :focus-visible) .wing-right {
+      animation: beat-right .36s ease-in-out 10;
+    }
+    @keyframes beat-left { 50% { transform: rotate(-52deg); } }
+    @keyframes beat-right { 50% { transform: rotate(52deg); } }
+    @keyframes fly-by {
+      25% { transform: translate(3px,-11px) rotate(12deg); }
+      70% { transform: translate(0,9px) rotate(-10deg); }
+    }
+    @media (min-width: 36.01em) {
+      #situations .situation:is(.playing, :hover, :focus-visible) .flying {
+        animation-name: fly-across;
+      }
+      @keyframes fly-across {
+        24% { transform: translate(calc(42cqw - 2.8rem), -12px) rotate(14deg); }
+        48% { transform: translate(-2rem, -27px) rotate(-10deg); }
+        70% { transform: translate(calc(-42cqw + .55rem), 10px) rotate(-15deg); }
+        88% { transform: translate(-4rem, -16px) rotate(12deg); }
+      }
+    }
+    #situations .flutter-left { transform-origin: 18px 30px; --lift: 29deg; }
+    #situations .flutter-right { transform-origin: 30px 30px; --lift: -29deg; }
+    #situations .situation:is(.playing, :hover, :focus-visible) .ground-bat :is(.flutter-left, .flutter-right) {
+      animation: ground-flutter 1.35s ease-in-out 2;
+    }
+    @keyframes ground-flutter {
+      0%, 14%, 28%, 42%, 100% { transform: skewY(0deg); }
+      7%, 21%, 35% { transform: skewY(var(--lift)); }
+    }
+    @keyframes try-lift {
+      0%, 14% { transform: translateY(0); animation-timing-function: ease-out; }
+      40% { transform: translateY(-14px) rotate(-6deg); animation-timing-function: ease-in; }
+      63% { transform: translateY(0); animation-timing-function: ease-out; }
+      70% { transform: translateY(-2px) rotate(2deg); animation-timing-function: ease-in; }
+      78%, 100% { transform: translateY(0); }
+    }
+    @keyframes roost-sway { 25% { transform: rotate(19deg); } 65% { transform: rotate(-14deg); } }
+    @keyframes open-pane { 50% { transform: scaleX(1.3); } }
+    @keyframes turn-tool { 50% { transform: rotate(-28deg); } }
     @media (max-width: 36em) {
       #situations { grid-template-columns: minmax(0, 1fr); }
       #situations .situation {
@@ -159,6 +175,7 @@
       <h1 class="page-title">Если вы обнаружили летучую мышь</h1>
       <p class="page-subtitle help-page__lead">Если вы обнаружили летучую мышь в необычном месте — скорее всего, она в беде. Но вы можете ей помочь!</p>
 
+      <button type="button" id="card-motion" hidden aria-controls="situations">Включить анимацию</button>
       <nav id="situations" class="situations" aria-label="Выберите ситуацию">
         <a class="situation" href="help/indoors.html">
           <svg aria-hidden="true" viewBox="0 0 48 48" overflow="visible">
@@ -198,6 +215,27 @@
         (() => {
           const reduced = matchMedia('(prefers-reduced-motion: reduce)');
           const cards = document.querySelectorAll('#situations .situation');
+          const nav = document.getElementById('situations');
+          const toggle = document.getElementById('card-motion');
+          const key = 'bca-help-animation';
+          function syncMotion() {
+            let enabled = false;
+            try { enabled = sessionStorage.getItem(key) === 'on'; } catch {}
+            nav.classList.toggle('motion-enabled', enabled);
+            toggle.hidden = !reduced.matches;
+            toggle.textContent = enabled ? 'Отключить анимацию' : 'Включить анимацию';
+          }
+          syncMotion();
+          reduced.addEventListener('change', () => {
+            try { sessionStorage.removeItem(key); } catch {}
+            syncMotion();
+          });
+          toggle.addEventListener('click', () => {
+            const enabled = nav.classList.toggle('motion-enabled');
+            try { sessionStorage.setItem(key, enabled ? 'on' : 'off'); } catch {}
+            toggle.textContent = enabled ? 'Отключить анимацию' : 'Включить анимацию';
+            cards.forEach(card => card.classList.toggle('playing', enabled));
+          });
           const previews = new Map();
           const observer = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
             for (const entry of entries) {
@@ -213,10 +251,11 @@
               clearTimeout(timer);
               previews.delete(card);
               if (observer) observer.unobserve(card);
-              if (reduced.matches) return;
+              if (reduced.matches && !nav.classList.contains('motion-enabled')) return;
               // Restart even if the initial preview is still running.
-              card.classList.remove('playing');
+              card.classList.add('restarting');
               void card.offsetWidth;
+              card.classList.remove('restarting');
               card.classList.add('playing');
             }
             card.addEventListener('pointerenter', event => {
