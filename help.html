@@ -22,6 +22,64 @@
     window.addEventListener('pageshow', openHelpTopic);
   </script>
   <script src="js/site.js" defer></script>
+  <style>
+    #situations {
+      padding: 0;
+      border: 0;
+      background: none;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    #situations .situation {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 22px 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--night-2);
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1.45;
+      text-align: center;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+    }
+    #situations svg {
+      width: 3rem;
+      height: 3rem;
+      flex: none;
+      color: var(--sand);
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    #situations .situation:is(:hover, :focus-visible) {
+      background: var(--night-3);
+      border-color: var(--sand);
+      text-decoration: none;
+    }
+    #situations .situation:focus-visible {
+      outline: 3px solid var(--text);
+      outline-offset: 3px;
+    }
+    @media (max-width: 58em) {
+      #situations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 36em) {
+      #situations { grid-template-columns: minmax(0, 1fr); }
+      #situations .situation {
+        flex-direction: row;
+        padding: 14px;
+        text-align: left;
+        text-wrap: pretty;
+      }
+      #situations svg { width: 2.5rem; height: 2.5rem; }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header" id="site-header"></header>
@@ -32,10 +90,22 @@
       <p class="page-subtitle help-page__lead">Если вы обнаружили летучую мышь в необычном месте — скорее всего, она в беде. Но вы можете ей помочь!</p>
 
       <nav id="situations" class="situations" aria-label="Выберите ситуацию">
-        <a class="situation" href="help/indoors.html">Летучая мышь залетела в квартиру или помещение</a>
-        <a class="situation" href="help/ground.html">Нашли летучую мышь на земле на улице, она не летает</a>
-        <a class="situation" href="help/house.html">Летучие мыши поселились во внешней части дома<small>(на чердаке, за шифером, в других местах)</small></a>
-        <a class="situation" href="help/demolition.html">Летучие мыши живут в доме, который собираются снести или отремонтировать</a>
+        <a class="situation" href="help/indoors.html">
+          <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M4 39H44M7 39V7H38V39M23 7V39M7 22H23M38 7L27 12V34L38 39M30 22V25"/></svg>
+          <span>Летучая мышь залетела в квартиру или другое помещение</span>
+        </a>
+        <a class="situation" href="help/ground.html">
+          <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M4 38H44M9 38Q9 33 5 30M9 38L12 33M39 38Q38 32 43 28M39 38L36 34M4 16Q12 12 20 21L21 16L24 19L27 16L28 21Q36 12 44 16Q38 19 38 26Q30 24 24 32Q18 24 10 26Q10 19 4 16Z"/></svg>
+          <span>Летучая мышь на земле и не летает</span>
+        </a>
+        <a class="situation" href="help/house.html">
+          <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M3 23L24 5L45 23M8 23V42H40V23M12 24Q17 21 21 26L22 23L24 25L26 23L27 26Q31 21 36 24Q33 26 33 30Q27 29 24 34Q21 29 15 30Q15 26 12 24Z"/></svg>
+          <span>Летучие мыши поселились в доме</span>
+        </a>
+        <a class="situation" href="help/demolition.html">
+          <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M4 22L24 5L44 22M9 22V41H18M39 22V41H32M23 30A9 9 0 0 1 34 18L28 24L32 28L38 22A9 9 0 0 1 27 34L19 42A2.83 2.83 0 0 1 15 38Z"/></svg>
+          <span>Ремонт или снос дома с летучими мышами</span>
+        </a>
       </nav>
       <p class="help-page__cta"><a class="gold-btn" href="#contacts">Контакты специалистов (бесплатно, круглосуточно)</a></p>
 
