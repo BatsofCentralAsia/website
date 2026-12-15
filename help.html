@@ -74,47 +74,31 @@
     #situations .flying { fill: var(--night-2); }
     #situations .wing-left { transform-origin: 38px 24px; }
     #situations .wing-right { transform-origin: 44px 24px; }
-    @media (prefers-reduced-motion: reduce) {
-      #situations:not(.motion-enabled) .situation svg * { animation: none !important; }
-      #situations:not(.motion-enabled) .situation { transition: none !important; }
-    }
-    #motion-toggle {
-      margin: 0 0 12px;
-      padding: 6px 0;
-      background: transparent;
-      border: 0;
-      color: var(--sand);
-      font: inherit;
-      text-decoration: underline;
-      text-underline-offset: .2em;
-      cursor: pointer;
-    }
-    #situations .situation.restarting svg * { animation: none !important; }
     #situations .situation { transition: background-color .2s, border-color .2s; }
-    #situations .situation:is(.playing, :hover, :focus-visible) .ground-bat {
+    #situations .situation:hover .ground-bat {
       transform-origin: 24px 36px;
       animation: try-lift 1.35s linear 2;
     }
-    #situations .situation:is(.playing, :hover, :focus-visible) .roost {
+    #situations .situation:hover .roost {
       transform-origin: 35px 18px;
       animation: roost-sway 1.6s ease-in-out;
     }
-    #situations .situation:is(.playing, :hover, :focus-visible) .pane {
+    #situations .situation:hover .pane {
       transform-origin: 22px 23px;
       animation: open-pane 1.2s ease-in-out;
     }
-    #situations .situation:is(.playing, :hover, :focus-visible) .tool {
+    #situations .situation:hover .tool {
       transform-origin: 30px 26px;
       animation: turn-tool .7s ease-in-out 2;
     }
-    #situations .situation:is(.playing, :hover, :focus-visible) .flying {
+    #situations .situation:hover .flying {
       transform-origin: 41px 23px;
       animation: fly-by 3.6s ease-in-out;
     }
-    #situations .situation:is(.playing, :hover, :focus-visible) .wing-left {
+    #situations .situation:hover .wing-left {
       animation: beat-left .36s ease-in-out 10;
     }
-    #situations .situation:is(.playing, :hover, :focus-visible) .wing-right {
+    #situations .situation:hover .wing-right {
       animation: beat-right .36s ease-in-out 10;
     }
     @keyframes beat-left { 50% { transform: rotate(-52deg); } }
@@ -124,7 +108,7 @@
       70% { transform: translate(0,9px) rotate(-10deg); }
     }
     @media (min-width: 36.01em) {
-      #situations .situation:is(.playing, :hover, :focus-visible) .flying {
+      #situations .situation:hover .flying {
         animation-name: fly-across;
       }
       @keyframes fly-across {
@@ -136,7 +120,7 @@
     }
     #situations .flutter-left { transform-origin: 18px 30px; --lift: 29deg; }
     #situations .flutter-right { transform-origin: 30px 30px; --lift: -29deg; }
-    #situations .situation:is(.playing, :hover, :focus-visible) .ground-bat :is(.flutter-left, .flutter-right) {
+    #situations .situation:hover .ground-bat :is(.flutter-left, .flutter-right) {
       animation: ground-flutter 1.35s ease-in-out 2;
     }
     @keyframes ground-flutter {
@@ -173,7 +157,6 @@
       <h1 class="page-title">Если вы обнаружили летучую мышь</h1>
       <p class="page-subtitle help-page__lead">Если вы обнаружили летучую мышь в необычном месте — скорее всего, она в беде. Но вы можете ей помочь!</p>
 
-      <button type="button" id="motion-toggle" aria-controls="situations" hidden>Включить анимацию</button>
       <nav id="situations" class="situations" aria-label="Выберите ситуацию">
         <a class="situation" href="help/indoors.html">
           <svg aria-hidden="true" viewBox="0 0 48 48" overflow="visible">
@@ -188,7 +171,7 @@
           <span>Летучая мышь залетела в квартиру или помещение</span>
         </a>
         <a class="situation" href="help/ground.html">
-          <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M3 36H45M6 36L3 32M42 36L45 32"/>
+          <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M3 36H45"/>
             <g class="ground-bat">
               <path class="flutter-left" d="M18 26Q10 15 3 29Q9 27 11 34Q14 31 18 34"/>
               <path class="flutter-right" d="M30 26Q38 15 45 29Q39 27 37 34Q34 31 30 34"/>
@@ -209,92 +192,6 @@
           <span>Летучие мыши живут в доме, который собираются снести или отремонтировать</span>
         </a>
       </nav>
-      <script>
-        (() => {
-          const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-          const cards = document.querySelectorAll('#situations .situation');
-          const nav = document.getElementById('situations');
-          const toggle = document.getElementById('motion-toggle');
-          const key = 'bca-help-animation';
-          const timers = new Map();
-          const enabled = () => !reduced.matches || nav.classList.contains('motion-enabled');
-          const observer = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
-            for (const entry of entries) {
-              if (entry.intersectionRatio >= 0.5 && timers.has(entry.target)) {
-                observer.unobserve(entry.target);
-                schedule(entry.target);
-              }
-            }
-          }, { threshold: 0.5 });
-
-          function play(card) {
-            clearTimeout(timers.get(card));
-            timers.delete(card);
-            if (observer) observer.unobserve(card);
-            if (!enabled()) return;
-            card.classList.add('restarting');
-            void card.offsetWidth;
-            card.classList.remove('restarting');
-            card.classList.add('playing');
-          }
-
-          function schedule(card) {
-            const delay = 200 + 450 * Array.from(cards).indexOf(card);
-            timers.set(card, setTimeout(() => play(card), delay));
-          }
-
-          function refresh() {
-            toggle.hidden = !reduced.matches;
-            toggle.textContent = enabled() ? 'Выключить анимацию' : 'Включить анимацию';
-            if (observer) observer.disconnect();
-            timers.forEach(timer => clearTimeout(timer));
-            timers.clear();
-            cards.forEach(card => {
-              card.classList.remove('playing');
-              if (!enabled() || document.hidden) return;
-              if (observer) {
-                timers.set(card, null);
-                observer.observe(card);
-              } else schedule(card);
-            });
-          }
-
-          function setMotion(on) {
-            nav.classList.toggle('motion-enabled', on);
-            try {
-              if (on) localStorage.setItem(key, 'on');
-              else localStorage.removeItem(key);
-            } catch {}
-            refresh();
-          }
-
-          try {
-            if (reduced.matches && localStorage.getItem(key) === 'on') {
-              nav.classList.add('motion-enabled');
-            }
-          } catch {}
-          toggle.addEventListener('click', () => setMotion(!enabled()));
-          if (reduced.addEventListener) reduced.addEventListener('change', () => setMotion(false));
-          else if (reduced.addListener) reduced.addListener(() => setMotion(false));
-          cards.forEach(card => {
-            card.addEventListener('pointerenter', event => {
-              if (event.pointerType !== 'touch') play(card);
-            });
-            card.addEventListener('focus', () => {
-              if (card.matches(':focus-visible')) play(card);
-            });
-          });
-          window.addEventListener('pageshow', event => {
-            if (event.persisted) refresh();
-          });
-          let resume = document.hidden;
-          document.addEventListener('visibilitychange', () => {
-            if (document.hidden) resume = timers.size > 0;
-            if (resume) refresh();
-          });
-          refresh();
-        })();
-      </script>
       <p class="help-page__cta"><a class="gold-btn" href="#contacts">Контакты специалистов (бесплатно, круглосуточно)</a></p>
 
       <section class="help-contacts" id="contacts" aria-labelledby="contacts-title">
