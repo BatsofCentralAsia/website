@@ -10,6 +10,38 @@
   <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
   <script>document.documentElement.classList.add('js')</script>
   <script src="../js/site.js" defer></script>
+<style>
+.rescue-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:16px}
+.rescue-tile{background:var(--night-2);border:1px solid #395565;border-radius:var(--radius);display:flex;flex-direction:column;align-items:start;justify-content:flex-end;padding:20px;aspect-ratio:1;min-width:0;overflow-wrap:anywhere;text-decoration:none;transition:background .2s,border-color .2s}
+.rescue-tile:hover,.rescue-tile:focus-visible{background:var(--night-3);border-color:var(--sand)}
+.rescue-tile svg{width:32px;height:32px;margin-bottom:auto;flex:none}
+.rescue-tile strong{font:600 clamp(1.45rem,2vw,1.8rem)/1.1 var(--serif);color:var(--text);margin:20px 0 8px}
+.rescue-tile span{color:var(--muted);font-size:.92rem;line-height:1.4}
+.rescue-list{max-width:640px;margin:auto}
+.rescue-list section{scroll-margin-top:100px}
+.rescue-dialog{width:min(94vw,600px);max-height:86dvh;padding:0 24px 24px;background:var(--night-2);color:var(--text);border:1px solid #52707e;border-radius:var(--radius);overscroll-behavior:contain}
+.rescue-dialog::backdrop{background:#071820cc}
+.rescue-dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;background:var(--night-2);padding:14px 0}
+.rescue-dialog h2{margin:0}
+.rescue-dialog button{border:1px solid #68818b;background:transparent;color:var(--text);font:26px/1 var(--sans);border-radius:50%;width:44px;height:44px;flex:none;cursor:pointer}
+.rescue-unit{padding:16px 0;border-top:1px solid #47616e;overflow-wrap:anywhere}
+.rescue-unit h3{margin:0 0 10px;color:var(--sand);line-height:1.25}
+.rescue-unit p{margin:6px 0}
+.rescue-unit a{display:inline-block;padding:5px 0}
+.rescue-unit a[href^="tel"]{font-weight:600;white-space:nowrap;color:var(--text)}
+.rescue-unit a:hover{color:white}
+body:has(.rescue-dialog[open]){overflow:hidden}
+@media(max-width:640px){
+.rescue-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rescue-tile{padding:12px;aspect-ratio:auto;min-height:calc(50vw - 21px)}
+.rescue-tile strong{font-size:clamp(1.07rem,4.6vw,1.45rem);margin:12px 0 6px;hyphens:auto}
+.rescue-tile span{font-size:.8rem}
+.rescue-tile svg{width:25px;height:25px}
+.rescue-dialog{padding:0 16px 12px}
+}
+@media(max-width:355px){.rescue-grid{grid-template-columns:1fr}}
+@media print{.rescue-grid,.rescue-dialog,.rescue-list>a{display:none}.rescue-list[hidden]{display:block}.rescue-unit{break-inside:avoid}}
+</style>
 </head>
 <body>
   <header class="site-header" id="site-header"></header>
@@ -24,13 +56,160 @@
         </ol>
       </nav>
       <h1>Реабилитационные центры</h1>
-      <p class="lead">Контакты специалистов, которые помогают летучим мышам.</p>
-      <div class="prose">
-        <h2>Центральная Азия</h2>
-        <p><a href="../help/indoors.html#contact">Свяжитесь с нами</a> и укажите ваш город. Мы поможем найти специалиста поблизости.</p>
-        <h2>Украина</h2>
-        <p><a href="https://batsukraine.org/ru/contacts/">Bats Ukraine — Украинский центр реабилитации рукокрылых</a></p>
+      <p class="lead">Выберите город или регион, чтобы позвонить специалисту или написать ему.</p>
+      <div class="rescue-grid">
+<a class="rescue-tile" href="#asia"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M26 13c0 7-10 16-10 16S6 20 6 13a10 10 0 0 1 20 0Z"/><circle cx="16" cy="13" r="3.5"/></svg><strong>Центральная Азия</strong><span>Bats of Central Asia</span></a>
+<a class="rescue-tile" href="#ua"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M26 13c0 7-10 16-10 16S6 20 6 13a10 10 0 0 1 20 0Z"/><circle cx="16" cy="13" r="3.5"/></svg><strong>Украина</strong><span>Bats Ukraine</span></a>
+<a class="rescue-tile" href="#riga"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M26 13c0 7-10 16-10 16S6 20 6 13a10 10 0 0 1 20 0Z"/><circle cx="16" cy="13" r="3.5"/></svg><strong>Рига</strong><span>Латвия · Рижский зоопарк</span></a>
+</div>
+      <h2>Россия</h2>
+      <div class="rescue-grid">
+<a class="rescue-tile" href="#moscow"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M26 13c0 7-10 16-10 16S6 20 6 13a10 10 0 0 1 20 0Z"/><circle cx="16" cy="13" r="3.5"/></svg><strong>Москва</strong><span>и Московская область</span></a>
+<a class="rescue-tile" href="#spb"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M26 13c0 7-10 16-10 16S6 20 6 13a10 10 0 0 1 20 0Z"/><circle cx="16" cy="13" r="3.5"/></svg><strong>Санкт-Петербург</strong><span>и Ленинградская область</span></a>
+<a class="rescue-tile" href="#voronezh"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M26 13c0 7-10 16-10 16S6 20 6 13a10 10 0 0 1 20 0Z"/><circle cx="16" cy="13" r="3.5"/></svg><strong>Воронеж</strong><span>Центр охраны животных «Наша природа»</span></a>
+<a class="rescue-tile" href="#ekb"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M26 13c0 7-10 16-10 16S6 20 6 13a10 10 0 0 1 20 0Z"/><circle cx="16" cy="13" r="3.5"/></svg><strong>Екатеринбург</strong><span>Институт экологии растений и животных</span></a>
+<a class="rescue-tile" href="#krasnodar"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M26 13c0 7-10 16-10 16S6 20 6 13a10 10 0 0 1 20 0Z"/><circle cx="16" cy="13" r="3.5"/></svg><strong>Краснодар</strong><span>Мышь да ёж</span></a>
+<a class="rescue-tile" href="#lipetsk"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M26 13c0 7-10 16-10 16S6 20 6 13a10 10 0 0 1 20 0Z"/><circle cx="16" cy="13" r="3.5"/></svg><strong>Липецк</strong><span>Липецкий зоопарк и Александра</span></a>
+<a class="rescue-tile" href="#novosibirsk"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M26 13c0 7-10 16-10 16S6 20 6 13a10 10 0 0 1 20 0Z"/><circle cx="16" cy="13" r="3.5"/></svg><strong>Новосибирск</strong><span>Летучие мыши Сибири</span></a>
+<a class="rescue-tile" href="#rostov"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M26 13c0 7-10 16-10 16S6 20 6 13a10 10 0 0 1 20 0Z"/><circle cx="16" cy="13" r="3.5"/></svg><strong>Ростов-на-Дону</strong><span>Ольга Жураковская</span></a>
+<a class="rescue-tile" href="#samara"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M26 13c0 7-10 16-10 16S6 20 6 13a10 10 0 0 1 20 0Z"/><circle cx="16" cy="13" r="3.5"/></svg><strong>Самара</strong><span>Летучие мыши | Самара</span></a>
+<a class="rescue-tile" href="#stavropol"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M26 13c0 7-10 16-10 16S6 20 6 13a10 10 0 0 1 20 0Z"/><circle cx="16" cy="13" r="3.5"/></svg><strong>Ставрополь</strong><span>Маритта</span></a>
+</div>
+      <div class="rescue-list">
+<section id="asia"><h2>Центральная Азия</h2>
+<div class="rescue-unit"><h3>Летучие мыши Центральной Азии</h3>
+<p>Укажите ваш город. Мы поможем найти специалиста поблизости.</p>
+<p><a href="../help/indoors.html#contact">Связаться с нами</a></p></div>
+</section>
+<section id="ua"><h2>Украина</h2>
+<div class="rescue-unit"><h3>Украинский центр реабилитации рукокрылых</h3>
+<p><a href="https://batsukraine.org/ru/contacts/">Контакты Bats Ukraine</a></p></div>
+</section>
+<section id="riga"><h2>Рига</h2>
+<div class="rescue-unit"><h3>Рижский зоопарк</h3>
+<p><a href="tel:+37128001109">+371 2800 1109</a></p>
+<p><a href="mailto:info@rigazoo.lv">info@rigazoo.lv</a></p></div>
+</section>
+<section id="moscow"><h2>Москва и Московская область</h2>
+<div class="rescue-unit"><h3>Центр реабилитации рукокрылых Московского зоопарка</h3>
+<p>Ольга Геннадьевна Ильченко<br><a href="tel:+79684768806">+7 (968) 476-88-06</a></p>
+<p>Филипп Тумасьян<br><a href="tel:+79163303879">+7 (916) 330-38-79</a></p>
+<p>Ольга Акинина<br><a href="tel:+79032101667">+7 (903) 210-16-67</a></p>
+<p>Юлия Першина<br><a href="tel:+79017561441">+7 (901) 756-14-41</a></p>
+<p><a href="https://vk.com/batsmoscow">Реабилитация летучих мышей Москвы · ВКонтакте</a></p></div>
+<div class="rescue-unit"><h3>Центр реабилитации рукокрылых «Batspas»</h3>
+<p><a href="tel:+79990012341">+7 (999) 001-23-41</a> · <a href="https://wa.me/79990012341">WhatsApp</a></p>
+<p><a href="https://t.me/batspas_chat">Чат Batspas в Telegram</a></p>
+<p>В чате можно найти специалистов и из других городов.</p></div>
+<div class="rescue-unit"><h3>Центр помощи рукокрылым «Летучие мыши | Москва»</h3>
+<p>Юлия<br><a href="tel:+79269067128">+7 (926) 906-71-28</a></p>
+<p><a href="https://vk.com/prosejuls">Юлия во ВКонтакте</a></p>
+<p><a href="https://vk.com/batshelp">Группа ВКонтакте</a></p>
+<p><a href="https://t.me/batshelp">Группа в Telegram</a></p></div>
+<div class="rescue-unit"><h3>Белый листонос</h3>
+<p><a href="https://t.me/belyylistonos">Канал в Telegram</a></p></div>
+</section>
+<section id="spb"><h2>Санкт-Петербург и Ленинградская область</h2>
+<div class="rescue-unit"><h3>Центр реабилитации рукокрылых Ленинградского зоопарка</h3>
+<p><a href="tel:+79217447794">+7 (921) 744-77-94</a></p></div>
+<div class="rescue-unit"><h3>Рыжая вечерница</h3>
+<p><a href="https://t.me/nyctalus_noctula_bot">Написать боту @nyctalus_noctula_bot</a></p>
+<p><a href="https://t.me/nyctalus_noctula">Канал в Telegram</a></p></div>
+</section>
+<section id="voronezh"><h2>Воронеж</h2>
+<div class="rescue-unit"><h3>Центр охраны животных «Наша природа»</h3>
+<p>Елена<br><a href="tel:+79202269574">+7 (920) 226-95-74</a></p>
+<p><a href="https://vk.com/shel_13">Елена во ВКонтакте</a></p>
+<p><a href="https://t.me/nashapriroda36">Канал в Telegram</a></p>
+<p><a href="https://vk.com/nature36">АНО «Наша природа» · ВКонтакте</a></p>
+<p><a href="https://vk.com/bat_info">Летучие мыши | Воронеж · ВКонтакте</a></p></div>
+</section>
+<section id="ekb"><h2>Екатеринбург</h2>
+<div class="rescue-unit"><h3>Институт экологии растений и животных</h3>
+<p>Евгения Первушина<br><a href="tel:+79501905025">+7 (950) 190-50-25</a></p></div>
+</section>
+<section id="krasnodar"><h2>Краснодар</h2>
+<div class="rescue-unit"><h3>Мышь да ёж</h3>
+<p>Олеся<br><a href="tel:+79953167439">+7 (995) 316-74-39</a></p>
+<p><a href="https://vk.com/bat_mom">Олеся во ВКонтакте</a></p>
+<p><a href="https://t.me/bat_hog_help">Канал в Telegram</a></p></div>
+</section>
+<section id="lipetsk"><h2>Липецк</h2>
+<div class="rescue-unit"><h3>Липецкий зоопарк</h3>
+<p><a href="tel:+74742771227">+7 (4742) 77-12-27</a></p>
+<p>Отдел работает до 17:00.</p></div>
+<div class="rescue-unit"><h3>Александра</h3>
+<p><a href="tel:+79802614767">+7 (980) 261-47-67</a></p>
+<p>По возможности звоните до 20:00. Позже можно присылать сообщения.</p>
+<p><a href="sms:+79802614767">Написать сообщение</a></p></div>
+</section>
+<section id="novosibirsk"><h2>Новосибирск</h2>
+<div class="rescue-unit"><h3>Летучие мыши Новосибирска</h3>
+<p>Пожалуйста, пишите в WhatsApp.</p>
+<p>Анастасия<br><a href="tel:+79139221974">+7 (913) 922-19-74</a> · <a href="https://wa.me/79139221974">WhatsApp</a></p>
+<p>Алексей<br><a href="tel:+79133825738">+7 (913) 382-57-38</a> · <a href="https://wa.me/79133825738">WhatsApp</a></p>
+<p><a href="https://t.me/Nastia_belk">Анастасия в Telegram</a></p>
+<p><a href="https://t.me/batshelp54">Летучие мыши Новосибирск · Telegram</a></p>
+<p><a href="https://t.me/siberianbats">Летучие мыши Сибири и где они обитают · Telegram</a></p>
+<p><a href="https://vk.com/siberianbats">Летучие мыши | Новосибирск · ВКонтакте</a></p></div>
+</section>
+<section id="rostov"><h2>Ростов-на-Дону</h2>
+<div class="rescue-unit"><h3>Ольга Жураковская</h3>
+<p><a href="tel:+79508454722">+7 (950) 845-47-22</a></p>
+<p><a href="https://t.me/Olga_Tarasova_Tanel">@Olga_Tarasova_Tanel</a></p>
+<p><a href="https://t.me/nochnoydozor161">Ночной дозор · Telegram</a></p>
+<p><a href="https://vk.com/id411556297">Профиль ВКонтакте</a></p></div>
+</section>
+<section id="samara"><h2>Самара</h2>
+<div class="rescue-unit"><h3>Летучие мыши | Самара</h3>
+<p>Екатерина<br><a href="tel:+79171150669">+7 (917) 115-06-69</a></p>
+<p><a href="https://t.me/cappuccino_jay">Екатерина в Telegram</a></p>
+<p><a href="https://vk.com/an_din">Екатерина во ВКонтакте</a></p>
+<p><a href="https://vk.com/bat_samara">Группа ВКонтакте</a></p></div>
+</section>
+<section id="stavropol"><h2>Ставрополь</h2>
+<div class="rescue-unit"><h3>Маритта</h3>
+<p><a href="tel:+79280399272">+7 (928) 039-92-72</a></p></div>
+</section>
       </div>
+      <dialog class="rescue-dialog" aria-labelledby="rescue-title">
+        <header><h2 id="rescue-title"></h2><button type="button" aria-label="Закрыть" autofocus>×</button></header>
+        <div class="rescue-body"></div>
+      </dialog>
+      <script>
+      (() => {
+        const dialog = document.querySelector('.rescue-dialog');
+        if (!dialog.showModal) return;
+        const list = document.querySelector('.rescue-list');
+        const show = section => {
+          dialog.querySelector('h2').textContent = section.querySelector('h2').textContent;
+          dialog.querySelector('.rescue-body').replaceChildren(...Array.from(section.querySelectorAll('.rescue-unit'), el => el.cloneNode(true)));
+          dialog.showModal();
+          dialog.scrollTop = 0;
+        };
+        dialog.querySelector('button').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', e => {
+          const r = dialog.getBoundingClientRect();
+          if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+        });
+        document.querySelectorAll('.rescue-tile').forEach(tile => {
+          const section = document.getElementById(tile.hash.slice(1));
+          tile.setAttribute('aria-haspopup','dialog');
+          tile.addEventListener('click', e => {
+            if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+            e.preventDefault();
+            show(section);
+          });
+        });
+        list.hidden = true;
+        const openHash = () => {
+          const item = document.getElementById(location.hash.slice(1));
+          if (item && item.parentElement === list) show(item);
+        };
+        window.addEventListener('hashchange',openHash);
+        openHash();
+      })();
+      </script>
     </article>
   </main>
 
