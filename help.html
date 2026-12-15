@@ -27,7 +27,7 @@
       padding: 0;
       border: 0;
       background: none;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
     #situations .situation {
@@ -46,9 +46,10 @@
       text-wrap: balance;
       overflow-wrap: anywhere;
     }
+    #situations span { max-width: 38ch; }
     #situations svg {
-      width: 3rem;
-      height: 3rem;
+      width: 3.5rem;
+      height: 3.5rem;
       flex: none;
       color: var(--sand);
       fill: none;
@@ -66,8 +67,28 @@
       outline: 3px solid var(--text);
       outline-offset: 3px;
     }
-    @media (max-width: 58em) {
-      #situations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (prefers-reduced-motion: no-preference) {
+      #situations .situation { transition: background-color .2s, border-color .2s; }
+      #situations .situation:is(:hover, :focus-visible) .wings {
+        transform-origin: 24px 34px;
+        animation: try-lift .65s ease-in-out 2;
+      }
+      #situations .situation:is(:hover, :focus-visible) .roost {
+        transform-origin: 35px 18px;
+        animation: roost-sway 1.6s ease-in-out;
+      }
+      #situations .situation:is(:hover, :focus-visible) .pane {
+        transform-origin: 38px 22px;
+        animation: open-pane 1.2s ease-in-out;
+      }
+      #situations .situation:is(:hover, :focus-visible) .tool {
+        transform-origin: 30px 26px;
+        animation: turn-tool .7s ease-in-out 2;
+      }
+      @keyframes try-lift { 45% { transform: scaleY(1.48); } }
+      @keyframes roost-sway { 25% { transform: rotate(9deg); } 65% { transform: rotate(-6deg); } }
+      @keyframes open-pane { 50% { transform: scaleX(1.3); } }
+      @keyframes turn-tool { 50% { transform: rotate(-14deg); } }
     }
     @media (max-width: 36em) {
       #situations { grid-template-columns: minmax(0, 1fr); }
@@ -91,20 +112,25 @@
 
       <nav id="situations" class="situations" aria-label="Выберите ситуацию">
         <a class="situation" href="help/indoors.html">
-          <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M4 39H44M7 39V7H38V39M23 7V39M7 22H23M38 7L27 12V34L38 39M30 22V25"/></svg>
-          <span>Летучая мышь залетела в квартиру или другое помещение</span>
+          <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M4 39H44M7 39V7H38V39M23 7V39M7 22H23"/><path class="pane" d="M38 7L27 12V34L38 39M30 22V25"/></svg>
+          <span>Летучая мышь залетела в квартиру или помещение</span>
         </a>
         <a class="situation" href="help/ground.html">
-          <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M4 38H44M9 38Q9 33 5 30M9 38L12 33M39 38Q38 32 43 28M39 38L36 34M4 16Q12 12 20 21L21 16L24 19L27 16L28 21Q36 12 44 16Q38 19 38 26Q30 24 24 32Q18 24 10 26Q10 19 4 16Z"/></svg>
-          <span>Летучая мышь на земле и не летает</span>
+          <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M3 36H45M6 36L3 32M42 36L45 32"/>
+            <path class="wings" d="M18 26Q10 15 3 29Q9 27 11 34Q14 31 18 34M30 26Q38 15 45 29Q39 27 37 34Q34 31 30 34"/>
+            <path d="M18 28Q15 24 17 19Q21 20 22 25H26Q27 20 31 19Q33 24 30 28Q32 36 24 36Q16 36 18 28ZM21.5 29H22M26 29H26.5M23.5 32H24.5"/></svg>
+          <span>Нашли летучую мышь на земле на улице, она не летает</span>
         </a>
         <a class="situation" href="help/house.html">
-          <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M3 23L24 5L45 23M8 23V42H40V23M12 24Q17 21 21 26L22 23L24 25L26 23L27 26Q31 21 36 24Q33 26 33 30Q27 29 24 34Q21 29 15 30Q15 26 12 24Z"/></svg>
-          <span>Летучие мыши поселились в доме</span>
+          <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M3 5L45 15V18H3M22 18V43H3M5 25H15V36H5ZM10 25V36M5 30H15"/>
+            <g class="roost">
+              <path d="M32 18L34 22M38 18L36 22M35 21Q25 26 29 36L29 41L33 38Q35 39 37 38L41 41V36Q45 26 35 21ZM29 35Q36 32 38 25M32 24Q32 28 35 30M36 32L41 35"/>
+            </g></svg>
+          <span>Летучие мыши поселились во внешней части дома</span>
         </a>
         <a class="situation" href="help/demolition.html">
-          <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M4 22L24 5L44 22M9 22V41H18M39 22V41H32M23 30A9 9 0 0 1 34 18L28 24L32 28L38 22A9 9 0 0 1 27 34L19 42A2.83 2.83 0 0 1 15 38Z"/></svg>
-          <span>Ремонт или снос дома с летучими мышами</span>
+          <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M4 22L24 5L44 22M9 22V41H18M39 22V41H32"/><path class="tool" d="M23 30A9 9 0 0 1 34 18L28 24L32 28L38 22A9 9 0 0 1 27 34L19 42A2.83 2.83 0 0 1 15 38Z"/></svg>
+          <span>Летучие мыши живут в доме, который собираются снести или отремонтировать</span>
         </a>
       </nav>
       <p class="help-page__cta"><a class="gold-btn" href="#contacts">Контакты специалистов (бесплатно, круглосуточно)</a></p>
