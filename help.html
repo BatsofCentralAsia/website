@@ -74,19 +74,6 @@
     #situations .flying { fill: var(--night-2); }
     #situations .wing-left { transform-origin: 38px 24px; }
     #situations .wing-right { transform-origin: 44px 24px; }
-    #card-motion:not([hidden]) {
-      display: block;
-      margin: 0 auto 1rem;
-      padding: .55rem 1rem;
-      min-height: 44px;
-      font: inherit;
-      color: var(--sand);
-      background: var(--night-2);
-      border: 1px solid currentColor;
-      border-radius: 2rem;
-      cursor: pointer;
-    }
-    #card-motion:is(:hover, :focus-visible) { color: var(--text); }
     @media (prefers-reduced-motion: reduce) {
       #situations:not(.motion-enabled) .situation svg * { animation: none !important; }
       #situations:not(.motion-enabled) .situation { transition: none !important; }
@@ -175,7 +162,6 @@
       <h1 class="page-title">Если вы обнаружили летучую мышь</h1>
       <p class="page-subtitle help-page__lead">Если вы обнаружили летучую мышь в необычном месте — скорее всего, она в беде. Но вы можете ей помочь!</p>
 
-      <button type="button" id="card-motion" hidden aria-controls="situations">Включить анимацию</button>
       <nav id="situations" class="situations" aria-label="Выберите ситуацию">
         <a class="situation" href="help/indoors.html">
           <svg aria-hidden="true" viewBox="0 0 48 48" overflow="visible">
@@ -216,25 +202,15 @@
           const reduced = matchMedia('(prefers-reduced-motion: reduce)');
           const cards = document.querySelectorAll('#situations .situation');
           const nav = document.getElementById('situations');
-          const toggle = document.getElementById('card-motion');
-          const key = 'bca-help-animation';
-          function syncMotion() {
-            let enabled = false;
-            try { enabled = sessionStorage.getItem(key) === 'on'; } catch {}
-            nav.classList.toggle('motion-enabled', enabled);
-            toggle.hidden = !reduced.matches;
-            toggle.textContent = enabled ? 'Отключить анимацию' : 'Включить анимацию';
-          }
-          syncMotion();
+          // Preserve a previous opt-in only for the remainder of this tab's session.
+          try {
+            if (reduced.matches && sessionStorage.getItem('bca-help-animation') === 'on') {
+              nav.classList.add('motion-enabled');
+            }
+          } catch {}
           reduced.addEventListener('change', () => {
-            try { sessionStorage.removeItem(key); } catch {}
-            syncMotion();
-          });
-          toggle.addEventListener('click', () => {
-            const enabled = nav.classList.toggle('motion-enabled');
-            try { sessionStorage.setItem(key, enabled ? 'on' : 'off'); } catch {}
-            toggle.textContent = enabled ? 'Отключить анимацию' : 'Включить анимацию';
-            cards.forEach(card => card.classList.toggle('playing', enabled));
+            nav.classList.remove('motion-enabled');
+            try { sessionStorage.removeItem('bca-help-animation'); } catch {}
           });
           const previews = new Map();
           const observer = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
