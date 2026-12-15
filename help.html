@@ -76,9 +76,9 @@
     #situations .wing-right { transform-origin: 44px 24px; }
     @media (prefers-reduced-motion: no-preference) {
       #situations .situation { transition: background-color .2s, border-color .2s; }
-      #situations .situation:is(.preview, :hover, :focus-visible) .wings {
-        transform-origin: 24px 34px;
-        animation: try-lift .65s ease-in-out 2;
+      #situations .situation:is(.preview, :hover, :focus-visible) .ground-bat {
+        transform-origin: 24px 36px;
+        animation: try-lift 1.35s linear 2;
       }
       #situations .situation:is(.preview, :hover, :focus-visible) .roost {
         transform-origin: 35px 18px;
@@ -119,7 +119,13 @@
           88% { transform: translate(-4rem, -16px) rotate(12deg); }
         }
       }
-      @keyframes try-lift { 45% { transform: scaleY(1.85); } }
+      @keyframes try-lift {
+        0%, 14% { transform: translateY(0); animation-timing-function: ease-out; }
+        40% { transform: translateY(-14px) rotate(-6deg); animation-timing-function: ease-in; }
+        63% { transform: translateY(0); animation-timing-function: ease-out; }
+        70% { transform: translateY(-2px) rotate(2deg); animation-timing-function: ease-in; }
+        78%, 100% { transform: translateY(0); }
+      }
       @keyframes roost-sway { 25% { transform: rotate(19deg); } 65% { transform: rotate(-14deg); } }
       @keyframes open-pane { 50% { transform: scaleX(1.3); } }
       @keyframes turn-tool { 50% { transform: rotate(-28deg); } }
@@ -159,8 +165,11 @@
         </a>
         <a class="situation" href="help/ground.html">
           <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M3 36H45M6 36L3 32M42 36L45 32"/>
-            <path class="wings" d="M18 26Q10 15 3 29Q9 27 11 34Q14 31 18 34M30 26Q38 15 45 29Q39 27 37 34Q34 31 30 34"/>
-            <path d="M18 28Q15 24 17 19Q21 20 22 25H26Q27 20 31 19Q33 24 30 28Q32 36 24 36Q16 36 18 28ZM21.5 29H22M26 29H26.5M23.5 32H24.5"/></svg>
+            <g class="ground-bat">
+              <path d="M18 26Q10 15 3 29Q9 27 11 34Q14 31 18 34M30 26Q38 15 45 29Q39 27 37 34Q34 31 30 34"/>
+              <path d="M18 28Q15 24 17 19Q21 20 22 25H26Q27 20 31 19Q33 24 30 28Q32 36 24 36Q16 36 18 28ZM21.5 29H22M26 29H26.5M23.5 32H24.5"/>
+            </g>
+          </svg>
           <span>Нашли летучую мышь на земле на улице, она не летает</span>
         </a>
         <a class="situation" href="help/house.html">
