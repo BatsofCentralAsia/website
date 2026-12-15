@@ -76,30 +76,30 @@
     #situations .wing-right { transform-origin: 44px 24px; }
     @media (prefers-reduced-motion: no-preference) {
       #situations .situation { transition: background-color .2s, border-color .2s; }
-      #situations .situation:is(.preview, :hover, :focus-visible) .ground-bat {
+      #situations .situation.playing .ground-bat {
         transform-origin: 24px 36px;
         animation: try-lift 1.35s linear 2;
       }
-      #situations .situation:is(.preview, :hover, :focus-visible) .roost {
+      #situations .situation.playing .roost {
         transform-origin: 35px 18px;
         animation: roost-sway 1.6s ease-in-out;
       }
-      #situations .situation:is(.preview, :hover, :focus-visible) .pane {
+      #situations .situation.playing .pane {
         transform-origin: 22px 23px;
         animation: open-pane 1.2s ease-in-out;
       }
-      #situations .situation:is(.preview, :hover, :focus-visible) .tool {
+      #situations .situation.playing .tool {
         transform-origin: 30px 26px;
         animation: turn-tool .7s ease-in-out 2;
       }
-      #situations .situation:is(.preview, :hover, :focus-visible) .flying {
+      #situations .situation.playing .flying {
         transform-origin: 41px 23px;
         animation: fly-by 3.6s ease-in-out;
       }
-      #situations .situation:is(.preview, :hover, :focus-visible) .wing-left {
+      #situations .situation.playing .wing-left {
         animation: beat-left .36s ease-in-out 10;
       }
-      #situations .situation:is(.preview, :hover, :focus-visible) .wing-right {
+      #situations .situation.playing .wing-right {
         animation: beat-right .36s ease-in-out 10;
       }
       @keyframes beat-left { 50% { transform: rotate(-52deg); } }
@@ -109,7 +109,7 @@
         70% { transform: translate(0,9px) rotate(-10deg); }
       }
       @media (min-width: 36.01em) {
-        #situations .situation:is(.preview, :hover, :focus-visible) .flying {
+        #situations .situation.playing .flying {
           animation-name: fly-across;
         }
         @keyframes fly-across {
@@ -121,7 +121,7 @@
       }
       #situations .flutter-left { transform-origin: 18px 30px; --lift: 29deg; }
       #situations .flutter-right { transform-origin: 30px 30px; --lift: -29deg; }
-      #situations .situation:is(.preview, :hover, :focus-visible) .ground-bat :is(.flutter-left, .flutter-right) {
+      #situations .situation.playing .ground-bat :is(.flutter-left, .flutter-right) {
         animation: ground-flutter 1.35s ease-in-out 2;
       }
       @keyframes ground-flutter {
@@ -196,20 +196,40 @@
       </nav>
       <script>
         (() => {
-          if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-          const observer = new IntersectionObserver(entries => {
+          const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+          const cards = document.querySelectorAll('#situations .situation');
+          const previews = new Map();
+          const observer = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
             for (const entry of entries) {
               if (entry.intersectionRatio < 0.5) continue;
-              const card = entry.target;
-              observer.unobserve(card);
-              setTimeout(() => {
-                if (card.matches(':hover, :focus-visible')) return;
-                card.classList.add('preview');
-                setTimeout(() => card.classList.remove('preview'), 3700);
-              }, 200 + 450 * Array.from(card.parentNode.children).indexOf(card));
+              observer.unobserve(entry.target);
+              previews.get(entry.target)?.();
             }
           }, { threshold: 0.5 });
-          document.querySelectorAll('#situations .situation').forEach(card => observer.observe(card));
+
+          cards.forEach((card, index) => {
+            let timer;
+            function play() {
+              clearTimeout(timer);
+              previews.delete(card);
+              if (observer) observer.unobserve(card);
+              if (reduced.matches) return;
+              // Restart even if the initial preview is still running.
+              card.classList.remove('playing');
+              void card.offsetWidth;
+              card.classList.add('playing');
+            }
+            card.addEventListener('pointerenter', event => {
+              if (event.pointerType !== 'touch') play();
+            });
+            card.addEventListener('focus', () => {
+              if (card.matches(':focus-visible')) play();
+            });
+            if (observer && !reduced.matches) {
+              previews.set(card, () => { timer = setTimeout(play, 200 + 450 * index); });
+              observer.observe(card);
+            }
+          });
         })();
       </script>
       <p class="help-page__cta"><a class="gold-btn" href="#contacts">Контакты специалистов (бесплатно, круглосуточно)</a></p>
