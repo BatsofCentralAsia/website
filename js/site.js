@@ -2,7 +2,7 @@
  * Общие элементы контентных страниц (ночная тема): шапка с меню, переключатель языков,
  * подвал с пейзажем, плитка мифов, фильтры справочника видов.
  * Каждая страница сообщает о себе через атрибуты <html>:
- *   lang      — язык страницы (ru, en, uz)
+ *   lang      — язык страницы (ru, en, kk, ky, tg, tk, uz)
  *   data-root — путь до корня сайта ("", "../", "../../")
  *   data-path — путь страницы внутри языковой папки ("help.html", "encyclopedia/caves.html")
  * Переводы одной страницы лежат по одинаковому пути в папке своего языка.
@@ -64,6 +64,30 @@
       speciesCount: function (n, total) { return total + ' түрдің ' + n + '-і'; },
       footerDraft: 'Сайт әзірленуде.'
     },
+    ky: {
+      nav: { 'encyclopedia.html': 'Борбордук Азиянын жарганаттары', 'help.html': 'Жарганаттарга жардам', 'myths.html': 'Алар коркунучтуубу?', 'materials.html': 'Материалдар', 'about.html': 'Биз жөнүндө' },
+      title: 'Борбордук Азиянын жарганаттары',
+      contact: 'Биз менен байланышуу', search: 'Сайттан издөө',
+      skip: 'Негизги мазмунга өтүү', menu: 'Меню', mainNav: 'Башкы меню', language: 'Тил', langs: 'Тилди тандоо', social: 'Социалдык тармактар',
+      speciesCount: function (n, total) { return total + ' түрдүн ичинен ' + n; },
+      footerDraft: 'Сайт иштелип чыгууда.'
+    },
+    tg: {
+      nav: { 'encyclopedia.html': 'Кӯршабпаракҳои Осиёи Марказӣ', 'help.html': 'Кумак ба кӯршабпаракҳо', 'myths.html': 'Оё онҳо хатарноканд?', 'materials.html': 'Маводҳо', 'about.html': 'Дар бораи мо' },
+      title: 'Кӯршабпаракҳои Осиёи Марказӣ',
+      contact: 'Бо мо тамос гиред', search: 'Ҷустуҷӯ дар сомона',
+      skip: 'Гузаштан ба муҳтавои асосӣ', menu: 'Меню', mainNav: 'Менюи асосӣ', language: 'Забон', langs: 'Интихоби забон', social: 'Шабакаҳои иҷтимоӣ',
+      speciesCount: function (n, total) { return n + ' намуд аз ' + total; },
+      footerDraft: 'Сомона дар ҳоли таҳия қарор дорад.'
+    },
+    tk: {
+      nav: { 'encyclopedia.html': 'Merkezi Aziýanyň ýarganatlary', 'help.html': 'Ýarganatlara kömek', 'myths.html': 'Olar howplumy?', 'materials.html': 'Materiallar', 'about.html': 'Biz barada' },
+      title: 'Merkezi Aziýanyň ýarganatlary',
+      contact: 'Biz bilen habarlaşmak', search: 'Saýtda gözlemek',
+      skip: 'Esasy mazmuna geçmek', menu: 'Menýu', mainNav: 'Esasy menýu', language: 'Dil', langs: 'Dil saýlamak', social: 'Sosial ulgamlar',
+      speciesCount: function (n, total) { return total + ' görnüşden ' + n; },
+      footerDraft: 'Saýt taýýarlanylýar.'
+    },
     uz: {
       nav: { 'encyclopedia.html': 'Markaziy Osiyo koʻrshapalaklari', 'help.html': 'Koʻrshapalaklarga yordam', 'myths.html': 'Ular xavflimi?', 'materials.html': 'Materiallar', 'about.html': 'Biz haqimizda' },
       title: 'Markaziy Osiyo koʻrshapalaklari',
@@ -79,15 +103,17 @@
   var root = doc.getAttribute('data-root') || '';
   var path = doc.getAttribute('data-path') || 'index.html';
   var t = T[lang] || T.ru;
+  var automaticTitle = { ru: 'Автоматический перевод Google', en: 'Automatic Google translation', kk: 'Google автоматты аудармасы', ky: 'Google автоматтык котормосу', tg: 'Тарҷумаи худкори Google', tk: 'Google-yň awtomatik terjimesi', uz: 'Google avtomatik tarjimasi' };
 
   var base = root + (lang === 'ru' ? '' : lang + '/');
   var canonical = 'https://batsca.org/';
   var indoorsPath = 'help/indoors.html';
+  var manualIndoorsLangs = ['en', 'kk', 'ky', 'tg', 'tk', 'uz'];
   var onProxy = /(^|\.)translate\.goog$/.test(location.hostname);
   var proxyLang = onProxy ? new URLSearchParams(location.search).get('_x_tr_tl') : null;
 
   function hasManualTranslation(code, page) {
-    return page === indoorsPath && (code === 'uz' || code === 'kk');
+    return page === indoorsPath && manualIndoorsLangs.indexOf(code) !== -1;
   }
 
   function cleanSuffix(search, hash) {
@@ -157,7 +183,7 @@
       var isManual = hasManualTranslation(L.code, path);
       langs += '<li><a href="' + href.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;') + '" hreflang="' + L.code + '" lang="' + L.code + '"' +
         (L.code === (proxyLang || lang) ? ' aria-current="true"' : '') +
-        (L.code === 'ru' || isManual ? '' : ' title="' + (lang === 'uz' ? 'Google avtomatik tarjimasi' : lang === 'kk' ? 'Google автоматты аудармасы' : 'Автоматический перевод Google') + '"') + '>' + L.code.toUpperCase() + ' · ' + L.name + '</a></li>';
+        (L.code === 'ru' || isManual ? '' : ' title="' + (automaticTitle[lang] || automaticTitle.ru) + '"') + '>' + L.code.toUpperCase() + ' · ' + L.name + '</a></li>';
     }
 
     header.insertAdjacentHTML('beforebegin', '<a class="skip-link" href="#main">' + t.skip + '</a>');
@@ -212,7 +238,7 @@
     });
   }
 
-  // Native Uzbek/Kazakh pages lead back to the automatically translated site.
+  // Curated indoors pages lead back to the automatically translated site.
   // Same-page anchors, messenger links, video and other external links stay intact.
   if (manualPage) {
     document.querySelectorAll('#main a[href]').forEach(function (anchor) {
