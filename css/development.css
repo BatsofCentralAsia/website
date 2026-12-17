@@ -1,0 +1,28 @@
+/* Temporary palette for pages explicitly marked as in development.
+   Remove data-status="development" and the status note when a page is ready. */
+:root[data-status="development"] {
+  --night: #30243f;
+  --night-2: #40314f;
+  --night-3: #4c3b5d;
+  --line: #5c496d;
+  --text: #f1edf4;
+  --muted: #d2c5dd;
+  --sand: #dcc8a8;
+  --ochre: #d8b67c;
+}
+[data-status="development"] .development-note {
+  display: block;
+  padding: 13px 18px;
+  margin: 0 0 24px;
+  border: 1px solid #9879aa;
+  border-left: 4px solid #c8a8e3;
+  background: var(--night-2);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: .94rem;
+  line-height: 1.55;
+}
+[data-status="development"] .development-note strong { color: #f1d6ff; }
+[data-status="development"] .landscape__links,
+[data-status="development"] .landscape__meta { background: rgba(48, 36, 63, .92); }
+@media print { .development-note { border-color: #777 !important; } }

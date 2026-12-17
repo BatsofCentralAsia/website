@@ -1,69 +1,165 @@
 <!doctype html>
-<html lang="ru" data-root="../" data-path="help/house.html">
+<html lang="ru" data-root="../" data-path="help/house.html" data-status="development">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Летучие мыши поселились в доме — Летучие мыши Центральной Азии</title>
-  <meta name="description" content="Что делать, если на чердаке, за шифером или обшивкой поселились летучие мыши.">
-  <meta name="theme-color" content="#162D39">
+  <meta name="description" content="Что делать, если под крышей, на чердаке или в стене поселились летучие мыши: как сохранить колонию, подготовиться к ремонту и установить домик.">
+  <meta name="theme-color" content="#30243F">
   <link rel="stylesheet" href="../css/page.css?v=full-width-nav">
+  <link rel="stylesheet" href="../css/development.css?v=1">
   <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
   <script>document.documentElement.classList.add('js')</script>
   <script src="../js/site.js" defer></script>
-  <link rel="stylesheet" href="help.css">
+  <style>
+    .house-guide{width:min(1080px,calc(100% - 40px));margin:28px auto 80px;min-width:0}
+    .house-guide h1,.house-guide h2,.house-guide h3{font-family:var(--serif);font-weight:500;line-height:1.15;text-wrap:balance}
+    .house-guide h1{font-size:clamp(2.25rem,5.5vw,4rem);margin:0 0 18px}
+    .house-guide h2{font-size:clamp(1.8rem,3vw,2.45rem);margin:0 0 18px}
+    .house-guide h3{font-size:1.35rem;margin:0 0 8px}
+    .house-guide p{margin:0 0 14px}
+    .house-guide p:last-child{margin-bottom:0}
+    .house-guide a{text-underline-offset:4px;overflow-wrap:anywhere}
+    .house-guide .back{display:inline-block;font-size:.92rem;margin-bottom:20px}
+    .house-guide .intro{font-size:1.1rem;max-width:80ch;margin-bottom:25px}
+    .house-guide .intro p+p{margin-top:12px}
+    .house-guide .layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:36px;align-items:start}
+    .house-guide .sidebar{position:sticky;top:88px;border-top:1px solid var(--line);padding:14px 0;min-width:0}
+    .house-guide .sidebar h2{font:600 1rem/1.4 var(--sans);margin:0 0 9px}
+    .house-guide .sidebar a{display:block;padding:8px 0;font-size:.91rem;text-decoration:none}
+    .house-guide .sidebar a:hover{text-decoration:underline}
+    .house-guide .content{min-width:0}
+    .house-guide .content>section{margin:0 0 40px;scroll-margin-top:95px}
+    .house-guide .actions,.house-guide .season,.house-guide .types{display:grid;gap:12px}
+    .house-guide .actions{grid-template-columns:1fr 1fr 1fr}
+    .house-guide .season{grid-template-columns:1fr 1fr}
+    .house-guide .types{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .house-guide .panel{border:1px solid var(--line);border-radius:14px;background:var(--night-2);padding:18px;min-width:0}
+    .house-guide .panel p{font-size:.95rem}
+    .house-guide .panel h3{color:var(--sand)}
+    .house-guide .roost{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+    .house-guide figure{margin:0}
+    .house-guide figure img{display:block;width:100%;height:auto;border-radius:13px}
+    .house-guide figcaption{color:var(--muted);font-size:.85rem;margin-top:9px}
+    .house-guide ul{padding-left:21px;margin:12px 0 16px}
+    .house-guide li+li{margin-top:7px}
+    .house-guide li::marker{color:var(--sand)}
+    .house-guide .callout{padding:15px 18px;border-left:3px solid var(--ochre);background:var(--night-2);border-radius:0 10px 10px 0;margin:18px 0}
+    .house-guide .faq details{border-top:1px solid var(--line)}
+    .house-guide .faq details:last-child{border-bottom:1px solid var(--line)}
+    .house-guide summary{position:relative;cursor:pointer;font-weight:600;padding:16px 32px 16px 0;color:var(--sand);list-style:none}
+    .house-guide summary::-webkit-details-marker{display:none}
+    .house-guide summary::after{content:'+';position:absolute;right:5px;top:12px;font-size:1.35rem;font-weight:400}
+    .house-guide details[open]>summary::after{content:'−'}
+    .house-guide .answer{padding:0 0 19px;max-width:76ch}
+    .house-guide .sources{font-size:.9rem;color:var(--muted)}
+    .house-guide .contacts{background:var(--night-2);border:1px solid var(--line);padding:clamp(18px,4vw,32px);border-radius:15px}
+    .house-guide .buttons{display:flex;flex-wrap:wrap;gap:10px;margin:17px 0}
+    .house-guide .buttons a{display:inline-flex;align-items:center;justify-content:center;padding:9px 17px;border-radius:999px;border:1px solid var(--ochre);text-decoration:none}
+    .house-guide .buttons a:first-child{background:var(--ochre);color:var(--night);font-weight:600}
+    .house-guide .buttons a:hover{background:var(--sand);color:var(--night)}
+    @media(max-width:900px){.house-guide .layout{grid-template-columns:1fr;gap:20px}.house-guide .sidebar{position:static;display:flex;flex-wrap:wrap;gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--line)}.house-guide .sidebar h2{width:100%}.house-guide .sidebar a{padding:3px 0}}
+    @media(max-width:650px){.house-guide{width:calc(100% - 32px);margin-top:18px}.house-guide .actions,.house-guide .season,.house-guide .types,.house-guide .roost{grid-template-columns:1fr}.house-guide figure{max-width:380px}.house-guide .content>section{margin-bottom:30px}}
+    @media print{.site-header,.site-footer,.house-guide .sidebar{display:none}.house-guide{width:100%;margin:0}.house-guide .layout{display:block}}
+  </style>
 </head>
 <body>
   <header class="site-header" id="site-header"></header>
-
-  <main id="main">
-    <div class="container help-page">
-      <nav class="help-actions" aria-label="Помощь летучим мышам">
-        <a href="../help.html#situations"><span aria-hidden="true">←</span> Все ситуации</a>
-        <a href="#contacts">Контакты специалистов</a>
+  <main id="main" class="house-guide">
+    <div class="development-note"><strong>Страница находится в разработке.</strong> Мы продолжаем дополнять и проверять материалы этого раздела. Благодарим за понимание!</div>
+    <a class="back" href="../help.html#situations">← Все ситуации</a>
+    <h1 id="house-title">Летучие мыши поселились в доме</h1>
+    <div class="intro">
+      <p>Не беспокойтесь. Колония на чердаке, под крышей или за обшивкой — не обязательно проблема. Летучие мыши не грызуны: они не прогрызают стены или провода, не строят гнёзд и используют уже существующие полости в зданиях.</p>
+      <p>Рукокрылые — важная часть городской и природной экосистемы. Они ловят ночных насекомых, в том числе вредителей сельского хозяйства, но сами нуждаются в охране. Узнайте, <a href="../encyclopedia/threats.html">почему важно охранять летучих мышей</a> и <a href="../encyclopedia/law.html">какие законы защищают их и их убежища в Центральной Азии</a>.</p>
+    </div>
+    <div class="layout">
+      <nav class="sidebar" aria-label="На странице">
+        <h2>На этой странице</h2>
+        <a href="#what-to-do">Что мне делать?</a>
+        <a href="#roosts">Где они живут?</a>
+        <a href="#seasons">Когда нельзя тревожить колонию?</a>
+        <a href="#faq">Часто задаваемые вопросы</a>
+        <a href="#bat-boxes">Домики для летучих мышей</a>
+        <a href="#contacts">Связаться со специалистами</a>
       </nav>
-      <section class="help-block help-block--house" id="house" aria-labelledby="house-title">
-        <h1 class="help-block__title" id="house-title">Летучие мыши поселились в доме</h1>
-        <p class="help-block__intro">Колония на чердаке, за шифером или обшивкой — не повод для паники: летучие мыши ничего не грызут и не портят дом. Многие люди даже покупают домики для летучих мышей, чтобы привлечь их на свой участок. Меньше комаров, меньше вредителей, меньше пестицидов...</p>
-        <div class="help-block__body">
-          <ol class="help-steps">
-          <li class="help-step" id="step-1">
-            <span class="help-step__num" aria-hidden="true">1</span>
-            <p><span class="visually-hidden">Шаг 1. </span>Если летучие мыши вам не мешают — просто наслаждайтесь сожительством. Оберегайте колонию.</p>
-          </li>
-          <li class="help-step" id="step-2">
-            <span class="help-step__num" aria-hidden="true">2</span>
-            <p><span class="visually-hidden">Шаг 2. </span>Помёт летучих мышей сухой и почти без запаха. Подстелите плёнку под местом, где они живут, и убирайте его в перчатках. Кстати, это отличное удобрение.</p>
-          </li>
-          <li class="help-step" id="step-3">
-            <span class="help-step__num" aria-hidden="true">3</span>
-            <p><span class="visually-hidden">Шаг 3. </span>Если колония всё-таки вам мешает — <a href="#contacts">свяжитесь со специалистами</a>, мы бесплатно поможем безопасно и грамотно переселить ее.</p>
-          </li>
-          <li class="help-step" id="step-4">
-            <span class="help-step__num" aria-hidden="true">4</span>
-            <p><span class="visually-hidden">Шаг 4. </span>Пожалуйста, не тревожьте колонию в период размножения (апрель -август), когда детёныши не умеют летать, и в зимнее время, когда рукокрылые находятся в спячке.</p>
-          </li>
-		  
-          </ol>
-        </div>
-        <!-- TODO: заменить заглушки фотографиями — внутрь figure.photo-slot вместо span положить img с alt -->
-       <!--  <div class="photo-strip">
-          <figure class="photo-slot"><span>Фото</span></figure>
-          <figure class="photo-slot"><span>Фото</span></figure>
-          <figure class="photo-slot"><span>Фото</span></figure>
-        </div>-->
-      </section>
-
-      <section class="help-contacts" id="contacts" aria-labelledby="contacts-title">
-        <h2 id="contacts-title">Контакты специалистов</h2>
-        <p>Бесплатно, круглосуточно.</p>
-        <p><a href="tel:+998974795752">+998 97 479 57 52</a> (Telegram, WhatsApp)</p>
-        <p>Если мы не ответили по телефону, вы можете получить консультацию у <a href="https://batsukraine.org/ru/contacts/">Bats Ukraine</a>.</p>
-        <p>Telegram проекта: <a href="https://t.me/bats_uz" target="_blank" rel="noopener">@bats_uz</a></p>
-		<p>Instagram проекта: <a href="https://www.instagram.com/bats.uz" target="_blank" rel="noopener">@bats.uz</a></p>
-      </section>
+      <div class="content">
+        <section id="what-to-do">
+          <h2>Что мне делать?</h2>
+          <div class="actions">
+            <article class="panel"><h3>Если колония не мешает</h3><p>Оставьте животных в покое и сохраните вход в убежище. Вы можете стать хранителем их дома.</p></article>
+            <article class="panel"><h3>Если планируется ремонт</h3><p>До начала работ <a href="#contacts">свяжитесь со специалистами</a>. Важно учесть сезон, место входа и назначение убежища.</p></article>
+            <article class="panel"><h3>Если колония мешает</h3><p>Мы бесплатно поможем разобраться в ситуации и найти решение, безопасное и для людей, и для летучих мышей.</p></article>
+          </div>
+          <div class="callout"><strong>Пожалуйста, не заделывайте щели, в которых живут рукокрылые.</strong> Не используйте пену, яды, дым и отпугиватели, не пытайтесь извлекать животных из убежища.</div>
+        </section>
+        <section id="roosts">
+          <h2>Где могут поселиться летучие мыши?</h2>
+          <div class="roost">
+            <div>
+              <p>Многие виды рукокрылых Центральной Азии используют здания как убежища. Иногда для целой колонии достаточно небольшой полости.</p>
+              <ul><li>На чердаках и под кровлей.</li><li>За шифером, облицовкой или обшивкой.</li><li>В межпанельных швах и щелях стен.</li><li>За наличниками, карнизами и в полостях балконов.</li></ul>
+              <h3>Как понять, что убежище занято?</h3>
+              <p>Обратите внимание на вечерние вылеты из одного места, тихие звуки и помёт под входом. Наблюдайте снаружи, не направляя свет на щель. Не вскрывайте конструкции ради проверки.</p>
+              <p>Если летучая мышь оказалась в жилой комнате, воспользуйтесь <a href="indoors.html">отдельной инструкцией</a>.</p>
+            </div>
+            <figure><img src="../images/bat-colony-in-crevice.webp" width="1152" height="1536" alt="Несколько летучих мышей плотно разместились в узкой щели" loading="lazy" decoding="async"><figcaption>Летучие мыши могут использовать даже очень узкие щелевидные убежища.</figcaption></figure>
+          </div>
+        </section>
+        <section id="seasons">
+          <h2>Когда нельзя тревожить колонию?</h2>
+          <div class="season">
+            <article class="panel"><h3>В период размножения</h3><p>Самки оставляют нелетающих детёнышей в убежище на время ночной охоты. Если перекрыть вход, матери не смогут вернуться к ним.</p></article>
+            <article class="panel"><h3>В период зимовки</h3><p>У зимующих летучих мышей ограничены энергетические запасы. Беспокойство и вынужденные пробуждения могут привести к их истощению.</p></article>
+          </div>
+          <p style="margin-top:14px">Сроки и тип использования убежища зависят от вида, местности и погоды. Даже отсутствие вечерних вылетов не доказывает, что убежище пустое. Перед ремонтом нужна консультация специалиста.</p>
+        </section>
+        <section class="faq" id="faq">
+          <h2>Часто задаваемые вопросы</h2>
+          <details><summary>Могут ли летучие мыши повредить мой дом?</summary><div class="answer"><p>Рукокрылые не прогрызают отверстия, древесину и провода и не собирают материалы для гнезда. Они используют полости, которые уже существуют в здании. Однако под долго используемым убежищем могут скапливаться помёт и моча. Если это создаёт неудобства, часто можно решить проблему, не выселяя колонию.</p></div></details>
+          <details><summary>Почему летучие мыши выбрали именно мой дом?</summary><div class="answer"><p>Здания предоставляют полости, похожие на щели в скалах или дупла. Там животные защищены от непогоды и хищников. Некоторые виды охотно используют постройки человека и возвращаются в один и тот же дом из года в год. Разные части здания могут служить дневным укрытием, местом выращивания детёнышей или зимовки.</p></div></details>
+          <details><summary>Будет ли колония постоянно увеличиваться?</summary><div class="answer"><p>Большинство видов рукокрылых региона приносит одного или двух детёнышей в год. Численность колонии меняется в течение сезона: животные могут собираться на время размножения, разлетаться и перемещаться между несколькими убежищами. Рост не обязательно будет постоянным.</p></div></details>
+          <details><summary>Опасно ли жить в одном доме с летучими мышами?</summary><div class="answer"><p>Присутствие колонии под крышей или в стене не означает, что её нужно выселять. Избегайте прямого контакта с животными, не берите их голыми руками, не позволяйте кошкам и собакам добираться до убежища. Если произошёл укус, царапина или нельзя исключить прямой контакт, своевременно обратитесь за медицинской помощью; при укусе или царапине промойте рану водой с мылом и немедленно обратитесь к врачу. Если питомец контактировал с летучей мышью, обратитесь к ветеринару.</p><p>Если рукокрылые регулярно проникают в жилое помещение, обратитесь к специалистам, чтобы безопасно отделить жилую часть, сохранив наружный выход из убежища.</p></div></details>
+          <details><summary>Что делать с помётом летучих мышей?</summary><div class="answer"><p>Если небольшое количество помёта скапливается в доступном месте, можно после консультации защитить эту поверхность съёмным покрытием, не перекрывая вход и не тревожа животных. Не поднимайте сухую пыль и не используйте обычный пылесос или сухое подметание. Для небольшой уборки используйте перчатки и подходящую защиту органов дыхания, осторожно увлажните загрязнённую поверхность, затем утилизируйте материал и вымойте руки.</p><p>При больших скоплениях, в замкнутом помещении или наличии проблем с дыханием лучше не приступать к самостоятельной уборке. Обратитесь к специалисту по безопасной очистке. <a href="https://www.cdc.gov/niosh/histoplasmosis/prevention/elimination-and-engineering-controls.html" target="_blank" rel="noopener noreferrer">Подробнее о предотвращении образования пыли при уборке</a>.</p></div></details>
+          <details><summary>Улетят ли летучие мыши осенью?</summary><div class="answer"><p>Это зависит от вида и назначения убежища. Одни колонии используют здания летом, другие могут оставаться на зимовку. Многие виды ежегодно возвращаются в привычное убежище. Не заделывайте щель только потому, что животных перестало быть видно.</p></div></details>
+          <details><summary>Что делать, если я планирую ремонт дома?</summary><div class="answer"><p>Свяжитесь со специалистами до начала работ. Опишите, где расположено убежище, когда замечали животных и какие работы запланированы. Во многих случаях возможно сохранить наружный вход, перенести работы на подходящий сезон или учесть убежище в проекте реконструкции.</p><p>Проверьте <a href="../encyclopedia/law.html">требования законодательства вашей страны</a>. Если убежище обнаружено уже в ходе работ, приостановите их на этом участке, обеспечьте свободный вылет и получите консультацию.</p></div></details>
+          <details><summary>Можно ли заделать щель, когда летучие мыши вылетели вечером?</summary><div class="answer"><p>Нет. Внутри могут оставаться детёныши, неподвижные или находящиеся в оцепенении взрослые животные. Кроме того, колония может пользоваться этим укрытием много лет. Перекрытие входа без обследования может привести к гибели животных и нарушению законодательства. Обсудите допустимые решения со специалистами.</p></div></details>
+          <details><summary>Можно ли отпугнуть летучих мышей ультразвуком?</summary><div class="answer"><p>Ультразвуковые отпугиватели не дают надёжного результата. Не используйте дым, яды, агрессивные химические средства, монтажную пену или яркое освещение для выселения колонии. Если соседство вызывает неудобства, сначала нужно понять, что именно происходит, и подобрать решение с учётом сезона и законодательства.</p></div></details>
+          <details><summary>Можно ли переселить колонию в специальный домик?</summary><div class="answer"><p>Искусственные убежища могут предоставить дополнительные места для отдыха и размножения, но не гарантируют, что животные сразу их заселят. Летучие мыши сами выбирают подходящие укрытия; иногда на это уходят месяцы или годы. Не переносите животных в домик вручную и не разрушайте прежнее убежище в надежде, что они перейдут в новое.</p><p>Смотрите <a href="#bat-boxes">где купить или как сделать домик</a> и обязательно учитывайте климат вашего региона.</p></div></details>
+          <details><summary>Как наблюдать за своей колонией?</summary><div class="answer"><p>В тёплое время года можно наблюдать за вечерними вылетами снаружи и подсчитывать животных, записывая даты, время и число вылетевших особей. Не направляйте яркий свет на вход, не вскрывайте убежище и не берите животных в руки. Если вы хотите поделиться наблюдениями с нашим проектом, <a href="#contacts">напишите нам</a>. Точные координаты уязвимых убежищ лучше не публиковать в открытом доступе.</p></div></details>
+        </section>
+        <section id="bat-boxes">
+          <h2>Домики для летучих мышей</h2>
+          <p>Если вы хотите помочь рукокрылым, можно дополнить естественные убежища искусственными. Подбирайте конструкцию под местные виды и условия.</p>
+          <div class="types">
+            <article class="panel"><h3>Деревянные</h3><p>Щелевые домики из необработанной шероховатой древесины. Их можно изготовить самостоятельно.</p></article>
+            <article class="panel"><h3>Древесно-бетонные</h3><p>Долговечные готовые убежища; подходят разные конструкции в зависимости от назначения.</p></article>
+            <article class="panel"><h3>Встроенные</h3><p>Специальные полости и блоки, предусмотренные в конструкции здания на стадии проектирования или ремонта.</p></article>
+          </div>
+          <h3 style="margin-top:23px">Где купить готовый домик?</h3>
+          <ul><li><a href="https://www.schwegler-natur.de/" target="_blank" rel="noopener noreferrer">Schwegler</a> — производитель искусственных убежищ.</li><li><a href="https://www.nhbs.com/4/bat-boxes" target="_blank" rel="noopener noreferrer">NHBS — каталог домиков для летучих мышей</a>.</li><li><a href="https://www.wildcare.co.uk/" target="_blank" rel="noopener noreferrer">Wildcare</a> — природоохранное оборудование.</li></ul>
+          <p class="sources">Это примеры зарубежных поставщиков. Наличие товара и условия доставки в страны Центральной Азии уточняйте непосредственно у продавца.</p>
+          <h3 style="margin-top:23px">Как сделать домик самостоятельно?</h3>
+          <ul><li><a href="https://www.bats.org.uk/our-work/buildings-planning-and-development/bat-boxes/wooden-bat-boxes" target="_blank" rel="noopener noreferrer">Bat Conservation Trust — деревянные домики и чертежи</a>.</li><li><a href="https://www.batcon.org/about-bats/bat-house-guidelines/" target="_blank" rel="noopener noreferrer">Bat Conservation International — конструкции, размещение и безопасность</a>.</li></ul>
+          <div class="callout"><h3>Особенности Центральной Азии: риск перегрева</h3><p>Рекомендации по установке домиков на открытом солнце, разработанные для более прохладных регионов, нельзя механически переносить на жаркий климат Центральной Азии. Продумайте защиту от перегрева: тень в самые жаркие часы, светлые внешние поверхности, подходящую теплоизоляцию и вентиляцию. Желательно предоставить несколько убежищ с различным микроклиматом.</p><p>Выберите место с безопасным подлётом, вдали от ярких фонарей и доступных хищникам опор. Не вскрывайте заселённый домик. Перед установкой можно <a href="#contacts">проконсультироваться с нами</a>.</p></div>
+        </section>
+        <section class="contacts" id="contacts" aria-labelledby="contacts-title">
+          <h2 id="contacts-title">Связаться со специалистами</h2>
+          <p>Бесплатно, круглосуточно. По возможности пришлите фотографии убежища, описание ситуации и название населённого пункта. Не приближайтесь к животным специально ради снимка.</p>
+          <div class="buttons"><a href="tel:+998974795752">Позвонить</a><a href="https://wa.me/998974795752">WhatsApp</a><a href="https://t.me/+998974795752">Telegram</a></div>
+          <p><a href="tel:+998974795752">+998 97 479 57 52</a></p>
+          <p>По телефону мы консультируем на русском и английском. Если вы говорите на другом языке, напишите нам сообщение — мы сможем воспользоваться переводчиком.</p>
+          <p>Если мы не ответили, можно обратиться к <a href="https://batsukraine.org/ru/contacts/">Bats Ukraine</a>.</p>
+          <p>Наши соцсети: <a href="https://t.me/bats_uz" target="_blank" rel="noopener">@bats_uz</a> · <a href="https://www.instagram.com/bats.uz" target="_blank" rel="noopener">@bats.uz</a></p>
+        </section>
+        <section class="sources" id="sources">
+          <h3>Дополнительные материалы</h3>
+          <ul><li><a href="https://www.bats.org.uk/advice/what-do-i-need-to-know-about-having-bats/what-is-bats-are-being-a-nuisance" target="_blank" rel="noopener noreferrer">Bat Conservation Trust — соседство с рукокрылыми</a>.</li><li><a href="https://www.bats.org.uk/advice/living-with-bats/where-might-bats-be-roosting-in-my-property" target="_blank" rel="noopener noreferrer">Bat Conservation Trust — убежища в зданиях</a>.</li><li><a href="https://www.cdc.gov/rabies/prevention/bats.html" target="_blank" rel="noopener noreferrer">CDC — профилактика бешенства при контактах с рукокрылыми</a>.</li></ul>
+          <a href="#main">К началу ↑</a>
+        </section>
+      </div>
     </div>
   </main>
-
   <footer class="site-footer" id="site-footer"></footer>
 </body>
 </html>
