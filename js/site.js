@@ -190,7 +190,7 @@
     header.innerHTML =
       '<div class="site-header__inner">' +
         '<a class="brand" href="' + navUrl('index.html') + '">' +
-          '<img src="' + root + 'images/logo-full-night2.png" alt="Bats of Central Asia — ' + t.title + '" width="1080" height="1350">' +
+          '<img src="' + root + 'images/logo-transparent-header.webp" alt="Bats of Central Asia — ' + t.title + '" width="240" height="300">' +
         '</a>' +
         '<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-panel">' +
           '<span class="nav-toggle__bar" aria-hidden="true"></span><span class="visually-hidden">' + t.menu + '</span>' +
