@@ -56,6 +56,14 @@
       speciesCount: function (n, total) { return n + ' of ' + total + ' species'; },
       footerDraft: 'Site under construction.'
     },
+    kk: {
+      nav: { 'encyclopedia.html': 'Орталық Азия жарқанаттары', 'help.html': 'Жарқанаттарға көмек', 'myths.html': 'Олар қауіпті ме?', 'materials.html': 'Материалдар', 'about.html': 'Біз туралы' },
+      title: 'Орталық Азия жарқанаттары',
+      contact: 'Бізбен байланысу', search: 'Сайттан іздеу',
+      skip: 'Негізгі мазмұнға өту', menu: 'Мәзір', mainNav: 'Басты мәзір', language: 'Тіл', langs: 'Тілді таңдау', social: 'Әлеуметтік желілер',
+      speciesCount: function (n, total) { return total + ' түрдің ' + n + '-і'; },
+      footerDraft: 'Сайт әзірленуде.'
+    },
     uz: {
       nav: { 'encyclopedia.html': 'Markaziy Osiyo koʻrshapalaklari', 'help.html': 'Koʻrshapalaklarga yordam', 'myths.html': 'Ular xavflimi?', 'materials.html': 'Materiallar', 'about.html': 'Biz haqimizda' },
       title: 'Markaziy Osiyo koʻrshapalaklari',
@@ -73,6 +81,55 @@
   var t = T[lang] || T.ru;
 
   var base = root + (lang === 'ru' ? '' : lang + '/');
+  var canonical = 'https://batsca.org/';
+  var indoorsPath = 'help/indoors.html';
+  var onProxy = /(^|\.)translate\.goog$/.test(location.hostname);
+  var proxyLang = onProxy ? new URLSearchParams(location.search).get('_x_tr_tl') : null;
+
+  function hasManualTranslation(code, page) {
+    return page === indoorsPath && (code === 'uz' || code === 'kk');
+  }
+
+  function cleanSuffix(search, hash) {
+    var query = new URLSearchParams(search);
+    Array.from(query.keys()).forEach(function (key) {
+      if (key.indexOf('_x_tr_') === 0) query.delete(key);
+    });
+    var value = query.toString();
+    return (value ? '?' + value : '') + (hash || '');
+  }
+
+  function pageUrl(code, page, suffix) {
+    suffix = suffix || '';
+    var prefix = onProxy ? canonical : root;
+    if (code === 'ru') return prefix + page + suffix;
+    if (hasManualTranslation(code, page)) return prefix + code + '/' + page + suffix;
+    return 'https://translate.google.com/translate?sl=ru&tl=' + encodeURIComponent(code) +
+      '&u=' + encodeURIComponent(canonical + page + suffix);
+  }
+
+  // A visit through Google's translation proxy must use the curated page.
+  if (onProxy && hasManualTranslation(proxyLang, path)) {
+    location.replace(pageUrl(proxyLang, path, cleanSuffix(location.search, location.hash)));
+    return;
+  }
+
+  var manualPage = hasManualTranslation(lang, path);
+  function navUrl(page) {
+    return manualPage || proxyLang ? pageUrl(proxyLang || lang, page).replace(/&/g, '&amp;') : base + page;
+  }
+
+  function siteTarget(anchor) {
+    var url;
+    try { url = new URL(anchor.getAttribute('href'), location.href); }
+    catch (e) { return null; }
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+    if (url.hostname !== 'batsca.org' && url.hostname !== 'www.batsca.org' &&
+        url.hostname !== location.hostname && url.hostname !== 'batsca-org.translate.goog') return null;
+    var page = url.pathname.replace(/^\//, '');
+    if (!page || !/\.html$/.test(page)) return null;
+    return { page: page, suffix: cleanSuffix(url.search, url.hash) };
+  }
 
   function isActive(item) {
     return path === item || path.indexOf(item.replace('.html', '/')) === 0;
@@ -89,25 +146,24 @@
   if (header) {
     var nav = '';
     for (var n = 0; n < NAV.length; n++) {
-      nav += '<li><a href="' + base + NAV[n] + '"' + (isActive(NAV[n]) ? ' aria-current="page"' : '') + '>' +
+      nav += '<li><a href="' + navUrl(NAV[n]) + '"' + (isActive(NAV[n]) ? ' aria-current="page"' : '') + '>' +
         '<span>' + t.nav[NAV[n]] + '</span></a></li>';
     }
     var langs = '';
-    var original = 'https://batsca.org/' + path + location.search + location.hash;
+    var suffix = cleanSuffix(location.search, location.hash);
     for (var l = 0; l < LANGS.length; l++) {
       var L = LANGS[l];
-      var href = root + path;
-      if (L.code !== 'ru') {
-        href = 'https://translate.google.com/translate?sl=ru&amp;tl=' + L.code + '&amp;u=' + encodeURIComponent(original);
-      }
-      langs += '<li><a href="' + href + '" hreflang="' + L.code + '" lang="' + L.code + '"' +
-        (L.code === 'ru' ? '' : ' title="Автоматический перевод Google"') + '>' + L.code.toUpperCase() + ' · ' + L.name + '</a></li>';
+      var href = pageUrl(L.code, path, suffix);
+      var isManual = hasManualTranslation(L.code, path);
+      langs += '<li><a href="' + href.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;') + '" hreflang="' + L.code + '" lang="' + L.code + '"' +
+        (L.code === (proxyLang || lang) ? ' aria-current="true"' : '') +
+        (L.code === 'ru' || isManual ? '' : ' title="' + (lang === 'uz' ? 'Google avtomatik tarjimasi' : lang === 'kk' ? 'Google автоматты аудармасы' : 'Автоматический перевод Google') + '"') + '>' + L.code.toUpperCase() + ' · ' + L.name + '</a></li>';
     }
 
     header.insertAdjacentHTML('beforebegin', '<a class="skip-link" href="#main">' + t.skip + '</a>');
     header.innerHTML =
       '<div class="site-header__inner">' +
-        '<a class="brand" href="' + base + 'index.html">' +
+        '<a class="brand" href="' + navUrl('index.html') + '">' +
           '<img src="' + root + 'images/logo-full-night2.png" alt="Bats of Central Asia — ' + t.title + '" width="1080" height="1350">' +
         '</a>' +
         '<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-panel">' +
@@ -127,7 +183,7 @@
                 '<ul class="lang__list" translate="no">' + langs + '</ul>' +
               '</details>' +
             '</div>' +
-            '<a class="contact-btn" href="' + base + 'about.html#contacts">' + t.contact + '</a>' +
+            '<a class="contact-btn" href="' + navUrl('about.html#contacts') + '">' + t.contact + '</a>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -153,6 +209,37 @@
     var langBox = header.querySelector('.lang');
     document.addEventListener('click', function (e) {
       if (langBox.open && !langBox.contains(e.target)) langBox.open = false;
+    });
+  }
+
+  // Native Uzbek/Kazakh pages lead back to the automatically translated site.
+  // Same-page anchors, messenger links, video and other external links stay intact.
+  if (manualPage) {
+    document.querySelectorAll('#main a[href]').forEach(function (anchor) {
+      if (anchor.getAttribute('href').charAt(0) === '#') return;
+      var target = siteTarget(anchor);
+      if (target) anchor.href = pageUrl(lang, target.page, target.suffix);
+    });
+  }
+
+  // Links from the automatically translated site bypass Google's proxy for
+  // the curated indoors page. The early redirect also covers direct visits.
+  if (onProxy && hasManualTranslation(proxyLang, indoorsPath)) {
+    document.querySelectorAll('a[href]').forEach(function (anchor) {
+      var target = siteTarget(anchor);
+      if (target && target.page === indoorsPath) {
+        anchor.href = pageUrl(proxyLang, indoorsPath, target.suffix);
+      }
+    });
+    document.addEventListener('click', function (event) {
+      var anchor = event.target.closest('a[href]');
+      if (!anchor || event.defaultPrevented || event.button !== 0 ||
+          event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      var target = siteTarget(anchor);
+      if (target && target.page === indoorsPath) {
+        event.preventDefault();
+        location.assign(pageUrl(proxyLang, indoorsPath, target.suffix));
+      }
     });
   }
 
@@ -237,3 +324,4 @@
     applyFilter();
   }
 })();
+
