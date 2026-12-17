@@ -1,13 +1,13 @@
 // Стартовая страница: поиск и переключатель языков в верхней строке.
 (function () {
-  // Поиск: пока своего поиска нет — ищем по сайту через Google (заработает после публикации на домене)
+  // Нативная отправка формы ведёт на search.html; сохраняем язык при просмотре через прокси.
   var search = document.querySelector('.topline .search');
-  if (search) search.addEventListener('submit', function (e) {
+  if (search && /(^|\.)translate\.goog$/.test(location.hostname)) search.addEventListener('submit', function (e) {
     e.preventDefault();
     var q = this.q.value.trim();
     if (!q) return;
-    var site = location.hostname ? 'site:' + location.hostname + ' ' : '';
-    window.open('https://www.google.com/search?q=' + encodeURIComponent(site + q), '_blank', 'noopener');
+    var lang = new URLSearchParams(location.search).get('_x_tr_tl') || 'ru';
+    location.assign('https://batsca.org/search.html?q=' + encodeURIComponent(q) + '&lang=' + encodeURIComponent(lang));
   });
 
   // Закрывать список языков при клике вне его

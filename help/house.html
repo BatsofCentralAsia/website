@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="../css/development.css?v=1">
   <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
   <script>document.documentElement.classList.add('js')</script>
-  <script src="../js/site.js?v=transparent-logo-20261217" defer></script>
+  <script src="../js/site.js?v=search-20261217" defer></script>
   <style>
     .house-guide{width:min(1080px,calc(100% - 40px));margin:28px auto 80px;min-width:0}
     .house-guide h1,.house-guide h2,.house-guide h3{font-family:var(--serif);font-weight:500;line-height:1.15;text-wrap:balance}
@@ -61,6 +61,17 @@
     @media(max-width:900px){.house-guide .layout{grid-template-columns:1fr;gap:20px}.house-guide .sidebar{position:static;display:flex;flex-wrap:wrap;gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--line)}.house-guide .sidebar h2{width:100%}.house-guide .sidebar a{padding:3px 0}}
     @media(max-width:650px){.house-guide{width:calc(100% - 32px);margin-top:18px}.house-guide .actions,.house-guide .season,.house-guide .types,.house-guide .roost{grid-template-columns:1fr}.house-guide figure{max-width:380px}.house-guide .content>section{margin-bottom:30px}}
     @media print{.site-header,.site-footer,.house-guide .sidebar{display:none}.house-guide{width:100%;margin:0}.house-guide .layout{display:block}}
+    .house-guide .roost-map{margin-top:20px;padding:clamp(14px,3vw,23px);border:1px solid var(--line);border-radius:14px;background:var(--night-2)}
+    .house-guide .map-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:20px}
+    .house-guide .roost-map svg{width:100%;height:auto;display:block}
+    .house-guide .map-key{list-style:none;margin:0;padding:0;font-size:.93rem}
+    .house-guide .map-key li{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+    .house-guide .map-key b{background:#e4b977;color:#30243f;flex:0 0 27px;width:27px;height:27px;display:grid;place-items:center;border-radius:50%;font-size:.84rem}
+    .house-guide .box-example{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:center;margin:20px 0 18px}
+    .house-guide .box-example figcaption{margin:0;color:var(--text);font-size:.95rem}
+    .house-guide .box-example figcaption strong{display:block;color:var(--sand);margin-bottom:8px}
+    .house-guide .box-example figcaption small{display:block;color:var(--muted);margin-top:10px}
+    @media(max-width:620px){.house-guide .map-layout,.house-guide .box-example{grid-template-columns:1fr}.house-guide .map-key{display:grid;gap:6px}.house-guide .map-key li{margin:0}}
   </style>
 </head>
 <body>
@@ -105,6 +116,48 @@
             </div>
             <figure><img src="../images/bat-colony-in-crevice.webp" width="1152" height="1536" alt="Несколько летучих мышей плотно разместились в узкой щели" loading="lazy" decoding="async"><figcaption>Летучие мыши могут использовать даже очень узкие щелевидные убежища.</figcaption></figure>
           </div>
+          <figure class="roost-map">
+            <div class="map-layout">
+              <svg viewBox="0 0 370 290" role="img" aria-labelledby="map-title map-desc">
+                <title id="map-title">Возможные убежища летучих мышей в доме</title>
+                <desc id="map-desc">Схема дома: чердак, под кровлей, за наличником, щель стены и за наружной обшивкой.</desc>
+                <g stroke-linejoin="round" stroke-linecap="round">
+                  <path d="M24 267H350" stroke="#958578" stroke-width="2"/>
+                  <path d="M62 127L185 45L308 127V260H62Z" fill="#c1a88f" stroke="#e3cbb3" stroke-width="2"/>
+                  <path d="M62 127L185 45L308 127Z" fill="#8a756a" stroke="#e2c7a7" stroke-width="2"/>
+                  <path d="M45 128L185 32L325 128" fill="none" stroke="#b58a6e" stroke-width="15"/>
+                  <path d="M50 120L185 27L320 120" fill="none" stroke="#ebccaa" stroke-width="4"/>
+                  <path d="M62 132H308" stroke="#715d63" stroke-width="5"/>
+                  <path d="M185 55V127M115 90L185 127L255 90" stroke="#d4b99d" stroke-width="3" fill="none"/>
+                  <path d="M136 153H232V260H136Z" fill="#ac917e" stroke="#876d69" stroke-width="2"/>
+                  <rect x="81" y="162" width="38" height="49" rx="2" fill="#594958" stroke="#eadcc6" stroke-width="6"/>
+                  <path d="M100 163V210M82 187H118" stroke="#e2ccb0" stroke-width="2"/>
+                  <rect x="249" y="162" width="38" height="49" rx="2" fill="#594958" stroke="#eadcc6" stroke-width="6"/>
+                  <path d="M268 163V210M250 187H286" stroke="#e2ccb0" stroke-width="2"/>
+                  <path d="M62 225H132M234 225H308M62 238H132M234 238H308M62 251H132M234 251H308" stroke="#a48874" stroke-width="2"/>
+                  <path d="M306 137V257M311 151V249" stroke="#725a61" stroke-width="4"/>
+                  <path d="M243 137L239 147L246 156L241 164" stroke="#73565c" stroke-width="3" fill="none"/>
+                  <path d="M155 260V195H213V260" fill="#6b5a64" stroke="#e7cdb0" stroke-width="4"/>
+                  <g fill="#35263c" stroke="#e4b977" stroke-width="3">
+                    <circle cx="184" cy="108" r="5"/><circle cx="270" cy="93" r="5"/><circle cx="121" cy="164" r="5"/><circle cx="242" cy="151" r="5"/><circle cx="309" cy="232" r="5"/>
+                  </g>
+                  <g stroke="#e4b977" fill="none" stroke-width="2"><path d="M184 108L145 71"/><path d="M270 93L297 57"/><path d="M121 164L30 174"/><path d="M242 151L333 147"/><path d="M309 232L337 253"/></g>
+                  <g fill="#e4b977"><circle cx="145" cy="71" r="13"/><circle cx="297" cy="57" r="13"/><circle cx="30" cy="174" r="13"/><circle cx="333" cy="147" r="13"/><circle cx="337" cy="253" r="13"/></g>
+                  <g font-family="system-ui,sans-serif" font-weight="700" font-size="14" fill="#30243f" text-anchor="middle" dominant-baseline="central">
+                    <text x="145" y="71">1</text><text x="297" y="57">2</text><text x="30" y="174">3</text><text x="333" y="147">4</text><text x="337" y="253">5</text>
+                  </g>
+                </g>
+              </svg>
+              <ol class="map-key">
+                <li><b>1</b><span>На чердаке</span></li>
+                <li><b>2</b><span>Под кровлей и карнизами</span></li>
+                <li><b>3</b><span>За оконными наличниками</span></li>
+                <li><b>4</b><span>В щелях и швах стен</span></li>
+                <li><b>5</b><span>За наружной обшивкой</span></li>
+              </ol>
+            </div>
+            <figcaption>Схема возможных убежищ в здании. Не вскрывайте щели самостоятельно, чтобы проверить, есть ли там летучие мыши.</figcaption>
+          </figure>
         </section>
         <section id="seasons">
           <h2>Когда нельзя тревожить колонию?</h2>
@@ -113,6 +166,7 @@
             <article class="panel"><h3>В период зимовки</h3><p>У зимующих летучих мышей ограничены энергетические запасы. Беспокойство и вынужденные пробуждения могут привести к их истощению.</p></article>
           </div>
           <p style="margin-top:14px">Сроки и тип использования убежища зависят от вида, местности и погоды. Даже отсутствие вечерних вылетов не доказывает, что убежище пустое. Перед ремонтом нужна консультация специалиста.</p>
+          <p>Хотите создать дополнительное убежище? Посмотрите <a href="#bat-boxes">варианты домиков для летучих мышей</a>.</p>
         </section>
         <section class="faq" id="faq">
           <h2>Часто задаваемые вопросы</h2>
@@ -131,13 +185,17 @@
         <section id="bat-boxes">
           <h2>Домики для летучих мышей</h2>
           <p>Если вы хотите помочь рукокрылым, можно дополнить естественные убежища искусственными. Подбирайте конструкцию под местные виды и условия.</p>
+          <figure class="box-example">
+            <img src="../images/bat-box-example.webp" width="800" height="600" alt="Деревянный щелевой домик для летучих мышей с нижним входом и шероховатой посадочной площадкой" loading="lazy" decoding="async">
+            <figcaption><strong>Деревянный щелевой домик</strong> В отличие от скворечника, у такого убежища узкий вход снизу и шероховатая внутренняя поверхность, за которую зверьки могут цепляться. <small>Иллюстрация конструкции, не фотография конкретного товара.</small></figcaption>
+          </figure>
           <div class="types">
             <article class="panel"><h3>Деревянные</h3><p>Щелевые домики из необработанной шероховатой древесины. Их можно изготовить самостоятельно.</p></article>
             <article class="panel"><h3>Древесно-бетонные</h3><p>Долговечные готовые убежища; подходят разные конструкции в зависимости от назначения.</p></article>
             <article class="panel"><h3>Встроенные</h3><p>Специальные полости и блоки, предусмотренные в конструкции здания на стадии проектирования или ремонта.</p></article>
           </div>
           <h3 style="margin-top:23px">Где купить готовый домик?</h3>
-          <ul><li><a href="https://www.schwegler-natur.de/" target="_blank" rel="noopener noreferrer">Schwegler</a> — производитель искусственных убежищ.</li><li><a href="https://www.nhbs.com/4/bat-boxes" target="_blank" rel="noopener noreferrer">NHBS — каталог домиков для летучих мышей</a>.</li><li><a href="https://www.wildcare.co.uk/" target="_blank" rel="noopener noreferrer">Wildcare</a> — природоохранное оборудование.</li></ul>
+          <ul><li><a href="https://www.schwegler-natur.de/" target="_blank" rel="noopener noreferrer">Schwegler</a> — производитель искусственных убежищ.</li><li><a href="https://www.nhbs.com/4/bat-boxes" target="_blank" rel="noopener noreferrer">NHBS — каталог домиков для летучих мышей</a> (например, <a href="https://www.nhbs.com/bat-box" target="_blank" rel="noopener noreferrer">деревянный щелевой домик</a>).</li><li><a href="https://www.wildcare.co.uk/wildlife-nest-boxes/bat-boxes.html" target="_blank" rel="noopener noreferrer">Wildcare — каталог домиков</a>.</li></ul>
           <p class="sources">Это примеры зарубежных поставщиков. Наличие товара и условия доставки в страны Центральной Азии уточняйте непосредственно у продавца.</p>
           <h3 style="margin-top:23px">Как сделать домик самостоятельно?</h3>
           <ul><li><a href="https://www.bats.org.uk/our-work/buildings-planning-and-development/bat-boxes/wooden-bat-boxes" target="_blank" rel="noopener noreferrer">Bat Conservation Trust — деревянные домики и чертежи</a>.</li><li><a href="https://www.batcon.org/about-bats/bat-house-guidelines/" target="_blank" rel="noopener noreferrer">Bat Conservation International — конструкции, размещение и безопасность</a>.</li></ul>
@@ -161,5 +219,6 @@
     </div>
   </main>
   <footer class="site-footer" id="site-footer"></footer>
+  <script data-goatcounter="https://bca.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

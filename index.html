@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#162D39">
   <link rel="stylesheet" href="css/start.css?v=contact-panel1">
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
-  <script src="js/start.js?v=contacts2" defer></script>
+  <script src="js/start.js?v=search-20261217" defer></script>
 </head>
   
 <body>
@@ -27,9 +27,9 @@
       <a href="https://www.instagram.com/bats.uz" target="_blank" rel="noopener" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg><span class="visually-hidden">Instagram</span></a>
       <a href="https://www.facebook.com/people/Bats-of-Central-Asia-%D0%9B%D0%B5%D1%82%D1%83%D1%87%D0%B8%D0%B5-%D0%BC%D1%8B%D1%88%D0%B8-%D0%A6%D0%B5%D0%BD%D1%82%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9-%D0%90%D0%B7%D0%B8%D0%B8/61589223601874/" target="_blank" rel="noopener" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.6 21.5v-8.6h2.9l.4-3.4h-3.3V7.4c0-1 .3-1.6 1.7-1.6h1.8v-3a24 24 0 0 0-2.6-.1c-2.6 0-4.3 1.6-4.3 4.4v2.4H7.3v3.4h2.9v8.6h3.4Z"/></svg><span class="visually-hidden">Facebook</span></a>
     </nav>
-    <form class="search" role="search">
-      <span class="search__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.2 14.8 4 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
-      <input class="search__input" type="search" name="q" aria-label="Поиск по сайту" placeholder="Поиск по сайту">
+    <form class="search" role="search" action="search.html">
+      <button type="submit" class="search__icon" aria-label="Поиск по сайту" style="border:0;background:none;padding:0;cursor:pointer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.2 14.8 4 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+      <input class="search__input" type="search" name="q" maxlength="150" required aria-label="Поиск по сайту" placeholder="Поиск по сайту">
     </form>
     <details class="lang">
       <summary class="lang__current" aria-label="Выбор языка">Язык</summary>

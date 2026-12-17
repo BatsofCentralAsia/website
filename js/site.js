@@ -200,9 +200,9 @@
           '<div class="tools">' +
             '<div class="tools__row">' +
               '<nav class="social" aria-label="' + t.social + '">' + social + '</nav>' +
-              '<form class="search" role="search">' +
-                '<span class="search__icon">' + ICONS.search + '</span>' +
-                '<input class="search__input" type="search" name="q" aria-label="' + t.search + '" placeholder="' + t.search + '">' +
+              '<form class="search" role="search" action="' + (onProxy ? canonical : root) + 'search.html">' +
+                '<button type="submit" class="search__icon" aria-label="' + t.search + '" style="border:0;background:none;padding:0;cursor:pointer">' + ICONS.search + '</button>' +
+                '<input class="search__input" type="search" name="q" maxlength="150" required aria-label="' + t.search + '" placeholder="' + t.search + '">' +
               '</form>' +
               '<details class="lang">' +
                 '<summary class="lang__current" aria-label="' + t.langs + '">' + t.language + '</summary>' +
@@ -222,13 +222,13 @@
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
 
-    // Поиск: пока своего поиска нет — ищем по сайту через Google (заработает после публикации на домене)
+    // Внутренний поиск по сайту
     header.querySelector('.search').addEventListener('submit', function (e) {
       e.preventDefault();
       var q = this.q.value.trim();
       if (!q) return;
-      var site = location.hostname ? 'site:' + location.hostname + ' ' : '';
-      window.open('https://www.google.com/search?q=' + encodeURIComponent(site + q), '_blank', 'noopener');
+      var code = proxyLang || lang || 'ru';
+      location.assign((onProxy ? canonical : root) + 'search.html?q=' + encodeURIComponent(q) + (code !== 'ru' ? '&lang=' + encodeURIComponent(code) : ''));
     });
 
     // Закрывать список языков при клике вне его
