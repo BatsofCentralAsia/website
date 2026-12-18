@@ -134,7 +134,7 @@
     @keyframes open-pane { 50% { transform: scaleX(1.3); } }
 
     #situations .situation--demolition .demolition-scene {
-      width: 5.9rem;
+      width: 6.9rem;
       overflow: hidden;
     }
     #situations .demolition-crane {
@@ -145,32 +145,39 @@
       transform-origin: 32px 5px;
       transform: rotate(24deg);
     }
-    #situations .demolition-roof { transform-origin: 49px 21px; }
+    #situations .demolition-roof-left { transform-origin: 29px 21px; }
+    #situations .demolition-roof-right { transform-origin: 69px 21px; }
+    #situations .demolition-roof-base { transform-origin: 49px 21px; }
     #situations .demolition-wall-left { transform-origin: 34px 44px; }
     #situations .demolition-wall-right { transform-origin: 65px 44px; }
-    #situations .demolition-rubble,
-    #situations .demolition-dust { opacity: 0; }
-    #situations .demolition-dust { transform-origin: 40px 39px; }
+    #situations .demolition-window { transform-origin: 41.5px 29px; }
+    #situations .demolition-door { transform-origin: 56.5px 37.5px; }
     #situations .situation--demolition:is(:hover, :focus-visible) .demolition-crane {
       animation: demolition-arrive 2.9s ease-out both;
     }
     #situations .situation--demolition:is(:hover, :focus-visible) .wrecking-ball {
       animation: demolition-swing 2.9s ease-in-out both;
     }
-    #situations .situation--demolition:is(:hover, :focus-visible) .demolition-roof {
-      animation: demolition-roof-fall 2.9s ease-in both;
+    #situations .situation--demolition:is(:hover, :focus-visible) .demolition-roof-left {
+      animation: demolition-roof-left-fall 2.9s ease-in-out both;
+    }
+    #situations .situation--demolition:is(:hover, :focus-visible) .demolition-roof-right {
+      animation: demolition-roof-right-fall 2.9s ease-in-out both;
+    }
+    #situations .situation--demolition:is(:hover, :focus-visible) .demolition-roof-base {
+      animation: demolition-roof-base-fall 2.9s ease-in-out both;
     }
     #situations .situation--demolition:is(:hover, :focus-visible) .demolition-wall-left {
-      animation: demolition-left-fall 2.9s ease-in both;
+      animation: demolition-left-fall 2.9s ease-in-out both;
     }
     #situations .situation--demolition:is(:hover, :focus-visible) .demolition-wall-right {
-      animation: demolition-right-fall 2.9s ease-in both;
+      animation: demolition-right-fall 2.9s ease-in-out both;
     }
-    #situations .situation--demolition:is(:hover, :focus-visible) .demolition-rubble {
-      animation: demolition-rubble 2.9s linear both;
+    #situations .situation--demolition:is(:hover, :focus-visible) .demolition-window {
+      animation: demolition-window-fall 2.9s ease-in-out both;
     }
-    #situations .situation--demolition:is(:hover, :focus-visible) .demolition-dust {
-      animation: demolition-dust 2.9s ease-out both;
+    #situations .situation--demolition:is(:hover, :focus-visible) .demolition-door {
+      animation: demolition-door-fall 2.9s ease-in-out both;
     }
     @keyframes demolition-arrive {
       0% { opacity: 0; transform: translateX(-44px); }
@@ -185,29 +192,33 @@
       79% { transform: rotate(-14deg); }
       100% { transform: rotate(1deg); }
     }
-    @keyframes demolition-roof-fall {
-      0%, 49% { transform: translate(0,0) rotate(0); opacity: 1; }
-      56% { transform: translate(7px,-5px) rotate(24deg); opacity: 1; }
-      69%, 100% { transform: translate(13px,24px) rotate(69deg); opacity: 0; }
+    @keyframes demolition-roof-left-fall {
+      0%, 49% { transform: translate(0,0) rotate(0); }
+      78%, 100% { transform: translate(17px,22px) rotate(14deg); }
+    }
+    @keyframes demolition-roof-right-fall {
+      0%, 51% { transform: translate(0,0) rotate(0); }
+      81%, 100% { transform: translate(7px,22px) rotate(-14deg); }
+    }
+    @keyframes demolition-roof-base-fall {
+      0%, 50% { transform: translate(0,0) rotate(0); }
+      78%, 100% { transform: translate(9px,20.5px) rotate(-5deg); }
     }
     @keyframes demolition-left-fall {
-      0%, 47% { transform: rotate(0); opacity: 1; }
-      60% { transform: translate(3px,4px) rotate(57deg); opacity: 1; }
-      68%, 100% { transform: translate(8px,9px) rotate(84deg); opacity: 0; }
+      0%, 47% { transform: translateX(0) rotate(0); }
+      73%, 100% { transform: translateX(8px) rotate(75deg); }
     }
     @keyframes demolition-right-fall {
-      0%, 53% { transform: rotate(0); opacity: 1; }
-      64% { transform: translate(4px,2px) rotate(41deg); opacity: 1; }
-      73%, 100% { transform: translate(7px,7px) rotate(85deg); opacity: 0; }
+      0%, 53% { transform: translateX(0) rotate(0); }
+      78%, 100% { transform: translateX(11px) rotate(-76deg); }
     }
-    @keyframes demolition-rubble {
-      0%, 57% { opacity: 0; }
-      69%, 100% { opacity: 1; }
+    @keyframes demolition-window-fall {
+      0%, 48% { transform: translate(0,0) rotate(0); }
+      73%, 100% { transform: translate(-6.5px,10px) rotate(15deg); }
     }
-    @keyframes demolition-dust {
-      0%, 47% { opacity: 0; transform: scale(.3); }
-      59% { opacity: .65; transform: scale(1); }
-      80%, 100% { opacity: 0; transform: translate(8px,-5px) scale(1.35); }
+    @keyframes demolition-door-fall {
+      0%, 54% { transform: translate(0,0) rotate(0); }
+      79%, 100% { transform: translate(27.5px,1.5px) rotate(75deg); }
     }
     @media (max-width: 36em) {
       #situations { grid-template-columns: minmax(0, 1fr); }
@@ -218,7 +229,7 @@
         text-wrap: pretty;
       }
       #situations svg { width: 2.5rem; height: 2.5rem; }
-      #situations .situation--demolition .demolition-scene { width: 4.2rem; }
+      #situations .situation--demolition .demolition-scene { width: 4.9rem; }
     }
   </style>
 </head>
@@ -261,23 +272,15 @@
           <span>Летучие мыши поселились во внешней части дома</span>
         </a>
         <a class="situation situation--demolition" href="help/demolition.html">
-          <svg class="demolition-scene" aria-hidden="true" viewBox="0 0 80 48">
-            <path d="M28 44H73"/>
-            <g class="demolition-roof"><path d="M29 21L49 5L69 21Z"/></g>
-            <g class="demolition-wall-left">
-              <path d="M34 21V44H49M38 25H45V33H38ZM41.5 25V33M38 29H45"/>
-            </g>
-            <g class="demolition-wall-right">
-              <path d="M49 44H65V21M53 44V31H60V44"/>
-            </g>
-            <g class="demolition-rubble">
-              <path d="M33 44L39 37L44 40L50 34L55 39L62 38L68 44M39 44L44 40L49 44M55 39L52 44M62 38L60 44"/>
-            </g>
-            <g class="demolition-dust" stroke-width="1">
-              <circle cx="34" cy="31" r="2"/><circle cx="45" cy="28" r="2.8"/>
-              <circle cx="57" cy="34" r="2"/><circle cx="63" cy="26" r="1.4"/>
-              <path d="M31 24L28 22M53 22L54 19M68 33L72 32"/>
-            </g>
+          <svg class="demolition-scene" aria-hidden="true" viewBox="0 0 94 48">
+            <path d="M28 44H92"/>
+            <path class="demolition-roof-left" d="M29 21L49 5"/>
+            <path class="demolition-roof-right" d="M49 5L69 21"/>
+            <path class="demolition-roof-base" d="M29 21H69"/>
+            <path class="demolition-wall-left" d="M34 21V44"/>
+            <path class="demolition-wall-right" d="M65 21V44"/>
+            <path class="demolition-window" d="M38 25H45V33H38ZM41.5 25V33M38 29H45"/>
+            <path class="demolition-door" d="M53 44V31H60V44"/>
             <g class="demolition-crane">
               <path d="M5 28L8 21H15L19 28M8 22V27H14V22"/>
               <rect x="3" y="28" width="20" height="8" rx="1.5" fill="var(--night-2)"/>
