@@ -229,7 +229,14 @@
         text-wrap: pretty;
       }
       #situations svg { width: 2.5rem; height: 2.5rem; }
-      #situations .situation--demolition .demolition-scene { width: 4.9rem; }
+      #situations .situation--demolition { overflow: hidden; }
+      #situations .situation--demolition .demolition-scene {
+        /* Keep the text aligned with the other mobile cards while allowing
+           the wrecking ball and fallen pieces to extend into the side gap. */
+        width: 2.5rem;
+        height: 2.2rem;
+        overflow: visible;
+      }
     }
   </style>
 </head>
@@ -272,7 +279,7 @@
           <span>Летучие мыши поселились во внешней части дома</span>
         </a>
         <a class="situation situation--demolition" href="help/demolition.html">
-          <svg class="demolition-scene" aria-hidden="true" viewBox="0 0 94 48">
+          <svg class="demolition-scene" aria-hidden="true" viewBox="0 0 94 48" preserveAspectRatio="xMidYMid slice">
             <path d="M28 44H92"/>
             <path class="demolition-roof-left" d="M29 21L49 5"/>
             <path class="demolition-roof-right" d="M49 5L69 21"/>
