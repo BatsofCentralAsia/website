@@ -45,7 +45,7 @@
     .ground-contact summary:after{content:"+";font-size:1.25rem}
     .ground-contact details[open] summary:after{content:"−"}
     .ground-contact details p{font-size:.88rem;margin:0 0 9px}
-    .ground-guide .ground-urgent{display:inline-flex;align-items:center;gap:10px;margin-top:14px;font-size:.92rem;font-weight:650;color:#ffceb5}
+    .ground-urgent-links{display:flex;flex-wrap:wrap;gap:7px 18px;margin-top:14px}.ground-guide .ground-urgent{display:inline-flex;align-items:center;gap:8px;font-size:.91rem;font-weight:650;color:#ffceb5}
     .ground-now{padding:30px 0;border-bottom:1px solid var(--g-line)}
     .ground-now h2{margin-bottom:17px}
     .ground-now-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
@@ -110,7 +110,7 @@
             <p>По телефону мы консультируем на русском и английском. На других языках, пожалуйста, пишите текстом — так мы сможем перевести сообщение и ответить.</p>
           </details>
         </aside>
-        <a class="ground-urgent" href="#touch">Если летучая мышь укусила человека или питомца <span aria-hidden="true">↓</span></a>
+        <div class="ground-urgent-links"><a class="ground-urgent" href="#touch">Если летучая мышь укусила человека <span aria-hidden="true">↓</span></a><a class="ground-urgent" href="#cat">Если зверька поймал питомец <span aria-hidden="true">↓</span></a></div>
       </div>
       <figure>
         <img src="ground-found-bat.webp" width="1280" height="855" alt="Длинноухая летучая мышь на земле у стены" fetchpriority="high" decoding="async">
