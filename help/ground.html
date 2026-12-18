@@ -49,7 +49,7 @@
     .ground-urgent-links{display:flex;flex-wrap:wrap;gap:7px 18px;margin-top:14px}.ground-guide .ground-urgent{display:inline-flex;align-items:center;gap:8px;font-size:.91rem;font-weight:650;color:#ffceb5}
     .ground-now{padding:30px 0;border-bottom:1px solid var(--g-line)}
     .ground-now h2{margin-bottom:17px}
-    .ground-now-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+    .ground-now-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
     .ground-now-list li{background:var(--g-panel);border:1px solid var(--g-line);border-radius:13px;padding:17px;min-width:0;display:flex;align-items:flex-start;gap:12px}
     .ground-num{display:grid;place-items:center;width:30px;height:30px;flex:none;border:1px solid var(--g-gold);border-radius:50%;font-weight:650;font-size:.85rem;color:var(--g-gold)}
     .ground-now-list p{font-size:.93rem;color:var(--g-muted);margin-top:5px}
@@ -82,7 +82,7 @@
     .ground-secondary{border-top:1px solid var(--g-line);padding-top:19px;color:var(--g-muted);font-size:.9rem}
     .ground-secondary p+p{margin-top:8px}
     .ground-sources{font-size:.84rem;color:var(--g-muted);margin-top:21px}
-    @media(max-width:850px){.ground-hero{grid-template-columns:1fr;gap:20px}.ground-hero figure{max-width:100%}.ground-layout{grid-template-columns:1fr;gap:24px}.ground-contents{position:static}.ground-contents .ground-contents-links{display:flex;flex-wrap:wrap;gap:7px}.ground-contents a{min-height:38px;display:inline-flex;align-items:center;padding:7px 12px;border:1px solid var(--g-line);border-radius:8px}.ground-guide [id]{scroll-margin-top:95px}}
+    @media(max-width:850px){.ground-now-list{grid-template-columns:repeat(2,minmax(0,1fr))}.ground-hero{grid-template-columns:1fr;gap:20px}.ground-hero figure{max-width:100%}.ground-layout{grid-template-columns:1fr;gap:24px}.ground-contents{position:static}.ground-contents .ground-contents-links{display:flex;flex-wrap:wrap;gap:7px}.ground-contents a{min-height:38px;display:inline-flex;align-items:center;padding:7px 12px;border:1px solid var(--g-line);border-radius:8px}.ground-guide [id]{scroll-margin-top:95px}}
     @media(max-width:650px){.ground-guide{width:calc(100% - 30px);font-size:16px;padding-top:14px}.ground-hero{padding:7px 0 23px}.ground-hero h1{margin-bottom:12px;font-size:clamp(2.45rem,10vw,3.65rem)}.ground-contact{padding:17px;margin-top:18px}.ground-buttons{gap:7px}.ground-guide .ground-btn{padding:8px 11px;font-size:.88rem}.ground-now{padding:24px 0}.ground-now-list{grid-template-columns:1fr;gap:8px}.ground-now-list li{padding:14px;gap:10px}.ground-prep-grid{grid-template-columns:minmax(0,1fr);gap:14px}.ground-section{padding-bottom:23px;margin-bottom:23px}.ground-guide .ground-safety{padding:16px}}
     @media print{.ground-guide{width:100%;color:black;background:white;--g-paper:black;--g-gold:#222;--g-muted:#444;--g-panel:#eee;--g-line:#999}.ground-hero,.ground-layout{display:block}.ground-contents,.ground-buttons,.ground-back{display:none}.ground-contact,.ground-guide .ground-safety{background:#eee;color:black}.ground-guide .ground-safety h2{color:black}}
   </style>
@@ -116,16 +116,16 @@
       </div>
       <figure>
         <img src="ground-found-bat.webp" width="1280" height="855" alt="Длинноухая летучая мышь на земле у стены" fetchpriority="high" decoding="async">
-        <figcaption>Летучая мышь на земле. Не пытайтесь заставить зверька взлететь.</figcaption>
       </figure>
     </section>
 
     <section class="ground-now" aria-labelledby="now-title">
       <h2 id="now-title">Что мне делать?</h2>
       <ol class="ground-now-list">
-        <li id="step-1"><span class="ground-num" aria-hidden="true">1</span><div><h3>Защитите зверька</h3><p>Попросите прохожих обходить это место, не подпускайте питомцев. Не рискуйте собой, если зверёк лежит на дороге.</p></div></li>
-        <li><span class="ground-num" aria-hidden="true">2</span><div><h3>Сделайте фото</h3><p>Сфотографируйте его с безопасного расстояния, запомните место находки. Не расправляйте крылья для снимка.</p></div></li>
+        <li id="step-1"><span class="ground-num" aria-hidden="true">1</span><div><h3>Защитите зверька</h3><p>Попросите прохожих обходить это место, не подпускайте питомцев.</p></div></li>
+        <li><span class="ground-num" aria-hidden="true">2</span><div><h3>Сделайте фото</h3><p>Сфотографируйте зверька и запишите точку находки.</p></div></li>
         <li><span class="ground-num" aria-hidden="true">3</span><div><h3>Свяжитесь с нами</h3><p><a href="#contacts">Пришлите фотографию и координаты</a>. Мы подскажем, как лучше помочь в вашей ситуации.</p></div></li>
+        <li><span class="ground-num" aria-hidden="true">4</span><div><h3>Найдите коробку</h3><p>Действуйте так же, <a href="indoors.html#box">как если бы нашли летучую мышь дома</a>.</p></div></li>
       </ol>
     </section>
 
@@ -153,8 +153,8 @@
             <ul class="ground-list">
               <li><strong>Небольшая коробка</strong> с плотно закрывающейся крышкой и маленькими отверстиями для воздуха. Сделайте отверстия заранее.</li>
               <li><strong>Плотный лист картона</strong> — он поможет переместить зверька, не беря его руками.</li>
-              <li><strong>Кусочек гладкой мягкой ткани</strong> без торчащих ниток и петель, чтобы летучая мышь могла спрятаться.</li>
-              <li><strong>Плотные защитные перчатки</strong>, лучше кожаные. Вязаные перчатки не обеспечивают надёжной защиты от укуса.</li>
+              <li><strong>Кусочек гладкой мягкой ткани</strong> без торчащих ниток и петель, чтобы летучая мышь могла подвеситься и спрятаться.</li>
+              <li><strong>Плотные защитные перчатки</strong>. Для перемещения с помощью коробки и картона можно использовать плотные вязаные или кожаные перчатки. Если необходимо коснуться зверька, предпочтительнее кожаные.</li>
             </ul>
             <figure>
               <img src="ground-bat-in-hand.webp" width="1280" height="855" alt="Летучая мышь во время осмотра в перчатках" loading="lazy" decoding="async">
@@ -217,6 +217,7 @@
 
         <section class="ground-safety" id="touch">
           <h2>Если летучая мышь укусила человека</h2>
+          <p><strong>Летучие мыши не нападают на человека,</strong> но могут защищаться и укусить, если их схватить или потревожить.</p>
           <p>При укусе или царапине сразу тщательно промойте повреждённое место водой с мылом не менее 15 минут. Если был прямой контакт с летучей мышью без защиты или её слюна попала на слизистую или рану, также обратитесь за медицинской помощью.</p>
           <p><strong>Сразу обратитесь к врачу</strong> для оценки риска и решения вопроса о профилактике бешенства. Не ждите появления симптомов.</p>
         </section>
