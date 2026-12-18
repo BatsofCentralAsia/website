@@ -4,67 +4,229 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Летучая мышь на земле — Летучие мыши Центральной Азии</title>
-  <meta name="description" content="Как помочь летучей мыши, которая лежит на земле и не летает.">
+  <meta name="description" content="Что делать, если вы нашли летучую мышь на земле: как защитить зверька, связаться со специалистами и безопасно помочь.">
   <meta name="theme-color" content="#162D39">
   <link rel="stylesheet" href="../css/page.css?v=full-width-nav">
   <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
   <script>document.documentElement.classList.add('js')</script>
   <script src="../js/site.js?v=search-20261217" defer></script>
-  <link rel="stylesheet" href="help.css">
+  <style>
+    .ground-guide{--g-night:#162d39;--g-panel:#203d48;--g-paper:#f5f4ed;--g-gold:#eccb92;--g-muted:#c7d6d8;--g-line:#53717b;width:min(1080px,calc(100% - 40px));margin:auto;padding:24px 0 56px;color:var(--g-paper);font:17px/1.55 Montserrat,"Segoe UI",Arial,sans-serif;min-width:0;overflow-wrap:break-word}
+    .ground-guide *{box-sizing:border-box}
+    .ground-guide :is(h1,h2,h3,p,figure){margin:0}
+    .ground-guide :is(h1,h2){font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.1;text-wrap:balance;color:var(--g-paper)}
+    .ground-guide h1{font-size:clamp(2.65rem,5.3vw,4.45rem);margin-bottom:18px}
+    .ground-guide h2{font-size:clamp(1.65rem,3vw,2.45rem);margin-bottom:12px}
+    .ground-guide h3{font-size:1.08rem;line-height:1.4;color:var(--g-paper)}
+    .ground-guide p+p{margin-top:10px}
+    .ground-guide a{color:var(--g-gold);text-underline-offset:3px}
+    .ground-guide a:focus-visible,.ground-guide summary:focus-visible{outline:2px solid #fff;outline-offset:3px}
+    .ground-guide [id]{scroll-margin-top:145px}
+    .ground-back{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-size:.91rem;text-decoration:none}
+    .ground-back:hover{text-decoration:underline}
+    .ground-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4.2vw,52px);align-items:center;padding:18px 0 30px;border-bottom:1px solid var(--g-line)}
+    .ground-hero .lead{font-size:1.06rem;max-width:48ch}
+    .ground-hero>figure{min-width:0}
+    .ground-guide figure img{display:block;width:100%;height:auto;border-radius:16px}
+    .ground-hero figure img{box-shadow:0 12px 34px rgba(4,18,24,.24)}
+    .ground-guide figcaption{font-size:.86rem;line-height:1.4;color:var(--g-muted);margin-top:9px}
+    .ground-contact{background:var(--g-gold);color:#19333c;border-radius:15px;padding:20px 22px;margin-top:22px}
+    .ground-guide .ground-contact h2{font-size:clamp(1.4rem,2.4vw,1.85rem);color:#19333c;margin-bottom:5px}
+    .ground-contact p{font-size:.93rem;margin-bottom:10px}
+    .ground-contact strong{color:inherit}
+    .ground-contact .ground-phone{color:#19333c;display:inline-block;font-weight:700;text-decoration:none;margin:0 0 10px;font-size:1.1rem}
+    .ground-buttons{display:flex;gap:8px;flex-wrap:wrap}
+    .ground-guide .ground-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 13px;border:1px solid #19333c;border-radius:8px;color:#19333c;font-size:.92rem;font-weight:650;text-decoration:none;white-space:nowrap}
+    .ground-guide .ground-btn--primary{background:#19333c;color:white}
+    .ground-btn:hover{text-decoration:underline}
+    .ground-contact details{border-top:1px solid #7c765d;margin-top:12px}
+    .ground-contact summary{min-height:42px;font-weight:650;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.89rem}
+    .ground-contact summary::-webkit-details-marker{display:none}
+    .ground-contact summary:after{content:"+";font-size:1.25rem}
+    .ground-contact details[open] summary:after{content:"−"}
+    .ground-contact details p{font-size:.88rem;margin:0 0 9px}
+    .ground-guide .ground-urgent{display:inline-flex;align-items:center;gap:10px;margin-top:14px;font-size:.92rem;font-weight:650;color:#ffceb5}
+    .ground-now{padding:30px 0;border-bottom:1px solid var(--g-line)}
+    .ground-now h2{margin-bottom:17px}
+    .ground-now-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+    .ground-now-list li{background:var(--g-panel);border:1px solid var(--g-line);border-radius:13px;padding:17px;min-width:0;display:flex;align-items:flex-start;gap:12px}
+    .ground-num{display:grid;place-items:center;width:30px;height:30px;flex:none;border:1px solid var(--g-gold);border-radius:50%;font-weight:650;font-size:.85rem;color:var(--g-gold)}
+    .ground-now-list p{font-size:.93rem;color:var(--g-muted);margin-top:5px}
+    .ground-layout{display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,3fr);gap:clamp(24px,4vw,56px);padding:33px 0 0}
+    .ground-contents{position:sticky;top:140px;align-self:start;min-width:0}
+    .ground-guide .ground-contents h2{font-size:1.4rem;margin-bottom:9px}
+    .ground-contents a{display:block;min-height:40px;padding:10px 0;border-bottom:1px solid var(--g-line);text-decoration:none;line-height:1.35;font-size:.88rem}
+    .ground-contents a:hover{text-decoration:underline}
+    .ground-article{min-width:0}
+    .ground-section{padding:0 0 27px;margin:0 0 27px;border-bottom:1px solid var(--g-line)}
+    .ground-section h2{margin-bottom:13px}
+    .ground-section p{max-width:72ch}
+    .ground-guide .ground-section .ground-kicker{color:var(--g-gold);font-size:.93rem;font-weight:650;margin-bottom:9px}
+    .ground-prep-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start;margin:15px 0}
+    .ground-list,.ground-sequence{padding-left:1.35em;margin:12px 0}
+    .ground-list li,.ground-sequence li{padding-left:4px;margin-bottom:10px}
+    .ground-list li::marker,.ground-sequence li::marker{color:var(--g-gold);font-weight:650}
+    .ground-prep-grid .ground-list{margin:0}
+    .ground-guide .ground-note{padding:14px 17px;border-left:3px solid var(--g-gold);border-radius:0 8px 8px 0;background:var(--g-panel);margin:17px 0 0;font-size:.95rem}
+    .ground-guide .ground-note strong{color:var(--g-gold)}
+    .ground-faq{border-top:1px solid var(--g-line)}
+    .ground-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;min-height:44px;color:var(--g-gold);font-weight:650}
+    .ground-faq summary::-webkit-details-marker{display:none}
+    .ground-faq summary:after{content:"+";font-size:1.35rem;flex:none}
+    .ground-faq[open] summary:after{content:"−"}
+    .ground-faq p{padding:0 0 14px;color:var(--g-muted);font-size:.96rem}
+    .ground-guide .ground-safety{background:#332f32;border:1px solid #9a776b;border-radius:13px;padding:20px;margin:0 0 23px}
+    .ground-guide .ground-safety h2{color:#ffddc7}
+    .ground-guide .ground-safety p+p{margin-top:12px}
+    .ground-secondary{border-top:1px solid var(--g-line);padding-top:19px;color:var(--g-muted);font-size:.9rem}
+    .ground-secondary p+p{margin-top:8px}
+    .ground-sources{font-size:.84rem;color:var(--g-muted);margin-top:21px}
+    @media(max-width:850px){.ground-hero{grid-template-columns:1fr;gap:20px}.ground-hero figure{max-width:100%}.ground-layout{grid-template-columns:1fr;gap:24px}.ground-contents{position:static}.ground-contents .ground-contents-links{display:flex;flex-wrap:wrap;gap:7px}.ground-contents a{min-height:38px;display:inline-flex;align-items:center;padding:7px 12px;border:1px solid var(--g-line);border-radius:8px}.ground-guide [id]{scroll-margin-top:95px}}
+    @media(max-width:650px){.ground-guide{width:calc(100% - 30px);font-size:16px;padding-top:14px}.ground-hero{padding:7px 0 23px}.ground-hero h1{margin-bottom:12px;font-size:clamp(2.45rem,10vw,3.65rem)}.ground-contact{padding:17px;margin-top:18px}.ground-buttons{gap:7px}.ground-guide .ground-btn{padding:8px 11px;font-size:.88rem}.ground-now{padding:24px 0}.ground-now-list{grid-template-columns:1fr;gap:8px}.ground-now-list li{padding:14px;gap:10px}.ground-prep-grid{grid-template-columns:minmax(0,1fr);gap:14px}.ground-section{padding-bottom:23px;margin-bottom:23px}.ground-guide .ground-safety{padding:16px}}
+    @media print{.ground-guide{width:100%;color:black;background:white;--g-paper:black;--g-gold:#222;--g-muted:#444;--g-panel:#eee;--g-line:#999}.ground-hero,.ground-layout{display:block}.ground-contents,.ground-buttons,.ground-back{display:none}.ground-contact,.ground-guide .ground-safety{background:#eee;color:black}.ground-guide .ground-safety h2{color:black}}
+  </style>
 </head>
 <body>
   <header class="site-header" id="site-header"></header>
+  <main id="main" class="ground-guide">
+    <a class="ground-back" href="../help.html#situations"><span aria-hidden="true">←</span> Все ситуации</a>
 
-  <main id="main">
-    <div class="container help-page">
-      <nav class="help-actions" aria-label="Помощь летучим мышам">
-        <a href="../help.html#situations"><span aria-hidden="true">←</span> Все ситуации</a>
-        <a href="#contacts">Контакты специалистов</a>
-      </nav>
-      <section class="help-block help-block--ground" id="ground" aria-labelledby="ground-title">
-        <h1 class="help-block__title" id="ground-title">Летучая мышь на земле</h1>
-        <p class="help-block__intro">Если летучая мышь лежит на земле — это ненормально, и ей нужна помощь человека. Не переживайте, это не сложно, и вам возможно даже понравится.</p>
-        <div class="help-block__body">
-          <ol class="help-steps">
-          <li class="help-step" id="step-1">
-            <span class="help-step__num" aria-hidden="true">1</span>
-            <p><span class="visually-hidden">Шаг 1. </span>Огородите летучую мышь, чтобы ее не повредили люди и другие животные. <a href="#contacts">Свяжитесь со специалистами</a>, опишите ситуацию. </p>
-          </li>
-          <li class="help-step" id="step-2">
-            <span class="help-step__num" aria-hidden="true">2</span>
-            <p><span class="visually-hidden">Шаг 2. </span>В идеальной ситуации: наденьте плотные перчатки или возьмите плотную ткань. Найдите коробку с крышкой, сделайте дырочки для воздуха. Аккуратно накройте летучую мышь тканью и переложите в коробку с небольшими отверстиями для воздуха. <a href="indoors.html#step-3">Если летучая мышь залетела к вам домой, перейдите к шагу 3 инструкции для квартиры.</a> </p>
-          </li>
-			  
-          <li class="help-step" id="step-3">
-            <span class="help-step__num" aria-hidden="true">3</span>
-            <p><span class="visually-hidden">Шаг 3. </span>В неидеальной ситуации (которые обычно и случаются), например, если вы находитесь далеко от города и нет возможности помочь.
-Найдите что-то что может защитить ваши руки или даже картонка, посадите летучую мышь в темное и прохладное место (например, на ствол дерева), сделайте фото и сообщите нам координаты. </p>
-          </li>
-          <li class="help-step" id="step-4">
-            <span class="help-step__num" aria-hidden="true">4</span>
-            <p><span class="visually-hidden">Шаг 4. </span><a href="#contacts">Свяжитесь со специалистами</a>. Ослабленную или раненую летучую мышь нельзя просто выпустить — сначала её должен осмотреть специалист.</p>
-          </li>
-          </ol>
+    <section class="ground-hero" id="ground" aria-labelledby="ground-title">
+      <div>
+        <h1 id="ground-title">Летучая мышь на земле</h1>
+        <p class="lead"><strong>Не беспокойтесь.</strong> Если вы нашли летучую мышь на земле и она не улетает, ей может понадобиться помощь. Отведите от неё детей, кошек и собак, не трогайте голыми руками и свяжитесь с нами.</p>
+        <aside class="ground-contact" id="contacts" aria-labelledby="contacts-title">
+          <h2 id="contacts-title">Связаться со специалистом</h2>
+          <p>Бесплатно, круглосуточно.</p>
+          <a class="ground-phone" href="tel:+998974795752">+998 97 479 57 52</a>
+          <div class="ground-buttons">
+            <a class="ground-btn ground-btn--primary" href="tel:+998974795752">Позвонить</a>
+            <a class="ground-btn" href="https://wa.me/998974795752">WhatsApp</a>
+            <a class="ground-btn" href="https://t.me/+998974795752">Telegram</a>
+          </div>
+          <details>
+            <summary>Что написать в сообщении?</summary>
+            <p>Где и когда вы нашли летучую мышь? Двигается ли она, пытается ли взлететь? Есть ли видимые повреждения? Пришлите фото и геолокацию, если возможно.</p>
+            <p>По телефону мы консультируем на русском и английском. На других языках, пожалуйста, пишите текстом — так мы сможем перевести сообщение и ответить.</p>
+          </details>
+        </aside>
+        <a class="ground-urgent" href="#touch">Если летучая мышь укусила человека или питомца <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure>
+        <img src="ground-found-bat.webp" width="1280" height="855" alt="Длинноухая летучая мышь на земле у стены" fetchpriority="high" decoding="async">
+        <figcaption>Летучая мышь на земле. Не пытайтесь заставить зверька взлететь.</figcaption>
+      </figure>
+    </section>
+
+    <section class="ground-now" aria-labelledby="now-title">
+      <h2 id="now-title">Что мне делать?</h2>
+      <ol class="ground-now-list">
+        <li id="step-1"><span class="ground-num" aria-hidden="true">1</span><div><h3>Защитите зверька</h3><p>Попросите прохожих обходить это место, не подпускайте питомцев. Не рискуйте собой, если зверёк лежит на дороге.</p></div></li>
+        <li><span class="ground-num" aria-hidden="true">2</span><div><h3>Сделайте фото</h3><p>Сфотографируйте его с безопасного расстояния, запомните место находки. Не расправляйте крылья для снимка.</p></div></li>
+        <li><span class="ground-num" aria-hidden="true">3</span><div><h3>Свяжитесь с нами</h3><p><a href="#contacts">Пришлите фотографию и координаты</a>. Мы подскажем, как лучше помочь в вашей ситуации.</p></div></li>
+      </ol>
+    </section>
+
+    <div class="ground-layout">
+      <nav class="ground-contents" aria-label="Содержание инструкции">
+        <h2>На этой странице</h2>
+        <div class="ground-contents-links">
+          <a href="#step-1">Что сделать сразу</a>
+          <a href="#prepare">Как подготовиться</a>
+          <a href="#box">Как посадить в коробку</a>
+          <a href="#wait">Пока вы ждёте ответа</a>
+          <a href="#far">Если вы далеко от города</a>
+          <a href="#questions">Частые вопросы</a>
+          <a href="#cat">Если зверька поймал питомец</a>
+          <a href="#touch">Если летучая мышь укусила человека</a>
         </div>
-        <!-- TODO: заменить заглушки фотографиями — внутрь figure.photo-slot вместо span положить img с alt -->
-       <!--  <div class="photo-strip">
-          <figure class="photo-slot"><span>Фото</span></figure>
-          <figure class="photo-slot"><span>Фото</span></figure>
-          <figure class="photo-slot"><span>Фото</span></figure>
-        </div>-->
-      </section>
+      </nav>
 
-      <section class="help-contacts" id="contacts" aria-labelledby="contacts-title">
-        <h2 id="contacts-title">Контакты специалистов</h2>
-        <p>Бесплатно, круглосуточно.</p>
-        <p><a href="tel:+998974795752">+998 97 479 57 52</a> (Telegram, WhatsApp)</p>
-        <p>Если мы не ответили по телефону, вы можете получить консультацию у <a href="https://batsukraine.org/ru/contacts/">Bats Ukraine</a>.</p>
-        <p>Telegram проекта: <a href="https://t.me/bats_uz" target="_blank" rel="noopener">@bats_uz</a></p>
-		<p>Instagram проекта: <a href="https://www.instagram.com/bats.uz" target="_blank" rel="noopener">@bats.uz</a></p>
-      </section>
+      <article class="ground-article">
+        <section class="ground-section" id="prepare">
+          <p class="ground-kicker">Если реабилитатор сказал действовать самостоятельно</p>
+          <h2>Как подготовиться</h2>
+          <p>Не берите летучую мышь в руки без необходимости. Если вы можете безопасно переместить её, подготовьте всё заранее.</p>
+          <div class="ground-prep-grid">
+            <ul class="ground-list">
+              <li><strong>Небольшая коробка</strong> с плотно закрывающейся крышкой и маленькими отверстиями для воздуха. Сделайте отверстия заранее.</li>
+              <li><strong>Плотный лист картона</strong> — он поможет переместить зверька, не беря его руками.</li>
+              <li><strong>Кусочек гладкой мягкой ткани</strong> без торчащих ниток и петель, чтобы летучая мышь могла спрятаться.</li>
+              <li><strong>Плотные защитные перчатки</strong>, лучше кожаные. Вязаные перчатки не обеспечивают надёжной защиты от укуса.</li>
+            </ul>
+            <figure>
+              <img src="ground-bat-in-hand.webp" width="1280" height="855" alt="Летучая мышь во время осмотра в перчатках" loading="lazy" decoding="async">
+              <figcaption>Зверёк во время осмотра. Если вы не специалист, предпочтительнее переместить его с помощью коробки и картона, без прямого контакта.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="ground-section" id="box">
+          <h2 id="step-2">Как посадить летучую мышь в коробку?</h2>
+          <ol class="ground-sequence">
+            <li>Наденьте плотные перчатки. Убедитесь, что крышка коробки надёжно закрывается, а отверстия для воздуха уже сделаны.</li>
+            <li>Если поверхность ровная и это безопасно, аккуратно накройте летучую мышь коробкой или контейнером.</li>
+            <li>Медленно подведите плотный лист картона под коробку. Следите, чтобы не зажать крыло, пальцы или лапки зверька.</li>
+            <li>Осторожно переверните коробку вместе с картоном, положите внутрь заранее подготовленную ткань и плотно закройте крышку. Старайтесь не тревожить зверька лишний раз.</li>
+          </ol>
+          <p class="ground-note"><strong>Не подбрасывайте летучую мышь и не проверяйте, умеет ли она летать.</strong> Ослабленному или раненому зверьку может понадобиться помощь, даже если повреждения не заметны.</p>
+          <p>Если переместить зверька таким способом не получается, остановитесь и <a href="#contacts">свяжитесь с нами</a>.</p>
+        </section>
+
+        <section class="ground-section" id="wait">
+          <h2>Летучая мышь в коробке. Что дальше?</h2>
+          <p>Поставьте коробку в тихое, затемнённое место при умеренной комнатной температуре, вдали от питомцев, сквозняка, прямого солнца и обогревателей. Не оставляйте её в машине.</p>
+          <p>Не кормите зверька и не вливайте воду ему в рот. Специалист подскажет, как организовать безопасный доступ к воде с учётом состояния летучей мыши.</p>
+          <p>Напишите или позвоните нам. Не выпускайте её самостоятельно до консультации.</p>
+        </section>
+
+        <section class="ground-section" id="far">
+          <h2 id="step-3">Если вы далеко от города</h2>
+          <p>Даже если вы нашли летучую мышь в степи, пустыне или горах — <a href="#contacts">сообщите нам о находке</a>. Не обязательно находиться рядом с реабилитатором, чтобы получить консультацию.</p>
+          <ul class="ground-list">
+            <li>Если можете безопасно помочь, защитите зверька от солнца, людей, машин и животных, не касаясь его голыми руками.</li>
+            <li>Если есть подходящая коробка, временно разместите его в ней по инструкции выше. Не оставляйте закрытую коробку без присмотра на улице.</li>
+            <li>Если связи нет, сохраните фотографию, координаты, время находки и название ближайшего населённого пункта. Передайте нам информацию, когда появится связь.</li>
+          </ul>
+          <p>Если вы не можете остаться или взять зверька с собой, не подвергайте себя опасности. По возможности опишите нам ситуацию — вместе постараемся найти решение.</p>
+        </section>
+
+        <section class="ground-section" id="questions">
+          <h2>Частые вопросы</h2>
+          <details class="ground-faq">
+            <summary>Летучая мышь не двигается. Она погибла?</summary>
+            <p>Не обязательно. В холоде и в состоянии оцепенения рукокрылые могут быть почти неподвижными. По внешнему виду не всегда можно оценить их состояние. Не трясите зверька и не пытайтесь резко согревать его. Сделайте фото и обратитесь к специалисту.</p>
+          </details>
+          <details class="ground-faq">
+            <summary>На крыльях нет повреждений. Можно её выпустить?</summary>
+            <p>Невидимые под шерстью ранки, ушибы и истощение тоже могут мешать полёту. Даже если внешне летучая мышь выглядит здоровой, сначала обсудите её состояние и условия выпуска с реабилитатором.</p>
+          </details>
+          <details class="ground-faq">
+            <summary>А если это детёныш?</summary>
+            <p>Взрослые летучие мыши некоторых видов сами по себе очень маленькие. Не пытайтесь кормить найденного зверька молоком. Пришлите фото и расскажите, где вы его нашли, — специалист поможет определить, что делать дальше.</p>
+          </details>
+        </section>
+
+        <section class="ground-section" id="cat">
+          <h2>Кошка или собака поймала летучую мышь</h2>
+          <p><strong>Летучую мышь — к реабилитатору.</strong> У неё могут быть небольшие раны, которые не видны под шерстью. Сообщите нам о контакте с питомцем, даже если зверёк выглядит здоровым.</p>
+          <p><strong>Питомца — к ветеринарному врачу.</strong> Как и другие млекопитающие, летучие мыши могут переносить вирус бешенства. Сразу свяжитесь с ветеринаром и сообщите, привит ли ваш питомец, чтобы врач определил дальнейшие действия.</p>
+        </section>
+
+        <section class="ground-safety" id="touch">
+          <h2>Если летучая мышь укусила человека</h2>
+          <p>При укусе или царапине сразу тщательно промойте повреждённое место водой с мылом не менее 15 минут. Если был прямой контакт с летучей мышью без защиты или её слюна попала на слизистую или рану, также обратитесь за медицинской помощью.</p>
+          <p><strong>Сразу обратитесь к врачу</strong> для оценки риска и решения вопроса о профилактике бешенства. Не ждите появления симптомов.</p>
+        </section>
+
+        <div class="ground-secondary" id="step-4">
+          <p><strong>Даже если в вашем городе нет реабилитаторов, <a href="#contacts">свяжитесь с нами</a>.</strong></p>
+          <p>Если мы не ответили по телефону, вы можете получить консультацию у <a href="https://batsukraine.org/ru/contacts/" target="_blank" rel="noopener">Bats Ukraine</a>. Наши соцсети: <a href="https://t.me/bats_uz" target="_blank" rel="noopener">Telegram</a> и <a href="https://www.instagram.com/bats.uz" target="_blank" rel="noopener">Instagram</a>.</p>
+        </div>
+        <p class="ground-sources">Дополнительные материалы: <a href="https://www.bats.org.uk/advice/help-ive-found-a-bat/bats-in-need-of-rescue/assess-the-situation" target="_blank" rel="noopener">Bat Conservation Trust — оценка состояния</a>, <a href="https://www.bats.org.uk/advice/help-ive-found-a-bat/bats-in-need-of-rescue/contain-the-bat" target="_blank" rel="noopener">как поместить зверька в коробку</a>; <a href="https://www.who.int/news-room/fact-sheets/detail/rabies" target="_blank" rel="noopener">ВОЗ — бешенство и профилактика</a>.</p>
+      </article>
     </div>
   </main>
-
   <footer class="site-footer" id="site-footer"></footer>
   <script data-goatcounter="https://bca.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
