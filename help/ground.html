@@ -47,7 +47,11 @@
     .ground-contact summary:after{content:"+";font-size:1.25rem}
     .ground-contact details[open] summary:after{content:"−"}
     .ground-contact details p{font-size:.88rem;margin:0 0 9px}
-    .ground-urgent-links{display:flex;flex-wrap:wrap;gap:7px 18px;margin-top:14px}.ground-guide .ground-urgent{display:inline-flex;align-items:center;gap:8px;font-size:.91rem;font-weight:650;color:#ffceb5}
+    .ground-contact .ground-language{font-size:.88rem;line-height:1.44;margin:0 0 13px}
+    .ground-message-template{display:block;width:100%;min-height:8rem;resize:vertical;border:1px solid #ad915f;background:#f9e5ba;color:#2b203c;border-radius:8px;padding:10px 12px;font:inherit;font-size:.88rem;line-height:1.45}
+    .ground-copy-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:9px}
+    .ground-copy-row button{background:transparent;cursor:pointer;font-family:inherit}
+    #ground-copy-status{font-size:.85rem;color:#2b203c}
     .ground-now{padding:30px 0;border-bottom:1px solid var(--g-line)}
     .ground-now h2{margin-bottom:17px}
     .ground-now-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
@@ -102,6 +106,7 @@
           <h2 id="contacts-title">Связаться со специалистом</h2>
           <p>Бесплатно, круглосуточно.</p>
           <a class="ground-phone" href="tel:+998974795752">+998 97 479 57 52</a>
+          <p class="ground-language">По телефону мы консультируем на русском и английском. На других языках, пожалуйста, пишите текстом — так мы сможем перевести сообщение и ответить.</p>
           <div class="ground-buttons">
             <a class="ground-btn ground-btn--primary" href="tel:+998974795752">Позвонить</a>
             <a class="ground-btn" href="https://wa.me/998974795752">WhatsApp</a>
@@ -109,11 +114,15 @@
           </div>
           <details>
             <summary>Что написать в сообщении?</summary>
-            <p>Где и когда вы нашли летучую мышь? Двигается ли она, пытается ли взлететь? Есть ли видимые повреждения? Пришлите фото и геолокацию, если возможно.</p>
-            <p>По телефону мы консультируем на русском и английском. На других языках, пожалуйста, пишите текстом — так мы сможем перевести сообщение и ответить.</p>
+            <textarea id="ground-message-template" class="ground-message-template" rows="8" readonly aria-label="Готовый шаблон сообщения">Здравствуйте! Я нашёл(ла) летучую мышь на земле.
+Место и время находки: ___.
+Сейчас она: ___ (двигается / не двигается / пытается взлететь).
+Видимые повреждения: ___ (есть / нет / не знаю).
+Прилагаю фото и геолокацию, если есть.
+Подскажите, пожалуйста, как ей помочь?</textarea>
+            <div class="ground-copy-row"><button type="button" class="ground-btn" id="ground-copy-message">Скопировать сообщение</button><span id="ground-copy-status" role="status" aria-live="polite"></span></div>
           </details>
         </aside>
-        <div class="ground-urgent-links"><a class="ground-urgent" href="#touch">Если летучая мышь укусила человека <span aria-hidden="true">↓</span></a><a class="ground-urgent" href="#cat">Если зверька поймал питомец <span aria-hidden="true">↓</span></a></div>
       </div>
       <figure>
         <img src="ground-found-bat.webp" width="1280" height="855" alt="Длинноухая летучая мышь на земле у стены" fetchpriority="high" decoding="async">
@@ -232,6 +241,25 @@
     </div>
   </main>
   <footer class="site-footer" id="site-footer"></footer>
+  <script>
+    (() => {
+      const button = document.getElementById('ground-copy-message');
+      const message = document.getElementById('ground-message-template');
+      const status = document.getElementById('ground-copy-status');
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(message.value);
+          status.textContent = 'Скопировано';
+        } catch {
+          message.focus();
+          message.select();
+          let copied = false;
+          try { copied = document.execCommand('copy'); } catch {}
+          status.textContent = copied ? 'Скопировано' : 'Текст выделен — скопируйте его.';
+        }
+      });
+    })();
+  </script>
   <script data-goatcounter="https://bca.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
