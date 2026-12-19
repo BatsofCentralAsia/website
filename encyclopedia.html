@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Энциклопедия рукокрылых Центральной Азии — BatsCA</title>
-  <meta name="description" content="Справочник по летучим мышам Центральной Азии: виды, убежища, годовой цикл, охрана и правила поведения в пещерах.">
+  <meta name="description" content="Справочник по летучим мышам Центральной Азии: виды, убежища, годовой цикл, эхолокация, социальные сигналы, охрана и правила поведения в пещерах.">
   <meta name="theme-color" content="#162D39">
   <link rel="stylesheet" href="css/page.css?v=full-width-nav">
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
@@ -27,6 +27,11 @@
       overflow-wrap:break-word;
     }
     .topic-tiles--encyclopedia .topic-tile small{display:block;font:400 .78rem/1.5 var(--sans);color:var(--muted);margin-top:3px}
+    @media(min-width:641px){
+      .topic-tiles--encyclopedia{grid-template-columns:repeat(4,minmax(0,1fr))}
+      .topic-tiles--encyclopedia .topic-tile{grid-column:span 2}
+      .topic-tiles--encyclopedia .topic-tile:last-child:nth-child(odd){grid-column:2 / span 2}
+    }
     @media(max-width:640px){.topic-tiles--encyclopedia{grid-template-columns:minmax(0,1fr)}}
   </style>
   <link rel="canonical" href="https://batsca.org/encyclopedia.html">
@@ -37,7 +42,7 @@
   "@id": "https://batsca.org/encyclopedia.html#webpage",
   "url": "https://batsca.org/encyclopedia.html",
   "name": "Энциклопедия рукокрылых Центральной Азии — BatsCA",
-  "description": "Справочник по летучим мышам Центральной Азии: виды, убежища, годовой цикл, охрана и правила поведения в пещерах.",
+  "description": "Справочник по летучим мышам Центральной Азии: виды, убежища, годовой цикл, эхолокация, социальные сигналы, охрана и правила поведения в пещерах.",
   "inLanguage": "ru",
   "isPartOf": {
     "@id": "https://batsca.org/#website"
@@ -61,6 +66,7 @@
         <a class="topic-tile topic-tile--cave-rules" href="encyclopedia/cave-rules.html">Правила поведения в пещерах</a>
         <a class="topic-tile topic-tile--calendar" href="encyclopedia/calendar.html">Год из жизни рукокрылых<small>Страница в разработке</small></a>
         <a class="topic-tile topic-tile--threats" href="encyclopedia/threats.html">Зачем охранять рукокрылых</a>
+        <a class="topic-tile topic-tile--acoustics" href="encyclopedia/acoustics.html">Эхолокация и социальные сигналы<small>Страница в разработке</small></a>
         <a class="topic-tile topic-tile--law" href="encyclopedia/law.html">Правовая охрана<small>Страница в разработке</small></a>
       </nav>
     </div>
