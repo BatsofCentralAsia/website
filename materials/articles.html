@@ -11,15 +11,51 @@
   <script>document.documentElement.classList.add('js')</script>
   <script src="../js/site.js?v=search-20261217" defer></script>
   <style>
-    .lit-nav { display: flex; flex-wrap: wrap; gap: .6rem 1rem; margin: 1rem 0; }
-    .lit-nav a { display: inline-block; padding: .35rem .75rem; border: 1px solid var(--line); border-radius: 1.5rem; color: var(--sand); }
-    .lit-nav a:hover, .lit-nav a:focus-visible { color: var(--night); background: var(--sand); }
-    .prose [id] { scroll-margin-top: 9rem; }
-    .prose li { overflow-wrap: anywhere; }
-    .prose li + li { margin-top: 1rem; }
-    #literature h3 { color: var(--sand); margin: 1.6rem 0 .6rem; }
-    .guide-links { display:flex; flex-wrap:wrap; gap:.3rem 1.2rem; margin-top:.4rem; font-size:.91rem; }
-    .guide-links a { text-underline-offset:.2em; }
+    .library-page { padding-top: 32px; padding-bottom: 80px; }
+    .library-page .page-title { margin-top: 32px; }
+    .library-page .page-subtitle { margin-bottom: 28px; }
+    .library-nav { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:16px; max-width:1000px; margin:0 auto 56px; }
+    .library-tile { position:relative; display:flex; flex-direction:column; justify-content:center; gap:8px; min-height:148px; padding:24px 48px 24px 26px; border:1px solid var(--line); border-radius:var(--radius); background:linear-gradient(145deg,var(--night-2),var(--night)); color:var(--text); text-decoration:none; transition:background .2s,border-color .2s; }
+    .library-tile::after { content:"↓"; position:absolute; top:23px; right:20px; color:var(--sand); font-size:1.4rem; line-height:1; }
+    .library-tile:hover,.library-tile:focus-visible { border-color:var(--sand); background:var(--night-3); }
+    .library-tile__title { font:600 clamp(1.5rem,2.5vw,2rem)/1.12 var(--serif); color:var(--sand); }
+    .library-tile__description { font-size:.9rem; line-height:1.5; color:var(--muted); }
+    .library-content { max-width:1000px; margin:0 auto; }
+    .library-page [id] { scroll-margin-top:9rem; }
+    .library-section { margin:0 0 34px; padding:clamp(18px,3.5vw,34px); border:1px solid var(--line); border-radius:var(--radius); background:rgba(28,56,70,.55); min-width:0; }
+    .library-section > h2 { margin:0 0 .6em; color:var(--sand); font-size:clamp(1.75rem,3.4vw,2.4rem); }
+    .library-section > p { max-width:76ch; line-height:1.65; }
+    .library-section ul { list-style:none; padding:0; margin:24px 0; }
+    .library-section li { min-width:0; padding:18px 20px; background:var(--night); border:1px solid var(--line); border-radius:12px; overflow-wrap:anywhere; line-height:1.65; }
+    .library-section li + li { margin-top:10px; }
+    .library-section strong { font-weight:600; color:var(--text); }
+    .library-section h3 { color:var(--sand); font-size:1.5rem; margin:30px 0 12px; }
+    .library-section h3 + ul { margin-top:0; }
+    .library-section a { text-underline-offset:.2em; }
+    .library-section a:hover { color:var(--text); }
+    .guide-links { display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:8px; font-size:.9rem; }
+    .country-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .country-grid li + li { margin-top:0; }
+    .country-grid li:last-child:nth-child(odd) { grid-column:1/-1; }
+    .country-grid strong { display:inline-block; color:var(--sand); font:600 1.4rem/1.2 var(--serif); margin-bottom:6px; }
+    .library-note { background:var(--night); border-left:3px solid var(--ochre); border-radius:0 12px 12px 0; padding:16px 20px; margin:24px 0; font-size:.92rem; color:var(--muted); }
+    .library-note h3 { margin:0 0 8px; color:var(--text); font-size:1.25rem; }
+    .library-note p { margin:0 0 .75em; }
+    .library-note p:last-child { margin-bottom:0; }
+    .lit-nav { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0 28px; }
+    .lit-nav a { display:block; padding:10px 16px; border:1px solid var(--line); border-radius:10px; background:var(--night); text-decoration:none; color:var(--sand); font-size:.9rem; }
+    .lit-nav a:hover,.lit-nav a:focus-visible { color:var(--night); background:var(--sand); }
+    .library-back { display:inline-block; margin-top:3px; font-size:.85rem; color:var(--muted); }
+    @media(max-width:640px) {
+      .library-page .page-title { margin-top:24px; }
+      .library-nav { grid-template-columns:1fr; gap:10px; margin-bottom:32px; }
+      .library-tile { min-height:112px; padding:18px 44px 18px 20px; }
+      .library-tile::after { top:18px; right:16px; }
+      .library-section { margin-bottom:20px; padding:16px; }
+      .library-section li { padding:14px; font-size:.94rem; }
+      .country-grid { grid-template-columns:1fr; }
+    }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .library-tile { transition:none; } }
   </style>
   <link rel="canonical" href="https://batsca.org/materials/articles.html">
   <script type="application/ld+json">
@@ -44,7 +80,7 @@
   <header class="site-header" id="site-header"></header>
 
   <main id="main">
-    <article class="container page">
+    <article class="container library-page">
       <nav class="breadcrumbs" aria-label="Навигационная цепочка">
         <ol>
           <li><a href="../index.html">Главная</a></li>
@@ -52,10 +88,16 @@
           <li aria-current="page">Специалистам</li>
         </ol>
       </nav>
-      <h1>Специалистам</h1>
-      <div class="prose">
-        <nav class="lit-nav" aria-label="Материалы для специалистов"><a href="#identification">Определители</a><a href="#handling">Обращение с рукокрылыми</a><a href="#red-books">Красные книги</a><a href="#literature">Научная литература</a></nav>
-        <section id="identification" aria-labelledby="identification-title">
+      <h1 class="page-title" id="library-top">Специалистам</h1>
+      <p class="page-subtitle">Определители, практические руководства и научная литература о рукокрылых Центральной Азии.</p>
+      <nav class="library-nav" aria-label="Материалы для специалистов">
+        <a class="library-tile" href="#identification"><span class="library-tile__title">Определители</span><span class="library-tile__description">Полевые ключи, иллюстрированные определители и справочники видов.</span></a>
+        <a class="library-tile" href="#handling"><span class="library-tile__title">Обращение с рукокрылыми</span><span class="library-tile__description">Руководства для полевых специалистов и реабилитаторов.</span></a>
+        <a class="library-tile" href="#red-books"><span class="library-tile__title">Красные книги</span><span class="library-tile__description">Охранные статусы и официальные источники пяти стран.</span></a>
+        <a class="library-tile" href="#literature"><span class="library-tile__title">Научная литература</span><span class="library-tile__description">Региональные чек-листы, монографии и статьи по странам.</span></a>
+      </nav>
+      <div class="library-content">
+        <section class="library-section" id="identification" aria-labelledby="identification-title">
           <h2 id="identification-title">Определители и справочники</h2>
           <p>Эти издания охватывают Европу, Россию и сопредельные страны. Для находок в Центральной Азии сверяйте ареал и современное название вида с <a href="#literature">региональными обзорами</a>.</p>
           <ul>
@@ -67,8 +109,9 @@
               <div class="guide-links"><a href="https://www.fledermaus-bayern.de/downloads">Страница загрузки Fledermaus-Bayern</a></div>
             </li>
           </ul>
+          <a class="library-back" href="#library-top">↑ К разделам</a>
         </section>
-        <section id="handling" aria-labelledby="handling-title">
+        <section class="library-section" id="handling" aria-labelledby="handling-title">
           <h2 id="handling-title">Обращение с рукокрылыми</h2>
           <p>Британские руководства для полевых специалистов и реабилитаторов. Если вы нашли летучую мышь и хотите ей помочь, <a href="../help.html">выберите свою ситуацию</a>.</p>
           <ul>
@@ -78,10 +121,12 @@
             <li><strong>Bat Conservation Trust.</strong> <a href="https://cdn.bats.org.uk/uploads/pdf/Resources/Rabies-documents/Wearing-gloves-when-you-handle-bats_August2020.pdf?v=1596809848" lang="en">Wearing Gloves When Handling Bats</a> (PDF). Выбор защитных перчаток для работы с разными видами рукокрылых.</li>
             <li><strong>Bat Conservation Trust.</strong> <a href="https://cdn.bats.org.uk/uploads/images/Photo-Gallery/Bat-Care/Bat_Care_Guidelines_2016_final.pdf?v=1617818054" lang="en">Bat Care Guidelines</a> (PDF). Второе издание руководства по уходу и реабилитации. Раздел <i lang="en">Handling and gloves</i> начинается на <a href="https://cdn.bats.org.uk/uploads/images/Photo-Gallery/Bat-Care/Bat_Care_Guidelines_2016_final.pdf?v=1617818054#page=5">странице 5 PDF</a>.</li>
           </ul>
+          <a class="library-back" href="#library-top">↑ К разделам</a>
         </section>
-        <h2 id="red-books">Красные книги стран Центральной Азии</h2>
+        <section class="library-section" id="red-books" aria-labelledby="red-books-title">
+        <h2 id="red-books-title">Красные книги стран Центральной Азии</h2>
         <p>В <a href="../encyclopedia/species.html">каталоге рукокрылых</a> выберите страну и включите фильтр по Красной книге. На странице каждого вида рядом с категорией указан источник.</p>
-        <ul>
+        <ul class="country-grid">
           <li><strong>Казахстан</strong> · 5-е издание, 2026. Том 1 «Животные».<br>
             <a href="https://kazredbook.kz/ru/">Электронная Красная книга Казахстана</a></li>
           <li id="kg"><strong>Кыргызстан</strong> · 2-е издание, 2006. Ниже приведены ссылки на утверждённые списки видов. Категории указаны по книге.<br>
@@ -96,16 +141,20 @@
             <a href="https://gov.uz/ru/eco/activity_page/bioxilma-xillik">Скачать том о животном мире на сайте Комитета по экологии</a> ·
             <a href="https://gov.uz/ru/eco/news/view/121091">Подготовка 6-го издания</a></li>
         </ul>
-        <h2>Как сверять названия и категории</h2>
+        <aside class="library-note">
+        <h3>Как сверять названия и категории</h3>
         <p>В Красной книге Кыргызстана пять видов рукокрылых. Каспийскую широкоушку (<i>Barbastella caspica</i>) ищите по названию «азиатская широкоушка» (<i>Barbastella leucomelas</i>), а туркестанского стрелоуха (<i>Otonycteris leucophaea</i>) — по названию «белобрюхий стрелоух» (<i>Otonycteris hemprichii</i>).</p>
         <p>В карточках видов для Таджикистана пока приведены категории из издания 2017 года. При цитировании указывайте год того издания, по которому проверили статус.</p>
-        <section id="literature" aria-labelledby="lit-title">
+        </aside>
+          <a class="library-back" href="#library-top">↑ К разделам</a>
+        </section>
+        <section class="library-section" id="literature" aria-labelledby="lit-title">
           <h2 id="lit-title">Рукокрылые Центральной Азии в научной литературе</h2>
           <p>Для проверки видового состава начните с регионального списка. За сведениями о конкретных находках, убежищах и численности обратитесь к работам по странам. В старых сводках виды могут быть объединены под одним названием.</p>
           <nav class="lit-nav" aria-label="Публикации по странам">
-            <a href="#lit-kz">Казахстан</a> <a href="#lit-kg">Кыргызстан</a> <a href="#lit-tj">Таджикистан</a> <a href="#lit-tm">Туркменистан</a> <a href="#lit-uz">Узбекистан</a>
+            <a href="#lit-region">Все пять стран</a> <a href="#lit-kz">Казахстан</a> <a href="#lit-kg">Кыргызстан</a> <a href="#lit-tj">Таджикистан</a> <a href="#lit-tm">Туркменистан</a> <a href="#lit-uz">Узбекистан</a>
           </nav>
-          <h3>Все пять стран</h3>
+          <h3 id="lit-region">Все пять стран</h3>
           <ul>
             <li>Adzhigildyaev P. (2026). <a href="https://www.gbif.org/dataset/c71d02ff-b756-4cc0-b089-d29ba9155619">Checklist of the mammals of Central Asia</a>. Обновляемый список млекопитающих. Для отбора рукокрылых используйте название отряда <i>Chiroptera</i>. Набор данных доступен на условиях CC0.</li>
             <li>Benda P., Hanák V., Červený J. (2011). <a href="https://nm.cz/admin/files/PM/download/zivotopisy-publikace/benda2011aszb.pdf">Bats from Transcaucasia and West Turkestan in collection of the National Museum, Prague</a> (PDF). <i>Acta Societatis Zoologicae Bohemicae</i>, 75, 159–222. Музейные экземпляры из пяти стран, в том числе с юга Казахстана. Для Кыргызстана представлены 15 видов из 14 местонахождений.</li>
@@ -139,8 +188,9 @@
             <li>Богданов О. П. (1953). <i>Фауна Узбекской ССР. Т. III. Млекопитающие. Вып. 2. Рукокрылые</i>. Ташкент, Издательство АН УзССР, 158 с. Базовая сводка по стране для работы с историческими находками.</li>
             <li>Грицина М. А., Нуриджанов Д. А., Абдураупов Т. В. (2013). <a href="https://zmmu.msu.ru/bats/biblio/plec16/uzbek14.pdf">Некоторые новые находки рукокрылых в Узбекистане</a> (PDF). <i>Plecotus et al.</i>, 15–16, 44–52. Дополнение к сведениям о распространении по материалам полевых исследований.</li>
           </ul>
-          <p class="note">Публикации открываются на сайтах журналов, научных организаций и репозиториев. Для работ без ссылки приведены данные для поиска в библиотеках. Перед перепечаткой текста, карт или фотографий проверьте условия использования у правообладателя.</p>
+          <p class="library-note">Публикации открываются на сайтах журналов, научных организаций и репозиториев. Для работ без ссылки приведены данные для поиска в библиотеках. Перед перепечаткой текста, карт или фотографий проверьте условия использования у правообладателя.</p>
           <p><a href="#red-books">К Красным книгам</a></p>
+          <a class="library-back" href="#library-top">↑ К разделам</a>
         </section>
       </div>
     </article>
