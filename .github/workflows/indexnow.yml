@@ -1,29 +1,125 @@
-name: Notify IndexNow
+name: Publish BatsCA and notify IndexNow
 
 on:
   push:
     branches: [main]
-    paths:
-      - '**/*.html'
-      - 'sitemap.xml'
-      - 'scripts/submit-indexnow.py'
-      - '.github/workflows/indexnow.yml'
   workflow_dispatch:
+
+concurrency:
+  group: batsca-pages
+  cancel-in-progress: false
 
 permissions:
   contents: read
-  actions: read
 
 jobs:
-  notify:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 13
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      source: ${{ steps.source.outputs.mode }}
+    steps:
+      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+        with:
+          persist-credentials: false
+      - name: Check current Pages publication settings
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mode=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          case "$mode" in
+            legacy|workflow) echo "mode=$mode" >> "$GITHUB_OUTPUT" ;;
+            *) echo "Unknown Pages source: $mode"; exit 1 ;;
+          esac
+      - name: Build and validate publication copy
+        run: |
+          mkdir -p "$RUNNER_TEMP/batsca-site"
+          git archive HEAD | tar -xf - -C "$RUNNER_TEMP/batsca-site"
+          rm -rf "$RUNNER_TEMP/batsca-site/.github" "$RUNNER_TEMP/batsca-site/scripts"
+          rm -f "$RUNNER_TEMP/batsca-site/README.md"
+          python3 scripts/build-seo.py --root "$RUNNER_TEMP/batsca-site" --html
+          test -s "$RUNNER_TEMP/batsca-site/robots.txt"
+          test -s "$RUNNER_TEMP/batsca-site/CNAME"
+          test -s "$RUNNER_TEMP/batsca-site/f7c66b5f1b13aee04947f1b024939a4b.txt"
+          cmp googlee233d46ff7e4719f.html "$RUNNER_TEMP/batsca-site/googlee233d46ff7e4719f.html"
+          cmp yandex_c324e95c1f048b0c.html "$RUNNER_TEMP/batsca-site/yandex_c324e95c1f048b0c.html"
+      - name: Configure Pages
+        if: steps.source.outputs.mode == 'workflow'
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        if: steps.source.outputs.mode == 'workflow'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/batsca-site
+
+  deploy:
+    if: needs.build.outputs.source == 'workflow'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish site
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  notify:
+    needs: [build, deploy]
+    if: needs.build.outputs.source == 'workflow' && needs.deploy.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Notify participating search engines after Pages deployment
+      - name: Notify IndexNow after successful Pages deployment
+        env:
+          BEFORE: ${{ github.event.before }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python3 scripts/build-seo.py --root . --sitemap "$RUNNER_TEMP/current-sitemap.xml"
+          args=(--sitemap "$RUNNER_TEMP/current-sitemap.xml")
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            args+=(--all)
+          else
+            args+=(--before "$BEFORE")
+            # Generate the old URL set if the old revision used the generator.
+            # On migration, the checked-in historical sitemap is the fallback.
+            if git cat-file -e "$BEFORE:scripts/build-seo.py" 2>/dev/null; then
+              mkdir -p "$RUNNER_TEMP/previous-site"
+              git archive "$BEFORE" | tar -xf - -C "$RUNNER_TEMP/previous-site"
+              python3 scripts/build-seo.py --root "$RUNNER_TEMP/previous-site" --sitemap "$RUNNER_TEMP/previous-sitemap.xml"
+              args+=(--previous-sitemap "$RUNNER_TEMP/previous-sitemap.xml")
+            fi
+          fi
+          python3 scripts/submit-indexnow.py "${args[@]}"
+
+  legacy_notify:
+    needs: build
+    if: needs.build.outputs.source == 'legacy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Keep existing IndexNow automation until the Pages source is switched
         env:
           GITHUB_TOKEN: ${{ github.token }}
           BEFORE: ${{ github.event.before }}

@@ -59,12 +59,13 @@ def local_path(url: str) -> str:
     return path
 
 
-def select_urls(before: str, all_urls: bool, current: set[str]) -> set[str]:
+def select_urls(before: str, all_urls: bool, current: set[str], previous_sitemap: Path | None = None) -> set[str]:
     # An initial installation, manual submission, or missing historical commit
     # deliberately submits every current canonical URL once.
     if all_urls or not before or not before.strip("0"):
         return current
-    old_xml = git("show", f"{before}:sitemap.xml", check=False)
+    old_xml = (previous_sitemap.read_text(encoding="utf-8") if previous_sitemap is not None
+               else git("show", f"{before}:sitemap.xml", check=False))
     old_workflow = git("show", f"{before}:{WORKFLOW}", check=False)
     if old_xml is None or old_workflow is None:
         return current
@@ -147,9 +148,13 @@ def main() -> None:
     parser.add_argument("--all", action="store_true", help="Submit the entire current sitemap")
     parser.add_argument("--dry-run", action="store_true", help="Print selected URLs without any network requests")
     parser.add_argument("--wait-for-deployment", action="store_true")
+    parser.add_argument("--sitemap", type=Path, default=ROOT / "sitemap.xml",
+                        help="Generated current sitemap for a custom Pages deployment")
+    parser.add_argument("--previous-sitemap", type=Path,
+                        help="Generated sitemap from the previous revision")
     args = parser.parse_args()
-    current = parse_sitemap((ROOT / "sitemap.xml").read_text(encoding="utf-8"))
-    urls = select_urls(args.before, args.all, current)
+    current = parse_sitemap(args.sitemap.read_text(encoding="utf-8"))
+    urls = select_urls(args.before, args.all, current, args.previous_sitemap)
     print(f"Selected {len(urls)} canonical URL(s).")
     if not urls:
         return
