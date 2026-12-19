@@ -11,12 +11,23 @@
   <script>document.documentElement.classList.add('js')</script>
   <script src="js/site.js?v=search-20261217" defer></script>
   <style>
-    .topic-tiles--encyclopedia{grid-template-areas:"species species" "roosts cave-rules" "calendar threats" "law law"}
-    .topic-tiles--encyclopedia .topic-tile--calendar{grid-area:calendar}
-    .topic-tiles--encyclopedia .topic-tile--law{grid-area:law}
-    .topic-tiles--encyclopedia :is(.topic-tile--calendar,.topic-tile--law){flex-direction:column}
+    .topic-tiles--encyclopedia{
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      grid-template-areas:none;
+      grid-auto-rows:1fr;
+    }
+    .topic-tiles--encyclopedia .topic-tile{
+      grid-area:auto;
+      min-height:96px;
+      min-width:0;
+      margin:0;
+      flex-direction:column;
+      font-size:clamp(1.15rem,1.8vw,1.45rem);
+      font-weight:600;
+      overflow-wrap:break-word;
+    }
     .topic-tiles--encyclopedia .topic-tile small{display:block;font:400 .78rem/1.5 var(--sans);color:var(--muted);margin-top:3px}
-    @media(max-width:640px){.topic-tiles--encyclopedia{grid-template-areas:"species" "roosts" "cave-rules" "calendar" "threats" "law"}}
+    @media(max-width:640px){.topic-tiles--encyclopedia{grid-template-columns:minmax(0,1fr)}}
   </style>
   <link rel="canonical" href="https://batsca.org/encyclopedia.html">
   <script type="application/ld+json">
