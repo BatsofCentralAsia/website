@@ -4,13 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Энциклопедия рукокрылых Центральной Азии — BatsCA</title>
-  <meta name="description" content="Справочник по летучим мышам Центральной Азии: виды, убежища, угрозы и правила поведения в пещерах.">
+  <meta name="description" content="Справочник по летучим мышам Центральной Азии: виды, убежища, годовой цикл, охрана и правила поведения в пещерах.">
   <meta name="theme-color" content="#162D39">
   <link rel="stylesheet" href="css/page.css?v=full-width-nav">
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <script>document.documentElement.classList.add('js')</script>
   <script src="js/site.js?v=search-20261217" defer></script>
-  <style>.topic-tiles--encyclopedia .topic-tile--law{grid-column:1 / -1}.topic-tiles--encyclopedia .topic-tile--law small{display:block;font:400 .78rem/1.5 var(--sans);color:var(--muted);margin-top:3px}.topic-tiles--encyclopedia .topic-tile--law{flex-direction:column}</style>
+  <style>
+    .topic-tiles--encyclopedia{grid-template-areas:"species species" "roosts cave-rules" "calendar threats" "law law"}
+    .topic-tiles--encyclopedia .topic-tile--calendar{grid-area:calendar}
+    .topic-tiles--encyclopedia .topic-tile--law{grid-area:law}
+    .topic-tiles--encyclopedia :is(.topic-tile--calendar,.topic-tile--law){flex-direction:column}
+    .topic-tiles--encyclopedia .topic-tile small{display:block;font:400 .78rem/1.5 var(--sans);color:var(--muted);margin-top:3px}
+    @media(max-width:640px){.topic-tiles--encyclopedia{grid-template-areas:"species" "roosts" "cave-rules" "calendar" "threats" "law"}}
+  </style>
   <link rel="canonical" href="https://batsca.org/encyclopedia.html">
   <script type="application/ld+json">
 {
@@ -19,7 +26,7 @@
   "@id": "https://batsca.org/encyclopedia.html#webpage",
   "url": "https://batsca.org/encyclopedia.html",
   "name": "Энциклопедия рукокрылых Центральной Азии — BatsCA",
-  "description": "Справочник по летучим мышам Центральной Азии: виды, убежища, угрозы и правила поведения в пещерах.",
+  "description": "Справочник по летучим мышам Центральной Азии: виды, убежища, годовой цикл, охрана и правила поведения в пещерах.",
   "inLanguage": "ru",
   "isPartOf": {
     "@id": "https://batsca.org/#website"
@@ -41,8 +48,8 @@
         <a class="topic-tile topic-tile--species" href="encyclopedia/species.html">Виды рукокрылых</a>
         <a class="topic-tile topic-tile--roosts" href="encyclopedia/roosts.html">Убежища</a>
         <a class="topic-tile topic-tile--cave-rules" href="encyclopedia/cave-rules.html">Правила поведения в пещерах</a>
-        <a class="topic-tile topic-tile--specialists" href="materials/articles.html">Специалистам</a>
-        <a class="topic-tile topic-tile--threats" href="encyclopedia/threats.html">Почему важно охранять рукокрылых?</a>
+        <a class="topic-tile topic-tile--calendar" href="encyclopedia/calendar.html">Год из жизни рукокрылых<small>Страница в разработке</small></a>
+        <a class="topic-tile topic-tile--threats" href="encyclopedia/threats.html">Зачем охранять рукокрылых</a>
         <a class="topic-tile topic-tile--law" href="encyclopedia/law.html">Правовая охрана<small>Страница в разработке</small></a>
       </nav>
     </div>
