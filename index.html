@@ -7,8 +7,10 @@
   <meta name="description" content="Летучие мыши Центральной Азии: помощь найденным животным, справочник 40 видов, охрана рукокрылых, материалы для специалистов и просвещение.">
   <meta name="theme-color" content="#162D39">
   <link rel="stylesheet" href="css/start.css?v=natural-photos-20261219">
+  <link rel="stylesheet" href="css/telegram-news.css?v=1">
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <script src="js/start.js?v=search-20261217" defer></script>
+  <script src="js/telegram-news.js?v=1" defer></script>
   <link rel="canonical" href="https://batsca.org/">
   <script type="application/ld+json">
 {
@@ -190,6 +192,21 @@
           </a>
         </li>
       </ul>
+    </section>
+    <section class="telegram-news" id="news" aria-labelledby="news-heading">
+      <div class="telegram-news__head">
+        <div>
+          <h2 id="news-heading">Новости BatsCA</h2>
+          <p>Последние публикации нашего Telegram-канала</p>
+        </div>
+        <a class="telegram-news__channel" href="https://t.me/bats_uz" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21.4 4.1 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.5c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.8 3.5c.9.5 1.6.4 1.8-.5l2.7-13c.3-1.4-.5-2-1.3-1.6ZM9 14.6l-.3 3.6-1.5-4.6 10.6-6.7c.5-.3.9-.1.5.2L9 14.6Z"/></svg>
+          Все публикации <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <div class="telegram-news__grid" data-telegram-news aria-live="polite" aria-busy="true"></div>
+      <p class="telegram-news__status" data-telegram-status role="status" hidden>Пока не удалось загрузить публикации. Их можно прочитать в Telegram.</p>
+      <noscript><p>Последние публикации доступны в <a href="https://t.me/bats_uz">Telegram</a>.</p></noscript>
     </section>
   </main>
 
