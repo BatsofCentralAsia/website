@@ -1,0 +1,62 @@
+name: Daily Telegram news
+
+on:
+  schedule:
+    - cron: '23 3 * * *' # 08:23 Tashkent time
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/telegram-news.yml'
+      - 'scripts/sync_telegram_feed.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: batsca-telegram-news
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Read public Telegram channel
+        run: python3 scripts/sync_telegram_feed.py --output "$RUNNER_TEMP/telegram-feed.json"
+      - name: Publish snapshot to data-only branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=telegram-feed
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Do not commit to main; GITHUB_TOKEN commits do not rebuild branch-published Pages.
+          # This orphan branch contains only the public snapshot, read directly by the widget.
+          set +e
+          git ls-remote --exit-code --heads origin "refs/heads/$branch" >/dev/null
+          state=$?
+          set -e
+          case "$state" in
+            0)
+              git fetch --depth=1 origin "refs/heads/$branch"
+              git switch --detach FETCH_HEAD
+              ;;
+            2)
+              git switch --orphan "$branch"
+              ;;
+            *)
+              echo "Unable to check feed branch" >&2
+              exit "$state"
+              ;;
+          esac
+          cp "$RUNNER_TEMP/telegram-feed.json" telegram-feed.json
+          git add telegram-feed.json
+          if git diff --cached --quiet; then
+            echo "No changes to the feed."
+            exit 0
+          fi
+          git commit -m "Refresh BatsCA Telegram news"
+          git push origin "HEAD:refs/heads/$branch"
