@@ -203,13 +203,13 @@
           <div class="country-filter">
             <div class="chips country-filter__chips" role="group" aria-label="Страны" aria-describedby="country-filter-hint"><button class="chip" type="button" data-catalog-group="country" data-catalog-value="" aria-pressed="true">Все страны</button> <button class="chip" type="button" data-catalog-group="country" data-catalog-value="UZ" aria-pressed="false">Узбекистан</button> <button class="chip" type="button" data-catalog-group="country" data-catalog-value="KZ" aria-pressed="false">Казахстан</button> <button class="chip" type="button" data-catalog-group="country" data-catalog-value="KG" aria-pressed="false">Кыргызстан</button> <button class="chip" type="button" data-catalog-group="country" data-catalog-value="TJ" aria-pressed="false">Таджикистан</button> <button class="chip" type="button" data-catalog-group="country" data-catalog-value="TM" aria-pressed="false">Туркменистан</button></div>
             <div class="country-filter__meta">
-              <p id="country-filter-hint">Можно выбрать несколько стран — показываются виды хотя бы из одной из них.</p>
+              <p id="country-filter-hint">Можно выбрать несколько стран и категорий риска. Виды показываются, если подходят хотя бы под один выбор в каждой группе.</p>
             </div>
           </div>
         </div>
         <div class="filter-row">
           <div class="chips" role="group" aria-label="Охранный статус"><button class="chip" type="button" data-catalog-group="status" data-catalog-value="" aria-pressed="true">Все виды</button> <button class="chip" type="button" data-catalog-group="status" data-catalog-value="in" aria-pressed="false">В Красной книге</button> <button class="chip" type="button" data-catalog-group="status" data-catalog-value="out" aria-pressed="false">Нет сведений в каталоге</button></div>
-          <div class="chips" role="group" aria-label="Риск столкновения с ветряками"><span class="chips__label">Ветряки:</span> <button class="chip" type="button" data-catalog-group="wind" data-catalog-value="" aria-pressed="true">Любой риск</button> <button class="chip" type="button" data-catalog-group="wind" data-catalog-value="high" aria-pressed="false">Высокий</button> <button class="chip" type="button" data-catalog-group="wind" data-catalog-value="medium" aria-pressed="false">Средний</button> <button class="chip" type="button" data-catalog-group="wind" data-catalog-value="low" aria-pressed="false">Низкий</button> <button class="chip" type="button" data-catalog-group="wind" data-catalog-value="unknown" aria-pressed="false">Нет оценки</button></div>
+          <div class="chips" role="group" aria-label="Риск столкновения с ветряками (можно выбрать несколько категорий)"><span class="chips__label">Ветряки:</span> <button class="chip" type="button" data-catalog-group="wind" data-catalog-value="" aria-pressed="true">Любой риск</button> <button class="chip" type="button" data-catalog-group="wind" data-catalog-value="high" aria-pressed="false">Высокий</button> <button class="chip" type="button" data-catalog-group="wind" data-catalog-value="medium" aria-pressed="false">Средний</button> <button class="chip" type="button" data-catalog-group="wind" data-catalog-value="low" aria-pressed="false">Низкий</button> <button class="chip" type="button" data-catalog-group="wind" data-catalog-value="unknown" aria-pressed="false">Нет оценки</button></div>
           <p class="catalog-count" aria-live="polite"></p>
         </div>
       </div>
@@ -831,7 +831,7 @@
   const cards = [...document.querySelectorAll('.species-card')];
   const search = document.querySelector('.catalog-search');
   const buttons = [...document.querySelectorAll('[data-catalog-group]')];
-  const filters = {country: new Set(), status: '', wind: ''};
+  const filters = {country: new Set(), status: '', wind: new Set()};
   const normalise = value => value.toLocaleLowerCase('ru').replace(/ё/g, 'е');
   const nav = document.querySelector('.group-nav');
   const toggle = nav.querySelector('.group-toggle');
@@ -951,13 +951,17 @@
     const statusMatches = !filters.status || (filters.status === 'in' ? protectedHere : !protectedHere);
     return presentHere && statusMatches;
   }
+  function matchesWind(d) {
+    const selected = filters.wind;
+    return !selected.size || (d.wind || '').split(/\s+/).some(risk => selected.has(risk));
+  }
   function render() {
     const terms = normalise(search.value).trim().split(/\s+/).filter(Boolean);
     let count = 0;
     cards.forEach(card => {
       const d = card.dataset;
       const show = terms.every(term => normalise(d.search || card.textContent).includes(term))
-        && matchesCountryAndStatus(d) && (!filters.wind || d.wind.split(' ').includes(filters.wind));
+        && matchesCountryAndStatus(d) && matchesWind(d);
       card.hidden = !show;
       card.style.display = show ? '' : 'none';
       if (show) count++;
@@ -987,8 +991,8 @@
   function changeFilter(button) {
     const group = button.dataset.catalogGroup;
     const value = button.dataset.catalogValue;
-    if (group === 'country') {
-      const selected = filters.country;
+    if (group === 'country' || group === 'wind') {
+      const selected = filters[group];
       if (!value) selected.clear();
       else if (selected.has(value)) selected.delete(value);
       else selected.add(value);
