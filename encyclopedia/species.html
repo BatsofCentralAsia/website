@@ -152,6 +152,12 @@
       .is-flat .view-switch { width:100%; justify-content:flex-start; padding:0 12px }
       .is-flat .view-switch span { display:inline }
     }
+
+    .country-filter { flex:1 1 650px; min-width:0 }
+    .country-filter__chips { gap:6px }
+    .country-filter__meta { margin-top:8px }
+    .country-filter__meta > p { margin:0; color:var(--muted); font-size:.76rem; line-height:1.5 }
+    @media(max-width:600px) { .country-filter { flex-basis:100% } }
   </style>
   <link rel="canonical" href="https://batsca.org/encyclopedia/species.html">
   <script type="application/ld+json">
@@ -186,7 +192,7 @@
       </nav>
       <p class="pill">Справочник видов</p>
       <h1 class="explorer-title">Познакомьтесь с летучими мышами Центральной Азии</h1>
-      <p class="lead">Выберите страну, найдите вид по названию или отфильтруйте виды по охранному статусу и риску столкновения с ветряками. Карточка даёт короткое знакомство, подробности — на странице вида.</p>
+      <p class="lead">Выберите одну или несколько стран, найдите вид по названию или отфильтруйте виды по охранному статусу и риску столкновения с ветряками. Карточка даёт короткое знакомство, подробности — на странице вида.</p>
 
       <div class="species-filters">
         <div class="filter-box">
@@ -194,7 +200,12 @@
             <span class="visually-hidden">Поиск вида</span>
             <input class="catalog-search" style="width:100%;font:inherit;padding:.75rem;border-radius:.75rem;border:1px solid #aaa" type="search" placeholder="Например, Rhinolophus или подковонос">
           </label>
-          <div class="chips" role="group" aria-label="Страна"><button class="chip" type="button" data-catalog-group="country" data-catalog-value="" aria-pressed="true">Все страны</button> <button class="chip" type="button" data-catalog-group="country" data-catalog-value="UZ" aria-pressed="false">Узбекистан</button> <button class="chip" type="button" data-catalog-group="country" data-catalog-value="KZ" aria-pressed="false">Казахстан</button> <button class="chip" type="button" data-catalog-group="country" data-catalog-value="KG" aria-pressed="false">Кыргызстан</button> <button class="chip" type="button" data-catalog-group="country" data-catalog-value="TJ" aria-pressed="false">Таджикистан</button> <button class="chip" type="button" data-catalog-group="country" data-catalog-value="TM" aria-pressed="false">Туркменистан</button></div>
+          <div class="country-filter">
+            <div class="chips country-filter__chips" role="group" aria-label="Страны" aria-describedby="country-filter-hint"><button class="chip" type="button" data-catalog-group="country" data-catalog-value="" aria-pressed="true">Все страны</button> <button class="chip" type="button" data-catalog-group="country" data-catalog-value="UZ" aria-pressed="false">Узбекистан</button> <button class="chip" type="button" data-catalog-group="country" data-catalog-value="KZ" aria-pressed="false">Казахстан</button> <button class="chip" type="button" data-catalog-group="country" data-catalog-value="KG" aria-pressed="false">Кыргызстан</button> <button class="chip" type="button" data-catalog-group="country" data-catalog-value="TJ" aria-pressed="false">Таджикистан</button> <button class="chip" type="button" data-catalog-group="country" data-catalog-value="TM" aria-pressed="false">Туркменистан</button></div>
+            <div class="country-filter__meta">
+              <p id="country-filter-hint">Можно выбрать несколько стран — показываются виды хотя бы из одной из них.</p>
+            </div>
+          </div>
         </div>
         <div class="filter-row">
           <div class="chips" role="group" aria-label="Охранный статус"><button class="chip" type="button" data-catalog-group="status" data-catalog-value="" aria-pressed="true">Все виды</button> <button class="chip" type="button" data-catalog-group="status" data-catalog-value="in" aria-pressed="false">В Красной книге</button> <button class="chip" type="button" data-catalog-group="status" data-catalog-value="out" aria-pressed="false">Нет сведений в каталоге</button></div>
@@ -820,7 +831,7 @@
   const cards = [...document.querySelectorAll('.species-card')];
   const search = document.querySelector('.catalog-search');
   const buttons = [...document.querySelectorAll('[data-catalog-group]')];
-  const filters = {country: '', status: '', wind: ''};
+  const filters = {country: new Set(), status: '', wind: ''};
   const normalise = value => value.toLocaleLowerCase('ru').replace(/ё/g, 'е');
   const nav = document.querySelector('.group-nav');
   const toggle = nav.querySelector('.group-toggle');
@@ -929,17 +940,24 @@
   window.addEventListener('scroll', trackSection, {passive:true});
   window.addEventListener('resize', trackSection);
   window.addEventListener('load', trackSection);
+  // Match the union of the selected country lists, counting each species only once.
+  // With no selection include all cards, even those whose country records are not specified.
+  function matchesCountryAndStatus(d) {
+    const countries = (d.countries || '').split(/\s+/).filter(Boolean);
+    const redbook = (d.redbook || '').split(/\s+/).filter(code => code && code !== '?');
+    const selected = filters.country;
+    const presentHere = !selected.size || countries.some(code => selected.has(code));
+    const protectedHere = selected.size ? redbook.some(code => selected.has(code)) : redbook.length > 0;
+    const statusMatches = !filters.status || (filters.status === 'in' ? protectedHere : !protectedHere);
+    return presentHere && statusMatches;
+  }
   function render() {
     const terms = normalise(search.value).trim().split(/\s+/).filter(Boolean);
     let count = 0;
     cards.forEach(card => {
       const d = card.dataset;
-      const redbook = (d.redbook || '').split(/\s+/).filter(Boolean);
-      const protectedHere = filters.country ? redbook.includes(filters.country) : redbook.some(code => code !== '?');
-      const statusMatches = !filters.status || (filters.status === 'in' ? protectedHere : !protectedHere);
       const show = terms.every(term => normalise(d.search || card.textContent).includes(term))
-        && (!filters.country || (d.countries || '').split(/\s+/).includes(filters.country))
-        && statusMatches && (!filters.wind || d.wind.split(' ').includes(filters.wind));
+        && matchesCountryAndStatus(d) && (!filters.wind || d.wind.split(' ').includes(filters.wind));
       card.hidden = !show;
       card.style.display = show ? '' : 'none';
       if (show) count++;
@@ -966,12 +984,27 @@
     document.querySelector('.catalog-empty').hidden = count !== 0;
   }
   search.addEventListener('input', render);
-  buttons.forEach(button => button.addEventListener('click', () => {
+  function changeFilter(button) {
     const group = button.dataset.catalogGroup;
-    filters[group] = button.dataset.catalogValue;
-    buttons.filter(b => b.dataset.catalogGroup === group).forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    const value = button.dataset.catalogValue;
+    if (group === 'country') {
+      const selected = filters.country;
+      if (!value) selected.clear();
+      else if (selected.has(value)) selected.delete(value);
+      else selected.add(value);
+      buttons.filter(b => b.dataset.catalogGroup === group).forEach(b => {
+        const code = b.dataset.catalogValue;
+        b.setAttribute('aria-pressed', String(code ? selected.has(code) : !selected.size));
+      });
+    } else {
+      filters[group] = value;
+      buttons.filter(b => b.dataset.catalogGroup === group).forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    }
     render();
-  }));
+  }
+  buttons.forEach(button => {
+    button.addEventListener('click', () => changeFilter(button));
+  });
   render();
   if (!sections.some(s => '#' + s.id === location.hash)) {
     let saved;
