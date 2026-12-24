@@ -12,13 +12,13 @@
   <script src="../js/site.js?v=search-20261217" defer></script>
 <style>
 
-.rescue-overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,390px);gap:clamp(18px,3vw,36px);align-items:start;scroll-margin-top:100px;margin:0 0 20px}
-.rescue-intro{min-width:0}
+.rescue-overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,45%);grid-template-areas:"intro map" "notice map";grid-template-rows:auto 1fr;column-gap:clamp(18px,2.6vw,34px);row-gap:16px;align-items:stretch;scroll-margin-top:100px;margin:0 0 40px}
+.rescue-intro{grid-area:intro;min-width:0}
 .rescue-intro h1{margin-top:0}
-.rescue-map-panel{min-width:0;padding:11px 12px 8px;border:1px solid #395565;border-radius:12px;background:#112832}
+.rescue-map-panel{grid-area:map;display:flex;flex-direction:column;min-width:0;padding:12px 14px 10px;border:1px solid #395565;border-radius:12px;background:#112832}
 .rescue-map-head{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-bottom:8px;color:var(--muted);font-size:.79rem}
 .rescue-map-head select{max-width:64%;min-height:30px;padding:4px 7px;border:1px solid #456170;border-radius:6px;background:var(--night-2);color:var(--text);font:inherit}
-.rescue-map-wrap{border-radius:6px;overflow:hidden;background:#142e39}
+.rescue-map-wrap{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;border-radius:6px;overflow:hidden;background:#142e39}
 .world-map{display:block;width:100%;height:auto;aspect-ratio:1000/430}
 .world-map .map-land{fill:#536e70;fill-rule:evenodd;pointer-events:none}
 .world-map .map-point{cursor:pointer}
@@ -35,8 +35,8 @@
 .rescue-map-credit a{color:var(--muted)}
 .rescue-tile[id]{scroll-margin-top:105px}
 .rescue-tile:target{border-color:var(--sand);outline:2px solid var(--ochre);outline-offset:2px}
-@media(max-width:780px){.rescue-overview{grid-template-columns:1fr;gap:16px}.rescue-map-panel{width:100%;max-width:390px;box-sizing:border-box;justify-self:end}}
-.rescue-notice{padding:15px 19px;background:var(--night-2);border-left:3px solid var(--ochre);border-radius:0 12px 12px 0;color:var(--muted);font-size:.88rem;line-height:1.5;margin:20px 0 40px}
+@media(max-width:1000px){.rescue-overview{grid-template-columns:1fr;grid-template-areas:"intro" "map" "notice";grid-template-rows:auto;gap:16px}.rescue-map-panel{width:100%;max-width:740px;box-sizing:border-box;justify-self:center}}
+.rescue-notice{grid-area:notice;align-self:end;padding:15px 19px;background:var(--night-2);border-left:3px solid var(--ochre);border-radius:0 12px 12px 0;color:var(--muted);font-size:.88rem;line-height:1.5;margin:0}
 .rescue-notice p{margin:0}
 .rescue-notice p+p{margin-top:6px}
 .rescue-region{scroll-margin-top:100px;margin:0 0 46px;padding-top:24px;border-top:1px solid #395565}
@@ -102,7 +102,7 @@
 .rescue-detail-meta{font-size:.9rem;color:var(--muted)}
 body:has(.rescue-dialog[open]){overflow:hidden}
 @media(max-width:640px){
-.rescue-map-panel{padding:8px;max-width:360px;justify-self:center}
+.rescue-map-panel{padding:8px;max-width:100%;justify-self:center}
 .rescue-map-nav{gap:6px;justify-content:stretch}
 .rescue-map-nav a{flex:1 1 42%;justify-content:center;padding:7px 6px;text-align:center;font-size:.77rem;min-height:44px}
 .rescue-tile{padding:11px}
@@ -119,11 +119,12 @@ body:has(.rescue-dialog[open]){overflow:hidden}
 .rescue-country{margin:0}
 
 .rescue-subregion{margin:7px 0 -5px}
-.rescue-notice{padding:12px 14px;font-size:.83rem;margin-bottom:24px}
+.rescue-overview{margin-bottom:28px}
+.rescue-notice{padding:12px 14px;font-size:.83rem}
 }
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rescue-tile,.map-area path,.map-label rect{transition:none!important}}
-@media print{.rescue-map-panel,.rescue-map-nav,.rescue-regions,.rescue-dialog{display:none}.rescue-list[hidden]{display:block}.rescue-unit{break-inside:avoid}}
+@media print{.rescue-overview{display:block}.rescue-notice{margin:12px 0}.rescue-map-panel,.rescue-map-nav,.rescue-regions,.rescue-dialog{display:none}.rescue-list[hidden]{display:block}.rescue-unit{break-inside:avoid}}
 
 
 /* True round logos fill the circular badge. Other emblem shapes get only the inset they need. */
@@ -224,8 +225,8 @@ body:has(.rescue-dialog[open]){overflow:hidden}
     </svg></div>
     <p class="rescue-map-credit">Точки — населённые пункты, а не адреса приёма. Выберите регион для приближения.<br>Контуры суши без государственных границ · <a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener">Natural Earth</a></p>
   </section>
+  <aside class="rescue-notice"><p>Каталог составлен по открытым источникам и постепенно пополняется. Включение организации не означает официального партнёрства с BatsCA.</p><p>Если вы хотите добавить организацию, исправить данные или удалить запись, <a href="https://batsca.org/help.html#contacts">напишите нам</a>.</p></aside>
 </div>
-<aside class="rescue-notice"><p>Каталог составлен по открытым источникам и постепенно пополняется. Включение организации не означает официального партнёрства с BatsCA. Логотипы используются для идентификации организаций и принадлежат их правообладателям. Перед передачей животного уточняйте возможность приёма и актуальность контактов.</p><p>Если вы хотите добавить организацию, исправить данные или удалить запись, <a href="../help.html#contacts">напишите нам</a>.</p></aside>
 <div class="rescue-regions">
 <section id="europe" class="rescue-region" aria-labelledby="europe-heading"><div class="rescue-region-head"><h2 id="europe-heading">Европа</h2><a class="rescue-back" href="#rescue-map">↑ К карте</a></div><nav class="rescue-country-nav" aria-label="Страны и территории: Европа"><a href="#country-austria">Австрия</a><a href="#country-uk">Великобритания</a><a href="#country-germany">Германия</a><a href="#country-spain">Испания</a><a href="#country-italy">Италия</a><a href="#country-latvia">Латвия</a><a href="#country-ukraine">Украина</a><a href="#country-france">Франция</a><a href="#country-czechia">Чехия</a><a href="#country-switzerland">Швейцария</a></nav><div class="rescue-countries"><section id="country-austria" class="rescue-country" data-card-count="2" aria-labelledby="country-austria-heading"><div class="rescue-country-head"><h3 id="country-austria-heading">Австрия</h3></div><div class="rescue-grid "><a class="rescue-tile" id="tile-vienna-bat" href="#vienna-bat"><span class="rescue-marks"><img class="rescue-mark rescue-mark--brand rescue-mark--emblem rescue-mark--emblem-vienna" src="../images/rescuers/vienna-bat-emblem.webp" width="320" height="318" alt="" loading="lazy" decoding="async" data-logo-source="https://static.wixstatic.com/media/84ee10_aecf27253fde497293bae5312b4f3ddd%7Emv2.png"></span><strong lang="en">Fledermaus Station Österreich</strong><span class="rescue-location">Вена</span><span class="rescue-kind">Реабилитация рукокрылых</span><span class="rescue-tile-action" aria-hidden="true">Контакты →</span></a>
 <a class="rescue-tile" id="tile-vienna-wild" href="#vienna-wild"><span class="rescue-marks"><img class="rescue-mark rescue-mark--brand rescue-mark--emblem" src="../images/rescuers/vienna-wild-emblem.webp" width="138" height="98" alt="" loading="lazy" decoding="async" data-logo-source="https://www.wildtierhilfe-wien.at/wp-content/themes/expound-child/images/Logo.x92000.png"></span><strong lang="en">Wildtierhilfe Wien</strong><span class="rescue-location">Вена</span><span class="rescue-kind">Центр дикой фауны</span><span class="rescue-tile-action" aria-hidden="true">Контакты →</span></a></div></section><section id="country-uk" class="rescue-country" data-card-count="1" aria-labelledby="country-uk-heading"><div class="rescue-country-head"><h3 id="country-uk-heading">Великобритания</h3></div><div class="rescue-grid "><a class="rescue-tile" id="tile-uk-bct" href="#uk-bct"><span class="rescue-marks"><img class="rescue-mark rescue-mark--brand rescue-mark--brand-dark rescue-mark--native-circle" src="../images/rescuers/uk-bct-emblem.webp" width="219" height="219" alt="" loading="lazy" decoding="async" data-logo-source="https://cdn.bats.org.uk/assets/v20261217_163111/img/logo.svg"></span><strong lang="en">UK Bat Care Network</strong><span class="rescue-location">Великобритания</span><span class="rescue-kind">Сеть помощи</span><span class="rescue-tile-action" aria-hidden="true">Контакты →</span></a></div></section><section id="country-germany" class="rescue-country" data-card-count="2" aria-labelledby="country-germany-heading"><div class="rescue-country-head"><h3 id="country-germany-heading">Германия</h3></div><div class="rescue-grid "><a class="rescue-tile" id="tile-hannover" href="#hannover"><span class="rescue-marks"><img class="rescue-mark rescue-mark--brand rescue-mark--emblem-wide" src="../images/rescuers/hannover-emblem.webp" width="320" height="112" alt="" loading="lazy" decoding="async" data-logo-source="https://www.bund-fledermauszentrum-hannover.de/fileadmin/agfledermaeuse/Logos_Sponsoren_Kooperationen/aafledermaus_logo.jpg"></span><strong lang="en">BUND Fledermauszentrum Hannover</strong><span class="rescue-location">Ганновер</span><span class="rescue-kind">Реабилитация рукокрылых</span><span class="rescue-tile-action" aria-hidden="true">Контакты →</span></a>
