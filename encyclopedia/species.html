@@ -20,6 +20,9 @@
     }
     .redbook-key { display: inline-block; padding: 1px 6px; font-size: .8em; }
     .species-catalog { padding-block:32px 80px }
+    .catalog-note { max-width:none; line-height:1.55 }
+    .catalog-note p { margin:0 }
+    .catalog-note p + p { margin-top:8px }
     .catalog-layout[hidden], .group-nav[hidden] { display:none }
     .catalog-layout {
       display:grid; grid-template-columns: 300px minmax(0,1fr); gap:clamp(24px,3vw,48px);
@@ -200,8 +203,10 @@
         </div>
       </div>
 
-      <p class="note"><span class="redbook-key" aria-hidden="true">KZ</span> Красная метка страны означает запись в её Красной книге. Подробности — на странице вида.</p>
-      <p class="diagnosis-note">Кнопка «Как отличить» показывает характерные внешние признаки рода. Близкие роды и виды могут быть очень похожи: для точного определения нужны дополнительные признаки (промеры, строение зубов, иногда генетические данные).</p>
+      <div class="note catalog-note">
+        <p><span class="redbook-key" aria-hidden="true">KZ</span> Красная метка страны означает запись в её Красной книге. Подробности — на странице вида.</p>
+        <p>Кнопка «Как отличить» показывает характерные внешние признаки рода. Близкие роды и виды могут быть очень похожи: для точного определения нужны дополнительные признаки (промеры, строение зубов, иногда генетические данные).</p>
+      </div>
       <div class="catalog-layout">
         <nav class="group-nav" aria-label="Роды рукокрылых">
           <button type="button" class="view-switch" aria-expanded="true" aria-controls="genera" title="Скрыть филогению и вернуть исходный порядок" aria-label="Скрыть филогению и вернуть исходный порядок">
