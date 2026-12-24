@@ -63,9 +63,35 @@
     .group-help summary { cursor:pointer; color:var(--sand) }
     .genus { scroll-margin-top:24px }
     .genus:not([hidden]) ~ .genus { margin-top:42px }
-    .genus-title { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 16px; margin:0 0 16px; font-size:clamp(1.65rem,2.5vw,2.25rem) }
+    .genus-heading { position:relative; display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; margin-bottom:16px }
+    .genus-title { display:flex; flex:1 1 auto; min-width:0; align-items:baseline; flex-wrap:wrap; gap:4px 16px; margin:0; font-size:clamp(1.65rem,2.5vw,2.25rem); overflow-wrap:anywhere }
     .genus-title i { color:var(--sand); font-size:1.1rem; font-weight:400 }
     .genus-title::after { content:""; flex:1; border-top:1px solid var(--line); align-self:center }
+    .genus-diagnosis { flex:none; margin-left:auto }
+    .genus-diagnosis summary {
+      display:flex; align-items:center; justify-content:center; gap:8px; min-height:38px; padding:7px 11px;
+      list-style:none; cursor:pointer; border:1px solid var(--line); border-radius:9px;
+      background:var(--night-2); color:var(--sand); font:500 .8rem/1.25 var(--sans);
+    }
+    .genus-diagnosis summary::-webkit-details-marker { display:none }
+    .genus-diagnosis summary::after {
+      content:""; width:7px; height:7px; border:solid currentColor; border-width:0 1.5px 1.5px 0;
+      transform:rotate(45deg); margin-bottom:4px;
+    }
+    .genus-diagnosis[open] summary::after { transform:rotate(225deg); margin-top:4px; margin-bottom:0 }
+    .genus-diagnosis summary:is(:hover,:focus-visible), .genus-diagnosis[open] summary { color:var(--text); border-color:var(--sand) }
+    .genus-diagnosis summary:focus-visible { outline:2px solid var(--sand); outline-offset:3px }
+    .genus-diagnosis[open] { z-index:3 }
+    .genus-diagnosis-panel {
+      position:absolute; z-index:3; inset:calc(100% + 8px) 0 auto auto; width:min(100%,400px);
+      padding:16px 18px; border:1px solid var(--line); border-radius:12px;
+      background:var(--night-2); box-shadow:0 8px 26px #0007; color:var(--text);
+      font:400 .92rem/1.55 var(--sans); overflow-wrap:anywhere;
+    }
+    .genus-diagnosis-panel p { margin:0 }
+    .diagnosis-note { margin:12px 0 0; color:var(--muted); font-size:.84rem; line-height:1.5 }
+    .diagnosis-note a { color:var(--sand) }
+    @media(max-width:480px) { .genus-diagnosis summary { min-height:44px } }
     .genus .species-grid { margin:0; grid-template-columns:repeat(auto-fit,minmax(min(100%,254px),1fr)) }
     .genus .species-card { min-width:0; overflow-wrap:anywhere }
     .catalog-results { container-type:inline-size }
@@ -175,6 +201,7 @@
       </div>
 
       <p class="note"><span class="redbook-key" aria-hidden="true">KZ</span> Красная метка страны означает запись в её Красной книге. Подробности — на странице вида.</p>
+      <p class="diagnosis-note">Кнопка «Как отличить» показывает характерные внешние признаки рода. Близкие роды и виды могут быть очень похожи: для точного определения нужны дополнительные признаки (промеры, строение зубов, иногда генетические данные).</p>
       <div class="catalog-layout">
         <nav class="group-nav" aria-label="Роды рукокрылых">
           <button type="button" class="view-switch" aria-expanded="true" aria-controls="genera" title="Скрыть филогению и вернуть исходный порядок" aria-label="Скрыть филогению и вернуть исходный порядок">
@@ -215,7 +242,13 @@
         <div class="species-grid classic-grid" hidden></div>
         <div class="catalog-results">
           <section class="genus" id="rhinolophus" aria-labelledby="rhinolophus-title">
-            <h2 class="genus-title" id="rhinolophus-title">Подковоносы <i lang="la">Rhinolophus</i></h2>
+            <div class="genus-heading">
+              <h2 class="genus-title" id="rhinolophus-title">Подковоносы <i lang="la">Rhinolophus</i></h2>
+              <details class="genus-diagnosis" name="genus-diagnosis">
+                <summary aria-label="Как отличить род Rhinolophus">Как отличить</summary>
+                <div class="genus-diagnosis-panel"><p>Вокруг ноздрей — сложный кожистый вырост: внизу в форме подковы, сверху — заострённый ланцет. Козелок (выступ внутри уха) отсутствует.</p></div>
+              </details>
+            </div>
             <div class="species-grid">
               <article class="species-card" data-order="1" data-countries="UZ KZ KG TJ TM" data-redbook="?" data-wind="low" data-search="Большой подковонос Rhinolophus ferrumequinum">
                 <div class="species-avatar" style="--c: #eee6d0"><img src="../images/RFER.JPG" alt=""></div>
@@ -295,7 +328,13 @@
             </div>
           </section>
           <section class="genus" id="tadarida" aria-labelledby="tadarida-title">
-            <h2 class="genus-title" id="tadarida-title">Складчатогубы <i lang="la">Tadarida</i></h2>
+            <div class="genus-heading">
+              <h2 class="genus-title" id="tadarida-title">Складчатогубы <i lang="la">Tadarida</i></h2>
+              <details class="genus-diagnosis" name="genus-diagnosis">
+                <summary aria-label="Как отличить род Tadarida">Как отличить</summary>
+                <div class="genus-diagnosis-panel"><p>Хвост далеко выступает за край межбедренной перепонки. Верхняя губа с заметными вертикальными складками; широкие уши направлены вперёд.</p></div>
+              </details>
+            </div>
             <div class="species-grid">
               <article class="species-card" data-order="29" data-countries="UZ KZ KG TJ TM" data-redbook="UZ TJ KZ KG" data-wind="high" data-search="Широкоухий складчатогуб Tadarida teniotis">
                 <div class="species-avatar" style="--c: #eee6d0"><img src="../images/TTEN.JPG" alt=""></div>
@@ -312,7 +351,13 @@
             </div>
           </section>
           <section class="genus" id="miniopterus" aria-labelledby="miniopterus-title">
-            <h2 class="genus-title" id="miniopterus-title">Длиннокрылы <i lang="la">Miniopterus</i></h2>
+            <div class="genus-heading">
+              <h2 class="genus-title" id="miniopterus-title">Длиннокрылы <i lang="la">Miniopterus</i></h2>
+              <details class="genus-diagnosis" name="genus-diagnosis">
+                <summary aria-label="Как отличить род Miniopterus">Как отличить</summary>
+                <div class="genus-diagnosis-panel"><p>Высокий округлый лоб и очень короткие треугольные уши. Вторая фаланга третьего пальца крыла значительно длиннее первой (примерно втрое), поэтому палец характерно сгибается при складывании крыла.</p></div>
+              </details>
+            </div>
             <div class="species-grid">
               <article class="species-card" data-order="28" data-countries="TM" data-redbook="TM" data-wind="unknown" data-search="Бледный длиннокрыл Miniopterus pallidus">
                 <div class="species-avatar" style="--c: #eee6d0"><img src="../images/bat.svg" alt=""></div>
@@ -329,7 +374,13 @@
             </div>
           </section>
           <section class="genus" id="myotis" aria-labelledby="myotis-title">
-            <h2 class="genus-title" id="myotis-title">Ночницы <i lang="la">Myotis</i></h2>
+            <div class="genus-heading">
+              <h2 class="genus-title" id="myotis-title">Ночницы <i lang="la">Myotis</i></h2>
+              <details class="genus-diagnosis" name="genus-diagnosis">
+                <summary aria-label="Как отличить род Myotis">Как отличить</summary>
+                <div class="genus-diagnosis-panel"><p>Морда обычно вытянутая, козелок длинный и заострённый, уши различной длины. От кожанов и нетопырей помогают отличить три верхних предкоренных зуба с каждой стороны челюсти; два из них обычно мелкие.</p></div>
+              </details>
+            </div>
             <div class="species-grid">
               <article class="species-card" data-order="7" data-countries="UZ KZ KG TJ TM" data-redbook="?" data-wind="low" data-search="Остроухая ночница Myotis blythii">
                 <div class="species-avatar" style="--c: #e3ead8"><img src="../images/MBLY.JPG" alt=""></div>
@@ -446,7 +497,13 @@
             </div>
           </section>
           <section class="genus" id="murina" aria-labelledby="murina-title">
-            <h2 class="genus-title" id="murina-title">Трубконосы <i lang="la">Murina</i></h2>
+            <div class="genus-heading">
+              <h2 class="genus-title" id="murina-title">Трубконосы <i lang="la">Murina</i></h2>
+              <details class="genus-diagnosis" name="genus-diagnosis">
+                <summary aria-label="Как отличить род Murina">Как отличить</summary>
+                <div class="genus-diagnosis-panel"><p>Ноздри выступают в виде двух коротких трубочек, направленных в стороны. Характерны густая шерсть и опушение верхней поверхности межбедренной перепонки.</p></div>
+              </details>
+            </div>
             <div class="species-grid">
               <article class="species-card" data-order="40" data-countries="KZ" data-redbook="?" data-wind="unknown" data-search="Трубконос Хильгендорфа Murina hilgendorfi">
         <div class="species-avatar"><img src="../images/bat.svg" alt=""></div>
@@ -457,7 +514,13 @@
             </div>
           </section>
           <section class="genus" id="barbastella" aria-labelledby="barbastella-title">
-            <h2 class="genus-title" id="barbastella-title">Широкоушки <i lang="la">Barbastella</i></h2>
+            <div class="genus-heading">
+              <h2 class="genus-title" id="barbastella-title">Широкоушки <i lang="la">Barbastella</i></h2>
+              <details class="genus-diagnosis" name="genus-diagnosis">
+                <summary aria-label="Как отличить род Barbastella">Как отличить</summary>
+                <div class="genus-diagnosis-panel"><p>Широкие, относительно короткие уши сходятся на лбу; ноздри открываются на верхней стороне морды. Уши заметно короче, чем у ушанов.</p></div>
+              </details>
+            </div>
             <div class="species-grid">
               <article class="species-card" data-order="24" data-countries="UZ KG TJ TM KZ" data-redbook="TJ KZ TM KG" data-wind="medium" data-search="Каспийская широкоушка Barbastella caspica азиатская широкоушка Barbastella leucomelas">
                 <div class="species-avatar" style="--c: #eee6d0"><img src="../images/BCAS.JPG" alt=""></div>
@@ -474,7 +537,13 @@
             </div>
           </section>
           <section class="genus" id="plecotus" aria-labelledby="plecotus-title">
-            <h2 class="genus-title" id="plecotus-title">Ушаны <i lang="la">Plecotus</i></h2>
+            <div class="genus-heading">
+              <h2 class="genus-title" id="plecotus-title">Ушаны <i lang="la">Plecotus</i></h2>
+              <details class="genus-diagnosis" name="genus-diagnosis">
+                <summary aria-label="Как отличить род Plecotus">Как отличить</summary>
+                <div class="genus-diagnosis-panel"><p>Очень длинные уши соединены у основания на лбу. В покое уши могут быть сложены, и тогда видны прежде всего длинные заострённые козелки.</p></div>
+              </details>
+            </div>
             <div class="species-grid">
               <article class="species-card" data-order="26" data-countries="KZ KG TJ" data-redbook="TJ" data-wind="low" data-search="Ушан Стрелкова Plecotus strelkovi">
                 <div class="species-avatar" style="--c: #eee6d0"><img src="../images/PSTR.JPG" alt=""></div>
@@ -514,7 +583,13 @@
             </div>
           </section>
           <section class="genus" id="otonycteris" aria-labelledby="otonycteris-title">
-            <h2 class="genus-title" id="otonycteris-title">Стрелоухи <i lang="la">Otonycteris</i></h2>
+            <div class="genus-heading">
+              <h2 class="genus-title" id="otonycteris-title">Стрелоухи <i lang="la">Otonycteris</i></h2>
+              <details class="genus-diagnosis" name="genus-diagnosis">
+                <summary aria-label="Как отличить род Otonycteris">Как отличить</summary>
+                <div class="genus-diagnosis-panel"><p>Крупные светлоокрашенные мыши с очень длинными ушами и голой розоватой мордой. В отличие от ушанов, основания ушей не соединены на лбу.</p></div>
+              </details>
+            </div>
             <div class="species-grid">
               <article class="species-card" data-order="25" data-countries="UZ KZ KG TJ TM" data-redbook="UZ TJ KZ KG" data-wind="unknown" data-search="Белобрюхий стрелоух Otonycteris leucophaea туркестанский стрелоух Otonycteris hemprichii">
                 <div class="species-avatar" style="--c: #eee6d0"><img src="../images/OLEU.JPG" alt=""></div>
@@ -531,7 +606,13 @@
             </div>
           </section>
           <section class="genus" id="cnephaeus" aria-labelledby="cnephaeus-title">
-            <h2 class="genus-title" id="cnephaeus-title">Кожаны <i lang="la">Cnephaeus</i></h2>
+            <div class="genus-heading">
+              <h2 class="genus-title" id="cnephaeus-title">Кожаны <i lang="la">Cnephaeus</i></h2>
+              <details class="genus-diagnosis" name="genus-diagnosis">
+                <summary aria-label="Как отличить род Cnephaeus">Как отличить</summary>
+                <div class="genus-diagnosis-panel"><p>Массивная морда, уши средней длины с округлой вершиной и вытянутый козелок. На каждой стороне верхней челюсти только один предкоренной зуб; малые верхние предкоренные отсутствуют.</p></div>
+              </details>
+            </div>
             <div class="species-grid">
               <article class="species-card" data-order="15" data-countries="UZ KZ KG TJ TM" data-redbook="TJ" data-wind="medium" data-search="Поздний кожан Cnephaeus serotinus Eptesicus serotinus">
                 <div class="species-avatar" style="--c: #eee6d0"><img src="../images/CSER.JPG" alt=""></div>
@@ -578,7 +659,13 @@
             </div>
           </section>
           <section class="genus" id="vespertilio" aria-labelledby="vespertilio-title">
-            <h2 class="genus-title" id="vespertilio-title">Двухцветные кожаны <i lang="la">Vespertilio</i></h2>
+            <div class="genus-heading">
+              <h2 class="genus-title" id="vespertilio-title">Двухцветные кожаны <i lang="la">Vespertilio</i></h2>
+              <details class="genus-diagnosis" name="genus-diagnosis">
+                <summary aria-label="Как отличить род Vespertilio">Как отличить</summary>
+                <div class="genus-diagnosis-panel"><p>Тёмная шерсть на спине с серебристыми кончиками волос, светлое брюхо. Козелок короткий, расширяется к вершине, но не образует «грибок», как у вечерниц.</p></div>
+              </details>
+            </div>
             <div class="species-grid">
               <article class="species-card" data-order="18" data-countries="UZ KZ KG TJ TM" data-redbook="TJ" data-wind="high" data-search="Двухцветный кожан Vespertilio murinus">
                 <div class="species-avatar" style="--c: #eee6d0"><img src="../images/VMUR.JPG" alt=""></div>
@@ -595,7 +682,13 @@
             </div>
           </section>
           <section class="genus" id="hypsugo" aria-labelledby="hypsugo-title">
-            <h2 class="genus-title" id="hypsugo-title">Кожановидные нетопыри <i lang="la">Hypsugo</i></h2>
+            <div class="genus-heading">
+              <h2 class="genus-title" id="hypsugo-title">Кожановидные нетопыри <i lang="la">Hypsugo</i></h2>
+              <details class="genus-diagnosis" name="genus-diagnosis">
+                <summary aria-label="Как отличить род Hypsugo">Как отличить</summary>
+                <div class="genus-diagnosis-panel"><p>Мелкие мыши с короткой широкой мордой и козелком с широкой тупой вершиной. Очень похожи на нетопырей; малый верхний предкоренной зуб сильно смещён внутрь зубного ряда, иногда отсутствует.</p></div>
+              </details>
+            </div>
             <div class="species-grid">
               <article class="species-card" data-order="13" data-countries="UZ KZ KG TJ TM" data-redbook="TJ" data-wind="high" data-search="Горный кожан Hypsugo savii">
                 <div class="species-avatar" style="--c: #eee6d0"><img src="../images/HSAV.webp" alt="Кожановидный нетопырь"></div>
@@ -625,7 +718,13 @@
             </div>
           </section>
           <section class="genus" id="pipistrellus" aria-labelledby="pipistrellus-title">
-            <h2 class="genus-title" id="pipistrellus-title">Нетопыри <i lang="la">Pipistrellus</i></h2>
+            <div class="genus-heading">
+              <h2 class="genus-title" id="pipistrellus-title">Нетопыри <i lang="la">Pipistrellus</i></h2>
+              <details class="genus-diagnosis" name="genus-diagnosis">
+                <summary aria-label="Как отличить род Pipistrellus">Как отличить</summary>
+                <div class="genus-diagnosis-panel"><p>Мелкие мыши с короткой мордой и округлыми ушами. Козелок обычно относительно вытянутый, с тупой вершиной; малый верхний предкоренной зуб обычно хорошо развит. Сходны с кожановидными нетопырями.</p></div>
+              </details>
+            </div>
             <div class="species-grid">
               <article class="species-card" data-order="19" data-countries="UZ KZ KG TJ TM" data-redbook="?" data-wind="high" data-search="Нетопырь-карлик Pipistrellus pipistrellus">
                 <div class="species-avatar" style="--c: #eee6d0"><img src="../images/PPIP.JPG" alt=""></div>
@@ -663,7 +762,13 @@
             </div>
           </section>
           <section class="genus" id="nyctalus" aria-labelledby="nyctalus-title">
-            <h2 class="genus-title" id="nyctalus-title">Вечерницы <i lang="la">Nyctalus</i></h2>
+            <div class="genus-heading">
+              <h2 class="genus-title" id="nyctalus-title">Вечерницы <i lang="la">Nyctalus</i></h2>
+              <details class="genus-diagnosis" name="genus-diagnosis">
+                <summary aria-label="Как отличить род Nyctalus">Как отличить</summary>
+                <div class="genus-diagnosis-panel"><p>Короткие округлые уши и характерный широкий козелок в форме гриба. Крылья длинные и узкие.</p></div>
+              </details>
+            </div>
             <div class="species-grid">
               <article class="species-card" data-order="22" data-countries="UZ KZ KG TJ TM" data-redbook="TJ" data-wind="high" data-search="Рыжая вечерница Nyctalus noctula">
                 <div class="species-avatar" style="--c: #eee6d0"><img src="../images/bat.svg" alt=""></div>
@@ -698,6 +803,7 @@
           </section>
         </div>
       </div>
+      <p class="diagnosis-note">Источники диагностических признаков: <a href="https://www.uni-giessen.de/en/faculties/f08/departments/tsz/mammalian-ecology-group/downloads/bats-identification-key/view">Dietz &amp; von Helversen (2004)</a>, <a href="https://zmmu.msu.ru/bats/rusbats/e_guide/batlist_e.htm">справочник Зоологического музея МГУ</a>, <a href="https://threatenedtaxa.org/index.php/JoTT/article/download/1184/2978/3080">Srinivasulu et al. (2010)</a>.</p>
       <p class="catalog-empty" hidden>Ничего не найдено. Попробуйте изменить фильтры.</p>
       <p class="note">В каталоге представлены 40 видов с постера <i>Bats of Central Asia</i> (Dietz и соавт., версия 6). Перечень стран включает подтверждённые для карточки сведения. Национальные категории приведены для указанного издания. <a href="../materials/articles.html#red-books">Красные книги стран Центральной Азии</a></p>
     </div>
@@ -724,6 +830,19 @@
   const classic = layout.querySelector('.classic-grid');
   const originalOrder = [...cards].sort((a,b) => a.dataset.order - b.dataset.order);
   const preference = 'batsca.catalog.view';
+  const diagnoses = [...document.querySelectorAll('.genus-diagnosis')];
+  const closeDiagnoses = (except = null) => diagnoses.forEach(item => { if (item !== except) item.open = false; });
+  diagnoses.forEach(item => item.addEventListener('toggle', () => {
+    if (item.open) closeDiagnoses(item);
+  }));
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.genus-diagnosis')) closeDiagnoses();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const active = diagnoses.find(item => item.open);
+    if (active) { active.open = false; if (active.contains(document.activeElement)) active.querySelector('summary').focus(); }
+  });
   let flat = false;
 
   function setView(useFlat, keepPosition) {
@@ -734,6 +853,7 @@
       ? [...layout.querySelectorAll('.species-card:not([hidden])')].find(card => card.getBoundingClientRect().bottom > top + 30)
       : null;
     menu(false);
+    closeDiagnoses();
     flat = useFlat;
     if (flat) {
       classic.append(...originalOrder);
@@ -825,6 +945,7 @@
     groups.forEach((items, i) => {
       const visible = items.filter(item => !item.hidden);
       sections[i].hidden = !visible.length;
+      if (!visible.length) diagnoses[i].open = false;
       items.forEach(item => item.classList.toggle('unique', !flat && visible.length === 1 && !item.hidden));
       const link = links[i];
       link.querySelector('small').textContent = visible.length;
