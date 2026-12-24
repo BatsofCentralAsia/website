@@ -35,3 +35,5 @@
 | `golden-bat.webp` | [Источник](https://www.goldenbat.org.tw/en/user/login) | [Оригинал](https://www.goldenbat.org.tw/sites/default/files/%E8%9D%99%E8%9D%A0%E9%A4%A8CIS%20%28%E5%9C%96%2B%E5%AD%97%29_1.png) |
 | `rehabbers-den.webp` | [Источник](https://www.rehabbersden.org/rehabbers/index.html) | [Оригинал](https://batconservationindia.org/wp-content/uploads/2020/01/Bat-Rescue-Primary-Intervention-002.pdf#page=1) — Devna Arora / Rehabber’s Den, Bat Rescue – Primary Intervention, first page (2019) |
 | `ekb.webp` | [Источник](https://ipae.uran.ru/institute) | [Оригинал](https://ipae.uran.ru/sites/default/files/gallery/files/INFO_1_IPAE_2026.pdf#page=1) — ИЭРиЖ УрО РАН, информационное письмо конференции 2026 г., стр. 1 |
+| `israel-sanctuary.webp` | [Источник](https://www.israelbatsanctuary.com/) | [Оригинал](https://static.wixstatic.com/media/d40a10_4d7d4cff9a554297a3a4d1b487b26f6a~mv2.png) |
+| `israel-npa.webp` | [Источник](https://en.parks.org.il/contact-us/) | [Оригинал](https://static-en.parks.org.il/wp-content/uploads/2024/03/cropped-ratag-logo-eng-white-BG-2.png) |
