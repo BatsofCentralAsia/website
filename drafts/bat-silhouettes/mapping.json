@@ -1,0 +1,494 @@
+{
+  "title": "Силуэты рукокрылых — 20 изображений",
+  "attribution": "Рис. П. М. Бутовского, рис. 59, с. 129; название и издание книги пока не установлены.",
+  "source": "Предоставленный скан (960 × 1536 px).",
+  "rights": "Разрешение на публикацию переработанных изображений на сайте и точный первоисточник не проверены.",
+  "processing": "Выделение 20 основных связных силуэтов, удаление отдельно расположенных цифр и пятен, заполнение мелких внутренних дефектов, одинаковое увеличение 4× и сглаживание края, прозрачный фон. Сохранены пропорции и относительные размеры рисунков. Биологический масштаб неизвестен; новые анатомические подробности не восстановлены.",
+  "taxonomy": "Русские названия соответствуют подписи к рисунку; приведённые латинские названия — наша интерпретация, не оригинальная подпись. s.l. — sensu lato, широкое понимание вида; spp. — несколько или неопределённые виды рода. Не определять виды только по силуэтам.",
+  "source_dimensions_px": {
+    "width": 960,
+    "height": 1536
+  },
+  "records": [
+    {
+      "number": 1,
+      "file": "silhouettes/01_rhinolophus_ferrumequinum.png",
+      "raw_mask": "source_masks/01_rhinolophus_ferrumequinum.png",
+      "russian_name": "Большой подковонос",
+      "interpreted_scientific_name": "Rhinolophus ferrumequinum",
+      "modern_correspondence": "Rhinolophus ferrumequinum",
+      "status": "name_match",
+      "status_ru": "Соответствие названия",
+      "notes": "Прямое соответствие названия.",
+      "taxonomy_source_url": "",
+      "source_bounds_px": {
+        "x": 268,
+        "y": 127,
+        "width": 331,
+        "height": 118
+      },
+      "output_dimensions_px": {
+        "width": 1380,
+        "height": 528
+      },
+      "scale": 4,
+      "source_padding_px": 7
+    },
+    {
+      "number": 2,
+      "file": "silhouettes/02_rhinolophus_hipposideros_sl.png",
+      "raw_mask": "source_masks/02_rhinolophus_hipposideros_sl.png",
+      "russian_name": "Малый подковонос",
+      "interpreted_scientific_name": "Rhinolophus hipposideros s.l.",
+      "modern_correspondence": "Rhinolophus hipposideros / R. kirghisorum",
+      "status": "review",
+      "status_ru": "Требует уточнения",
+      "notes": "В историческом понимании. Точное современное соответствие зависит от происхождения рисунка; R. kirghisorum описан позднее.",
+      "taxonomy_source_url": "https://www.classic.mammaldiversity.org/taxon/1006933",
+      "source_bounds_px": {
+        "x": 649,
+        "y": 125,
+        "width": 222,
+        "height": 79
+      },
+      "output_dimensions_px": {
+        "width": 944,
+        "height": 372
+      },
+      "scale": 4,
+      "source_padding_px": 7
+    },
+    {
+      "number": 3,
+      "file": "silhouettes/03_myotis_blythii.png",
+      "raw_mask": "source_masks/03_myotis_blythii.png",
+      "russian_name": "Остроухая ночница",
+      "interpreted_scientific_name": "Myotis blythii",
+      "modern_correspondence": "Myotis blythii",
+      "status": "name_match",
+      "status_ru": "Соответствие названия",
+      "notes": "Прямое соответствие названия.",
+      "taxonomy_source_url": "",
+      "source_bounds_px": {
+        "x": 259,
+        "y": 247,
+        "width": 348,
+        "height": 120
+      },
+      "output_dimensions_px": {
+        "width": 1448,
+        "height": 536
+      },
+      "scale": 4,
+      "source_padding_px": 7
+    },
+    {
+      "number": 4,
+      "file": "silhouettes/04_myotis_mystacinus_sl.png",
+      "raw_mask": "source_masks/04_myotis_mystacinus_sl.png",
+      "russian_name": "Усатая ночница",
+      "interpreted_scientific_name": "Myotis mystacinus s.l.",
+      "modern_correspondence": "Myotis mystacinus sensu lato",
+      "status": "review",
+      "status_ru": "Требует уточнения",
+      "notes": "Историческое широкое понимание; не следует автоматически присваивать изображение одному современному виду комплекса.",
+      "taxonomy_source_url": "",
+      "source_bounds_px": {
+        "x": 682,
+        "y": 270,
+        "width": 192,
+        "height": 78
+      },
+      "output_dimensions_px": {
+        "width": 824,
+        "height": 368
+      },
+      "scale": 4,
+      "source_padding_px": 7
+    },
+    {
+      "number": 5,
+      "file": "silhouettes/05_myotis_dasycneme.png",
+      "raw_mask": "source_masks/05_myotis_dasycneme.png",
+      "russian_name": "Прудовая ночница",
+      "interpreted_scientific_name": "Myotis dasycneme",
+      "modern_correspondence": "Myotis dasycneme",
+      "status": "name_match",
+      "status_ru": "Соответствие названия",
+      "notes": "Прямое соответствие названия.",
+      "taxonomy_source_url": "",
+      "source_bounds_px": {
+        "x": 255,
+        "y": 394,
+        "width": 244,
+        "height": 95
+      },
+      "output_dimensions_px": {
+        "width": 1032,
+        "height": 436
+      },
+      "scale": 4,
+      "source_padding_px": 7
+    },
+    {
+      "number": 6,
+      "file": "silhouettes/06_myotis_daubentonii_sl.png",
+      "raw_mask": "source_masks/06_myotis_daubentonii_sl.png",
+      "russian_name": "Водяная ночница",
+      "interpreted_scientific_name": "Myotis daubentonii s.l.",
+      "modern_correspondence": "Myotis daubentonii sensu lato",
+      "status": "review",
+      "status_ru": "Требует уточнения",
+      "notes": "Историческое название; необходимо уточнить географическое происхождение и таксономическое понимание.",
+      "taxonomy_source_url": "",
+      "source_bounds_px": {
+        "x": 626,
+        "y": 381,
+        "width": 214,
+        "height": 86
+      },
+      "output_dimensions_px": {
+        "width": 912,
+        "height": 400
+      },
+      "scale": 4,
+      "source_padding_px": 7
+    },
+    {
+      "number": 7,
+      "file": "silhouettes/07_myotis_emarginatus.png",
+      "raw_mask": "source_masks/07_myotis_emarginatus.png",
+      "russian_name": "Трёхцветная ночница",
+      "interpreted_scientific_name": "Myotis emarginatus",
+      "modern_correspondence": "Myotis emarginatus",
+      "status": "name_match",
+      "status_ru": "Соответствие названия",
+      "notes": "Прямое соответствие названия.",
+      "taxonomy_source_url": "",
+      "source_bounds_px": {
+        "x": 452,
+        "y": 459,
+        "width": 215,
+        "height": 82
+      },
+      "output_dimensions_px": {
+        "width": 916,
+        "height": 384
+      },
+      "scale": 4,
+      "source_padding_px": 7
+    },
+    {
+      "number": 8,
+      "file": "silhouettes/08_barbastella_leucomelas_sl.png",
+      "raw_mask": "source_masks/08_barbastella_leucomelas_sl.png",
+      "russian_name": "Азиатская широкоушка",
+      "interpreted_scientific_name": "Barbastella leucomelas s.l.",
+      "modern_correspondence": "Barbastella caspica (возможное региональное соответствие)",
+      "status": "review",
+      "status_ru": "Требует уточнения",
+      "notes": "В старой литературе азиатских широкоушек объединяли шире. Для Центральной Азии возможное соответствие — B. caspica, но по рисунку установить его нельзя.",
+      "taxonomy_source_url": "https://www.classic.mammaldiversity.org/taxon/1005651",
+      "source_bounds_px": {
+        "x": 267,
+        "y": 550,
+        "width": 231,
+        "height": 100
+      },
+      "output_dimensions_px": {
+        "width": 980,
+        "height": 456
+      },
+      "scale": 4,
+      "source_padding_px": 7
+    },
+    {
+      "number": 9,
+      "file": "silhouettes/09_plecotus_spp.png",
+      "raw_mask": "source_masks/09_plecotus_spp.png",
+      "russian_name": "Ушаны",
+      "interpreted_scientific_name": "Plecotus spp.",
+      "modern_correspondence": "Plecotus (род)",
+      "status": "genus_only",
+      "status_ru": "Только род",
+      "notes": "В подписи указаны ушаны во множественном числе без уточнения вида.",
+      "taxonomy_source_url": "",
+      "source_bounds_px": {
+        "x": 645,
+        "y": 518,
+        "width": 255,
+        "height": 118
+      },
+      "output_dimensions_px": {
+        "width": 1076,
+        "height": 528
+      },
+      "scale": 4,
+      "source_padding_px": 7
+    },
+    {
+      "number": 10,
+      "file": "silhouettes/10_nyctalus_noctula.png",
+      "raw_mask": "source_masks/10_nyctalus_noctula.png",
+      "russian_name": "Рыжая вечерница",
+      "interpreted_scientific_name": "Nyctalus noctula",
+      "modern_correspondence": "Nyctalus noctula",
+      "status": "name_match",
+      "status_ru": "Соответствие названия",
+      "notes": "Прямое соответствие названия.",
+      "taxonomy_source_url": "",
+      "source_bounds_px": {
+        "x": 285,
+        "y": 673,
+        "width": 318,
+        "height": 120
+      },
+      "output_dimensions_px": {
+        "width": 1328,
+        "height": 536
+      },
+      "scale": 4,
+      "source_padding_px": 7
+    },
+    {
+      "number": 11,
+      "file": "silhouettes/11_nyctalus_leisleri.png",
+      "raw_mask": "source_masks/11_nyctalus_leisleri.png",
+      "russian_name": "Малая вечерница",
+      "interpreted_scientific_name": "Nyctalus leisleri",
+      "modern_correspondence": "Nyctalus leisleri",
+      "status": "name_match",
+      "status_ru": "Соответствие названия",
+      "notes": "Прямое соответствие названия.",
+      "taxonomy_source_url": "",
+      "source_bounds_px": {
+        "x": 638,
+        "y": 662,
+        "width": 231,
+        "height": 82
+      },
+      "output_dimensions_px": {
+        "width": 980,
+        "height": 384
+      },
+      "scale": 4,
+      "source_padding_px": 7
+    },
+    {
+      "number": 12,
+      "file": "silhouettes/12_pipistrellus_pipistrellus_sl.png",
+      "raw_mask": "source_masks/12_pipistrellus_pipistrellus_sl.png",
+      "russian_name": "Нетопырь-карлик",
+      "interpreted_scientific_name": "Pipistrellus pipistrellus s.l.",
+      "modern_correspondence": "Pipistrellus pipistrellus sensu lato",
+      "status": "review",
+      "status_ru": "Требует уточнения",
+      "notes": "Историческое название; вид комплекса по одному силуэту не определяется.",
+      "taxonomy_source_url": "",
+      "source_bounds_px": {
+        "x": 248,
+        "y": 806,
+        "width": 173,
+        "height": 72
+      },
+      "output_dimensions_px": {
+        "width": 748,
+        "height": 344
+      },
+      "scale": 4,
+      "source_padding_px": 7
+    },
+    {
+      "number": 13,
+      "file": "silhouettes/13_pipistrellus_nathusii.png",
+      "raw_mask": "source_masks/13_pipistrellus_nathusii.png",
+      "russian_name": "Нетопырь Натузиуса",
+      "interpreted_scientific_name": "Pipistrellus nathusii",
+      "modern_correspondence": "Pipistrellus nathusii",
+      "status": "name_match",
+      "status_ru": "Соответствие названия",
+      "notes": "Прямое соответствие названия.",
+      "taxonomy_source_url": "",
+      "source_bounds_px": {
+        "x": 439,
+        "y": 813,
+        "width": 193,
+        "height": 72
+      },
+      "output_dimensions_px": {
+        "width": 828,
+        "height": 344
+      },
+      "scale": 4,
+      "source_padding_px": 7
+    },
+    {
+      "number": 14,
+      "file": "silhouettes/14_hypsugo_savii_sl.png",
+      "raw_mask": "source_masks/14_hypsugo_savii_sl.png",
+      "russian_name": "Кожановидный нетопырь",
+      "interpreted_scientific_name": "Hypsugo savii s.l.",
+      "modern_correspondence": "Hypsugo savii sensu lato",
+      "status": "review",
+      "status_ru": "Требует уточнения",
+      "notes": "Историческое широкое понимание; точное современное видовое соответствие нуждается в проверке.",
+      "taxonomy_source_url": "",
+      "source_bounds_px": {
+        "x": 671,
+        "y": 794,
+        "width": 203,
+        "height": 80
+      },
+      "output_dimensions_px": {
+        "width": 868,
+        "height": 376
+      },
+      "scale": 4,
+      "source_padding_px": 7
+    },
+    {
+      "number": 15,
+      "file": "silhouettes/15_eptesicus_nilssonii.png",
+      "raw_mask": "source_masks/15_eptesicus_nilssonii.png",
+      "russian_name": "Северный кожанок",
+      "interpreted_scientific_name": "Eptesicus nilssonii",
+      "modern_correspondence": "Cnephaeus nilssonii (в современной классификации MDD)",
+      "status": "updated_name",
+      "status_ru": "Обновлённая родовая комбинация",
+      "notes": "Изменена родовая комбинация; сохранено историческое название.",
+      "taxonomy_source_url": "https://www.mammaldiversity.org/",
+      "source_bounds_px": {
+        "x": 292,
+        "y": 908,
+        "width": 250,
+        "height": 92
+      },
+      "output_dimensions_px": {
+        "width": 1056,
+        "height": 424
+      },
+      "scale": 4,
+      "source_padding_px": 7
+    },
+    {
+      "number": 16,
+      "file": "silhouettes/16_eptesicus_bobrinskoi.png",
+      "raw_mask": "source_masks/16_eptesicus_bobrinskoi.png",
+      "russian_name": "Кожанок Бобринского",
+      "interpreted_scientific_name": "Eptesicus bobrinskoi",
+      "modern_correspondence": "Cnephaeus gobiensis (в трактовке MDD)",
+      "status": "review",
+      "status_ru": "Требует уточнения",
+      "notes": "MDD относит bobrinskoi к C. gobiensis. В некоторых региональных источниках кожанок Бобринского рассматривается отдельно; не заменять название автоматически.",
+      "taxonomy_source_url": "https://www.classic.mammaldiversity.org/taxon/1005520",
+      "source_bounds_px": {
+        "x": 624,
+        "y": 907,
+        "width": 205,
+        "height": 78
+      },
+      "output_dimensions_px": {
+        "width": 876,
+        "height": 368
+      },
+      "scale": 4,
+      "source_padding_px": 7
+    },
+    {
+      "number": 17,
+      "file": "silhouettes/17_eptesicus_serotinus_sl.png",
+      "raw_mask": "source_masks/17_eptesicus_serotinus_sl.png",
+      "russian_name": "Поздний кожан",
+      "interpreted_scientific_name": "Eptesicus serotinus s.l.",
+      "modern_correspondence": "Cnephaeus serotinus sensu lato",
+      "status": "review",
+      "status_ru": "Требует уточнения",
+      "notes": "Историческое название; проверить точное современное соответствие региональной формы.",
+      "taxonomy_source_url": "https://www.mammaldiversity.org/",
+      "source_bounds_px": {
+        "x": 259,
+        "y": 1015,
+        "width": 323,
+        "height": 120
+      },
+      "output_dimensions_px": {
+        "width": 1348,
+        "height": 536
+      },
+      "scale": 4,
+      "source_padding_px": 7
+    },
+    {
+      "number": 18,
+      "file": "silhouettes/18_tadarida_teniotis.png",
+      "raw_mask": "source_masks/18_tadarida_teniotis.png",
+      "russian_name": "Широкоухий складчатогуб",
+      "interpreted_scientific_name": "Tadarida teniotis",
+      "modern_correspondence": "Tadarida teniotis",
+      "status": "name_match",
+      "status_ru": "Соответствие названия",
+      "notes": "Прямое соответствие названия.",
+      "taxonomy_source_url": "",
+      "source_bounds_px": {
+        "x": 553,
+        "y": 1036,
+        "width": 349,
+        "height": 153
+      },
+      "output_dimensions_px": {
+        "width": 1452,
+        "height": 668
+      },
+      "scale": 4,
+      "source_padding_px": 7
+    },
+    {
+      "number": 19,
+      "file": "silhouettes/19_eptesicus_bottae_sl.png",
+      "raw_mask": "source_masks/19_eptesicus_bottae_sl.png",
+      "russian_name": "Пустынный кожан",
+      "interpreted_scientific_name": "Eptesicus bottae s.l.",
+      "modern_correspondence": "Cnephaeus ognevi (возможное региональное соответствие)",
+      "status": "review",
+      "status_ru": "Требует уточнения",
+      "notes": "В современной систематике C. ognevi выделен из E. bottae. Без сведений о происхождении рисунка точное соответствие не установлено.",
+      "taxonomy_source_url": "https://www.classic.mammaldiversity.org/taxon/1005527",
+      "source_bounds_px": {
+        "x": 283,
+        "y": 1174,
+        "width": 276,
+        "height": 106
+      },
+      "output_dimensions_px": {
+        "width": 1160,
+        "height": 480
+      },
+      "scale": 4,
+      "source_padding_px": 7
+    },
+    {
+      "number": 20,
+      "file": "silhouettes/20_vespertilio_murinus.png",
+      "raw_mask": "source_masks/20_vespertilio_murinus.png",
+      "russian_name": "Двухцветный кожан",
+      "interpreted_scientific_name": "Vespertilio murinus",
+      "modern_correspondence": "Vespertilio murinus",
+      "status": "name_match",
+      "status_ru": "Соответствие названия",
+      "notes": "Прямое соответствие названия.",
+      "taxonomy_source_url": "",
+      "source_bounds_px": {
+        "x": 626,
+        "y": 1190,
+        "width": 279,
+        "height": 100
+      },
+      "output_dimensions_px": {
+        "width": 1172,
+        "height": 456
+      },
+      "scale": 4,
+      "source_padding_px": 7
+    }
+  ]
+}
