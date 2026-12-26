@@ -356,4 +356,6 @@
     <xhtml:link rel="alternate" hreflang="uz" href="https://batsca.org/uz/help/indoors.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://batsca.org/help/indoors.html" />
   </url>
+  <url><loc>https://batsca.org/materials/apps/coordinates.html</loc></url>
+  <url><loc>https://batsca.org/materials/apps/weather.html</loc></url>
 </urlset>
