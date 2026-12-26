@@ -37,6 +37,12 @@
   background: var(--night-3); overflow: hidden; text-decoration: none;
 }
 .telegram-news__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.telegram-news__media--unavailable {
+  display: grid; place-items: center; color: var(--sand);
+}
+.telegram-news__media--unavailable .telegram-news__video { display: none; }
+.telegram-news__media-label { padding: 12px; font-size: .86rem; text-align: center; }
+.telegram-news__media--unavailable:is(:hover, :focus-visible) .telegram-news__media-label { text-decoration: underline; }
 .telegram-news__video {
   position: absolute; display: grid; place-items: center; inset: auto 12px 12px auto;
   width: 42px; height: 42px; border-radius: 50%; background: rgba(22, 45, 57, .9);
