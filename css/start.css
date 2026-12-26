@@ -143,7 +143,7 @@
 }
 .rescue-tally__number {
   color: #fff;
-  font: 700 clamp(7rem, 11vw, 9.2rem)/.95 var(--serif);
+  font: 700 clamp(4.7rem, 7.4vw, 6.2rem)/.95 var(--serif);
   min-width: 2.25ch;
   text-align: center;
   font-variant-numeric: lining-nums tabular-nums;
