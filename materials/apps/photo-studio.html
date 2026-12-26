@@ -213,7 +213,7 @@ function release(src){if(src&&typeof src.close==='function')src.close();}
 // Shared local metadata reader for BatsCA. Never transmits image bytes or location.
 const META_FILE_MAX=128*1024*1024, META_CHUNK_MAX=8*1024*1024;
 function metadataMessage(meta){
- if(meta.gps)return 'GPS найден ('+(meta.gpsSource||'EXIF')+')';
+ if(meta.gps)return meta.gpsSource==='имя файла'?'Координаты из имени файла — проверьте их':'GPS найден ('+(meta.gpsSource||'EXIF')+')';
  return ({no_metadata:'EXIF и XMP отсутствуют в файле',no_gps:'Метаданные есть, но GPS в них не записан',invalid_gps:'GPS записан неполностью или в некорректном формате',unsupported:'Формат метаданных пока не поддерживается',too_large:'Файл превышает 128 МБ — метаданные не прочитаны',read_error:'Не удалось прочитать метаданные'})[meta.reason]||'GPS не найден';
 }
 function mergeMetadata(a,b){
@@ -283,7 +283,7 @@ async function pngXmp(bytes,type){
  if(type==='zTXt')return bytes[z+1]===0?decompressMetadata(bytes.subarray(z+2)):null;
  const flag=bytes[z+1],method=bytes[z+2];let p=bytes.indexOf(0,z+3);if(p<0)return null;p=bytes.indexOf(0,p+1);if(p<0)return null;return flag===0?bytes.subarray(p+1):flag===1&&method===0?decompressMetadata(bytes.subarray(p+1)):null;
 }
-async function extractMetadata(file){
+async function extractEmbeddedMetadata(file){
  if(file.size>META_FILE_MAX)return {reason:'too_large'};
  let buffer;try{buffer=await file.arrayBuffer()}catch{return {reason:'read_error'}}
  if(buffer.byteLength>META_FILE_MAX)return {reason:'too_large'};
@@ -300,6 +300,27 @@ async function extractMetadata(file){
  }catch{if(!out.gps&&!out.metadataFound)return {reason:'read_error'}}
  if(!out.gps)out.reason=!supported?'unsupported':out.gpsTagsPresent?'invalid_gps':out.metadataFound?'no_gps':'no_metadata';
  return out;
+}
+
+
+// Conota and similar cameras may put decimal GPS and capture time in the filename.
+// Accept only a complete, recognisable lat, lon pair; never guess from arbitrary numbers.
+function metadataFromFilename(name){
+ const stem=String(name||'').replace(/\.[^.]+$/,'').replace(/\s*\(\d+\)$/,'').trim();
+ const m=stem.match(/^([+-]?\d{1,2}\.\d+)\s*[,;]\s*([+-]?\d{1,3}\.\d+)(?:_(\d{4})(\d{2})(\d{2})[_ -](\d{2})(\d{2})(\d{2}))?$/);
+ if(!m)return {};
+ const lat=+m[1],lon=+m[2];
+ if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)return {};
+ const result={gps:{lat,lon},gpsSource:'имя файла'};
+ if(m[3]){const [y,mo,d,h,mi,sec]=m.slice(3).map(Number),date=new Date(Date.UTC(y,mo-1,d,h,mi,sec));if(y>=1900&&mo>=1&&mo<=12&&d>=1&&d<=31&&h<=23&&mi<=59&&sec<=59&&date.getUTCFullYear()===y&&date.getUTCMonth()===mo-1&&date.getUTCDate()===d){result.date=m[3]+'-'+m[4]+'-'+m[5]+' '+m[6]+':'+m[7]+':'+m[8];result.dateSource='имя файла'}}
+ return result;
+}
+async function extractMetadata(file){
+ const embedded=await extractEmbeddedMetadata(file),named=metadataFromFilename(file.name);
+ const result={...embedded};
+ if(!result.gps&&named.gps){result.gps=named.gps;result.gpsSource=named.gpsSource;delete result.reason;}
+ if(!result.date&&named.date){result.date=named.date;result.dateSource=named.dateSource;}
+ return result;
 }
 
 let nextId=1;
