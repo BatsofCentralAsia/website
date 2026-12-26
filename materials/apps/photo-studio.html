@@ -174,7 +174,7 @@ function dateValue(im){return im?.dateOverride??im?.meta?.date??'';}
 function getSettings(im=active()){const r=selectedRaw(im);return{author:String(r.author).trim(),license:r.license,sitePreset:siteMode,font:siteMode?siteFont:(r.font||defaults.font),fontSize:siteMode?22:clamp(r.fontSize,6,500,28),bold:!siteMode&&r.bold,italic:!siteMode&&r.italic,textColor:siteMode?siteInk(r.textColor):r.textColor,textOpacity:siteMode?1:+r.textOpacity/100,bgEnabled:r.bgEnabled,bgColor:siteMode?'#000000':r.bgColor,bgOpacity:siteMode?0.4:+r.bgOpacity/100,padding:siteMode?6:clamp(r.padding,0,200,9),rounded:siteMode||r.rounded,shadow:!siteMode&&r.shadow,margin:siteMode?14:clamp(r.margin,0,500,18),position:siteMode?8:r.position,freePos:siteMode?null:r.freePos,maxSide:siteMode?1024:(r.maxSide==='custom'?clamp(r.customSide,64,12000,1600):+r.maxSide),format:siteMode?'image/jpeg':r.format,quality:siteMode?0.86:+r.quality/100,target:siteMode?180000:(r.targetEnabled&&r.format!=='image/png'?clamp(r.targetKB,20,50000,350)*1000:0),keepName:!siteMode&&r.keepName,showGPS:!siteMode&&r.showGPS,showDate:!siteMode&&r.showDate,gpsSize:clamp(r.gpsSize,6,500,18),dateSize:clamp(r.dateSize,6,500,18),gpsText:siteMode?'':gpsValue(im,r),dateText:siteMode?'':dateValue(im),caption:siteMode?'':(im?.caption||''),captionSize:clamp(r.captionSize,6,500,24),captionItalic:r.captionItalic,captionOpacity:+r.captionOpacity/100,gpsOpacity:+r.gpsOpacity/100,dateOpacity:+r.dateOpacity/100,licenseOpacity:siteMode?1:+r.licenseOpacity/100,masterOpacity:siteMode?1:+r.masterOpacity/100,splitDetails:!siteMode&&r.splitDetails==='separate',detailsOpacity:+r.detailsOpacity/100,detailsBgEnabled:r.detailsBgEnabled,detailsBgColor:r.detailsBgColor,detailsBgOpacity:+r.detailsBgOpacity/100,detailsPosition:r.detailsPosition,detailsFreePos:r.detailsFreePos};}
 function saveSettings(){try{const raw=copyRaw(globalRaw||captureRaw());if(raw.font.startsWith('CustomFont'))raw.font=defaults.font;raw.siteMode=siteMode;localStorage.setItem('batsca-studio-settings-v1',JSON.stringify(raw));}catch{}}
 function loadSettings(){let raw=defaults;try{raw=JSON.parse(localStorage.getItem('batsca-studio-settings-v1')||'null')||defaults;}catch{}const oldGallery=raw.maxSide==='1024'&&raw.format==='image/jpeg'&&raw.targetEnabled===true&&String(raw.targetKB)==='180'&&raw.masterOpacity==='0'&&raw.textOpacity==='95'&&raw.bgOpacity==='45'&&raw.detailsBgOpacity==='45'&&raw.gpsOpacity==='85'&&raw.dateOpacity==='85'&&raw.detailsOpacity==='100'&&raw.captionOpacity==='100'&&raw.licenseOpacity==='100';if(oldGallery){raw={...raw,...Object.fromEntries(["licenseOpacity","masterOpacity","textOpacity","bgOpacity","detailsOpacity","detailsBgOpacity","captionOpacity","gpsOpacity","dateOpacity"].map(id=>[id,'100']))};}const firstSiteMode=typeof raw.siteMode!=='boolean';siteMode=raw.siteMode!==false;if(firstSiteMode)raw={...raw,...siteStyle};globalRaw=sanitizeRaw(raw);loadRaw(globalRaw);if(oldGallery||firstSiteMode)saveSettings();}
-function syncMetadata(){const im=active();$('captionText').disabled=!im;$('captionText').value=im?.caption||'';$('gpsText').disabled=!im;$('dateText').disabled=!im;$('gpsText').placeholder=t(im?'Нет GPS — можно ввести вручную':'Сначала добавьте фото');$('dateText').placeholder=t(im?'Нет даты EXIF — можно ввести вручную':'Сначала добавьте фото');$('resetGPS').disabled=!im;$('resetDate').disabled=!im;$('gpsText').value=gpsValue(im,selectedRaw(im));$('dateText').value=dateValue(im);$('metadataStatus').textContent=!im?t('Выберите фотографию, чтобы посмотреть EXIF.'):(im.meta?.gps?t('GPS найден'):t('GPS не найден'))+' · '+(im.meta?.date?t('Дата/время найдены'):t('Дата/время не найдены'))+(im.meta?.dateSource?' ('+t(im.meta.dateSource)+')':'');}
+function syncMetadata(){const im=active();$('captionText').disabled=!im;$('captionText').value=im?.caption||'';$('gpsText').disabled=!im;$('dateText').disabled=!im;$('gpsText').placeholder=t(im?'Нет GPS — можно ввести вручную':'Сначала добавьте фото');$('dateText').placeholder=t(im?'Нет даты EXIF — можно ввести вручную':'Сначала добавьте фото');$('resetGPS').disabled=!im;$('resetDate').disabled=!im;$('gpsText').value=gpsValue(im,selectedRaw(im));$('dateText').value=dateValue(im);$('metadataStatus').textContent=!im?t('Выберите фотографию, чтобы посмотреть EXIF.'):metadataMessage(im.meta||{})+' · '+(im.meta?.date?t('Дата/время найдены'):t('Дата/время не найдены'))+(im.meta?.dateSource?' ('+t(im.meta.dateSource)+')':'');}
 function syncScope(){const im=active();$('individual').disabled=!im;$('individual').checked=!!im?.overrideRaw;$('rejoin').disabled=!im?.overrideRaw;$('applyAll').disabled=!im;$('scopeNote').textContent=im?.overrideRaw?t('Индивидуальные настройки: ')+im.file.name:t('Общие настройки · ')+images.filter(x=>!x.overrideRaw).length+' фото';syncMetadata();}
 function loadScope(){loadRaw(selectedRaw());syncScope();}
 function settingChanged(key='setting'){const im=active();const r=captureRaw();if(im?.overrideRaw)im.overrideRaw=r;else globalRaw=r;syncUi();syncMetadata();saveSettings();cache=null;schedulePreview();commitHistory(typeof key==='string'?key:'setting');}
@@ -210,25 +210,97 @@ async function decode(file){if(typeof createImageBitmap==='function'){try{return
 function dims(src){return [src.width||src.naturalWidth,src.height||src.naturalHeight];}
 function release(src){if(src&&typeof src.close==='function')src.close();}
 
-function parseTiff(buffer,start=0,end=buffer.byteLength){
- const v=new DataView(buffer);const ok=(off,n)=>off>=start&&n>=0&&off+n<=end;
- if(!ok(start,8))return {};const stamp=v.getUint16(start,false),le=stamp===0x4949;if(!le&&stamp!==0x4d4d)return {};if(v.getUint16(start+2,le)!==42)return {};
- const u16=o=>v.getUint16(o,le),u32=o=>v.getUint32(o,le);
- const sizes={1:1,2:1,3:2,4:4,5:8,7:1,9:4,10:8};
- function ifd(rel){const found={};if(!Number.isInteger(rel)||!rel)return found;const o=start+rel;if(!ok(o,2))return found;let count=Math.min(u16(o),2048);for(let i=0;i<count;i++){const q=o+2+i*12;if(!ok(q,12))break;const tag=u16(q),type=u16(q+2),n=u32(q+4),size=sizes[type];if(!size||!n||n>100000||size*n>100000)continue;const data=size*n<=4?q+8:start+u32(q+8);if(!ok(data,size*n))continue;if(type===2){let result='';for(let z=0;z<n;z++){let c=v.getUint8(data+z);if(c===0)break;result+=String.fromCharCode(c);}found[tag]=result.trim();continue;}let vals=[];for(let j=0;j<n;j++){const a=data+j*size;let x;if(type===1||type===7)x=v.getUint8(a);else if(type===3)x=u16(a);else if(type===4)x=u32(a);else if(type===9)x=v.getInt32(a,le);else if(type===5||type===10){let get=type===5?u32:o=>v.getInt32(o,le),den=get(a+4);x=den?get(a)/den:NaN;}vals.push(x);}found[tag]=n===1?vals[0]:vals;}return found;}
- const root=ifd(u32(start+4)),exif=ifd(root[0x8769]),gps=ifd(root[0x8825]);
- const coord=(arr,ref,limit,positive,negative)=>{if(!Array.isArray(arr)||arr.length<3||arr.slice(0,3).some(x=>!Number.isFinite(x)||x<0)||![positive,negative].includes(ref))return null;let val=arr[0]+arr[1]/60+arr[2]/3600;return val<=limit?val*(ref===negative?-1:1):null;};
- const lat=coord(gps[2],gps[1],90,'N','S'),lon=coord(gps[4],gps[3],180,'E','W');let out={};if(lat!==null&&lon!==null)out.gps={lat,lon};
- const dates=[[exif[0x9003],exif[0x9011],'дата съёмки'],[exif[0x9004],exif[0x9012],'дата оцифровки'],[root[0x0132],exif[0x9010],'дата изменения EXIF']];
- for(const [value,offset,source] of dates){if(typeof value!=='string')continue;const m=value.match(/^(\d{4}):(\d{2}):(\d{2})[ T](\d{2}):(\d{2}):(\d{2})/);if(!m||+m[1]<1||+m[2]<1||+m[2]>12||+m[3]<1||+m[3]>31||+m[4]>23||+m[5]>59||+m[6]>59)continue;out.date=m[1]+'-'+m[2]+'-'+m[3]+' '+m[4]+':'+m[5]+':'+m[6]+(typeof offset==='string'&&/^[+-]\d\d:\d\d$/.test(offset)?' '+offset:'');out.dateSource=source;break;}
+// Shared local metadata reader for BatsCA. Never transmits image bytes or location.
+const META_FILE_MAX=128*1024*1024, META_CHUNK_MAX=8*1024*1024;
+function metadataMessage(meta){
+ if(meta.gps)return 'GPS найден ('+(meta.gpsSource||'EXIF')+')';
+ return ({no_metadata:'EXIF и XMP отсутствуют в файле',no_gps:'Метаданные есть, но GPS в них не записан',invalid_gps:'GPS записан неполностью или в некорректном формате',unsupported:'Формат метаданных пока не поддерживается',too_large:'Файл превышает 128 МБ — метаданные не прочитаны',read_error:'Не удалось прочитать метаданные'})[meta.reason]||'GPS не найден';
+}
+function mergeMetadata(a,b){
+ if(!b)return a;
+ const result={...a,metadataFound:!!(a.metadataFound||b.metadataFound),gpsTagsPresent:!!(a.gpsTagsPresent||b.gpsTagsPresent)};
+ if(b.gps&&(!a.gps||a.gpsSource!=='EXIF'&&b.gpsSource==='EXIF')){result.gps=b.gps;result.gpsSource=b.gpsSource;if(Number.isFinite(b.altitude))result.altitude=b.altitude;}
+ else if(!Number.isFinite(result.altitude)&&Number.isFinite(b.altitude))result.altitude=b.altitude;
+ if(!a.date&&b.date){result.date=b.date;result.dateSource=b.dateSource}
+ return result;
+}
+function metadataDate(value,offset=''){
+ if(typeof value!=='string')return '';
+ const m=value.trim().match(/^(\d{4})[:-](\d{2})[:-](\d{2})[ T](\d{2}):(\d{2}):(\d{2})(?:\.\d+)?(?:\s*(Z|[+-]\d\d:?\d\d))?/);
+ if(!m||+m[2]<1||+m[2]>12||+m[3]<1||+m[3]>31||+m[4]>23||+m[5]>59||+m[6]>59)return '';
+ const zone=m[7]||offset;
+ return m[1]+'-'+m[2]+'-'+m[3]+' '+m[4]+':'+m[5]+':'+m[6]+(typeof zone==='string'&&/^(Z|[+-]\d\d:?\d\d)$/.test(zone)?' '+zone:'');
+}
+function xmpValue(text,name){
+ const key='(?:[A-Za-z_][\\w.-]*:)?'+name;
+ const attr=new RegExp('(?:^|[\\s<])'+key+'\\s*=\\s*(["\'])([\\s\\S]*?)\\1','i').exec(text);
+ const elem=new RegExp('<'+key+'(?:\\s[^>]*)?>\\s*([^<]+?)\\s*</'+key+'\\s*>','i').exec(text);
+ return (attr?.[2]??elem?.[1]??'').replace(/&(?:#x([\da-f]+)|#(\d+)|amp|quot|apos|lt|gt);/gi,(m,h,d)=>{if(h||d){const n=h?parseInt(h,16):+d;return n<=0x10ffff?String.fromCodePoint(n):''}return ({'&amp;':'&','&quot;':'"','&apos;':"'",'&lt;':'<','&gt;':'>'})[m]||m}).trim();
+}
+function xmpCoordinate(value,ref,limit,pos,neg){
+ if(!value)return null;
+ let text=value.trim().toUpperCase(),suffix=text.match(/[NSEW]$/)?.[0],prefix=text.match(/^[NSEW]/)?.[0];
+ const direction=(suffix||prefix||String(ref||'').trim().toUpperCase());
+ if(direction&&direction!==pos&&direction!==neg)return null;
+ text=text.replace(/^[NSEW]|[NSEW]$/g,'').trim();
+ const pieces=text.match(/[+-]?\d+(?:\.\d+)?/g);
+ if(!pieces||pieces.length>3||/[^\d.,+\-\s°′'″":]/.test(text))return null;
+ const a=pieces.map(Number);if(a.some(n=>!Number.isFinite(n))||a.slice(1).some(n=>n<0||n>=60))return null;
+ let val=Math.abs(a[0])+(a[1]||0)/60+(a[2]||0)/3600;
+ if(val>limit)return null;
+ return val*(direction===neg||!direction&&a[0]<0?-1:1);
+}
+function readXmp(bytes){
+ if(!bytes||!bytes.length||bytes.length>META_CHUNK_MAX)return {};
+ const text=new TextDecoder('utf-8').decode(bytes),latText=xmpValue(text,'GPSLatitude'),lonText=xmpValue(text,'GPSLongitude');
+ const lat=xmpCoordinate(latText,xmpValue(text,'GPSLatitudeRef'),90,'N','S'),lon=xmpCoordinate(lonText,xmpValue(text,'GPSLongitudeRef'),180,'E','W');
+ const out={metadataFound:true,gpsTagsPresent:!!(latText||lonText)};
+ if(lat!==null&&lon!==null){out.gps={lat,lon};out.gpsSource='XMP';const alt=xmpValue(text,'GPSAltitude'),a=alt.match(/^([+-]?\d+(?:\.\d+)?)(?:\/(\d+(?:\.\d+)?))?$/);if(a&&(!a[2]||+a[2]))out.altitude=(+a[1]/(a[2]?+a[2]:1))*(xmpValue(text,'GPSAltitudeRef')==='1'?-1:1);}
+ for(const key of ['DateTimeOriginal','CreateDate','DateTimeDigitized','ModifyDate']){const date=metadataDate(xmpValue(text,key));if(date){out.date=date;out.dateSource='XMP';break}}
  return out;
 }
-async function extractMetadata(file){try{const buffer=await file.arrayBuffer(),v=new DataView(buffer),len=v.byteLength;const str=(o,n)=>{if(o<0||o+n>len)return '';let x='';for(let i=0;i<n;i++)x+=String.fromCharCode(v.getUint8(o+i));return x;};const read=(start,end)=>{if(str(start,6)==='Exif\0\0')start+=6;return parseTiff(buffer,start,end);};
- if(len>=4&&v.getUint16(0,false)===0xffd8){let o=2;while(o+4<=len){if(v.getUint8(o)!==0xff)break;while(o<len&&v.getUint8(o)===0xff)o++;if(o>=len)break;let marker=v.getUint8(o++);if(marker===0xd9||marker===0xda)break;if(marker===0x01||(marker>=0xd0&&marker<=0xd7))continue;if(o+2>len)break;let n=v.getUint16(o,false);if(n<2||o+n>len)break;if(marker===0xe1&&str(o+2,6)==='Exif\0\0')return read(o+2,o+n);o+=n;}}
- else if(str(1,3)==='PNG'){let o=8;while(o+12<=len){const n=v.getUint32(o,false),type=str(o+4,4);if(n>len-o-12)break;if(type==='eXIf')return read(o+8,o+8+n);o+=12+n;}}
- else if(str(0,4)==='RIFF'&&str(8,4)==='WEBP'){let o=12;while(o+8<=len){const type=str(o,4),n=v.getUint32(o+4,true);if(n>len-o-8)break;if(type==='EXIF')return read(o+8,o+8+n);o+=8+n+(n%2);}}
- else if(str(0,2)==='II'||str(0,2)==='MM')return read(0,len);
- return {};}catch{return {};}}
+function parseTiff(buffer,start=0,end=buffer.byteLength){
+ const v=new DataView(buffer),ok=(o,n)=>Number.isSafeInteger(o)&&o>=start&&n>=0&&o+n<=end;
+ if(!ok(start,8))return {};
+ const stamp=v.getUint16(start,false),le=stamp===0x4949;if(!le&&stamp!==0x4d4d||v.getUint16(start+2,le)!==42)return {};
+ const u16=o=>v.getUint16(o,le),u32=o=>v.getUint32(o,le),sizes={1:1,2:1,3:2,4:4,5:8,6:1,7:1,8:2,9:4,10:8,11:4,12:8,13:4};
+ function ifd(rel){const found={};if(!Number.isInteger(rel)||!rel)return found;const o=start+rel;if(!ok(o,2))return found;let count=Math.min(u16(o),4096);for(let i=0;i<count;i++){const q=o+2+i*12;if(!ok(q,12))break;const tag=u16(q),type=u16(q+2),n=u32(q+4),size=sizes[type];if(!size||!n||n*size>META_CHUNK_MAX)continue;const data=n*size<=4?q+8:start+u32(q+8);if(!ok(data,n*size))continue;if(tag===700){found[tag]=new Uint8Array(buffer,data,n*size);continue}if(n>4096)continue;if(type===2){found[tag]=new TextDecoder('ascii').decode(new Uint8Array(buffer,data,n)).replace(/\0.*$/s,'').trim();continue}const vals=[];for(let j=0;j<n;j++){const a=data+j*size;let z;if(type===1||type===7)z=v.getUint8(a);else if(type===6)z=v.getInt8(a);else if(type===3)z=u16(a);else if(type===8)z=v.getInt16(a,le);else if(type===4||type===13)z=u32(a);else if(type===9)z=v.getInt32(a,le);else if(type===11)z=v.getFloat32(a,le);else if(type===12)z=v.getFloat64(a,le);else{let get=type===5?u32:o=>v.getInt32(o,le),den=get(a+4);z=den?get(a)/den:NaN}vals.push(z)}found[tag]=n===1?vals[0]:vals}return found;}
+ const root=ifd(u32(start+4)),exif=ifd(root[0x8769]),gps=ifd(root[0x8825]);
+ const coord=(arr,ref,limit,pos,neg)=>{if(typeof ref!=='string')return null;ref=ref.trim().toUpperCase();if(![pos,neg].includes(ref))return null;let a=Array.isArray(arr)?arr:[arr];if(!a.length||a.length>3||a.some(x=>!Number.isFinite(x)||x<0)||a.slice(1).some(x=>x>=60))return null;let val=a[0]+(a[1]||0)/60+(a[2]||0)/3600;return val<=limit?val*(ref===neg?-1:1):null};
+ const lat=coord(gps[2],gps[1],90,'N','S'),lon=coord(gps[4],gps[3],180,'E','W');let out={metadataFound:true,gpsTagsPresent:!!(root[0x8825]&&(gps[2]!==undefined||gps[4]!==undefined))};
+ if(lat!==null&&lon!==null){out.gps={lat,lon};out.gpsSource='EXIF';const alt=Array.isArray(gps[6])?gps[6][0]:gps[6];if(Number.isFinite(alt))out.altitude=gps[5]===1?-alt:alt;}
+ for(const [value,offset,source] of [[exif[0x9003],exif[0x9011],'дата съёмки'],[exif[0x9004],exif[0x9012],'дата оцифровки'],[root[0x0132],exif[0x9010],'дата изменения EXIF']]){const date=metadataDate(value,offset);if(date){out.date=date;out.dateSource=source;break}}
+ if(root[700] instanceof Uint8Array)out=mergeMetadata(out,readXmp(root[700]));
+ return out;
+}
+async function decompressMetadata(bytes){
+ if(typeof DecompressionStream!=='function'||bytes.length>META_CHUNK_MAX)return null;
+ try{const reader=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate')).getReader();let chunks=[],size=0;for(;;){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>META_CHUNK_MAX){await reader.cancel();return null}chunks.push(value)}let out=new Uint8Array(size),p=0;for(let c of chunks){out.set(c,p);p+=c.length}return out}catch{return null}
+}
+async function pngXmp(bytes,type){
+ const z=bytes.indexOf(0);if(z<0||new TextDecoder().decode(bytes.subarray(0,z))!=='XML:com.adobe.xmp')return null;
+ if(type==='tEXt')return bytes.subarray(z+1);
+ if(type==='zTXt')return bytes[z+1]===0?decompressMetadata(bytes.subarray(z+2)):null;
+ const flag=bytes[z+1],method=bytes[z+2];let p=bytes.indexOf(0,z+3);if(p<0)return null;p=bytes.indexOf(0,p+1);if(p<0)return null;return flag===0?bytes.subarray(p+1):flag===1&&method===0?decompressMetadata(bytes.subarray(p+1)):null;
+}
+async function extractMetadata(file){
+ if(file.size>META_FILE_MAX)return {reason:'too_large'};
+ let buffer;try{buffer=await file.arrayBuffer()}catch{return {reason:'read_error'}}
+ if(buffer.byteLength>META_FILE_MAX)return {reason:'too_large'};
+ const v=new DataView(buffer),b=new Uint8Array(buffer),len=b.length,ascii=(o,n)=>o>=0&&o+n<=len?String.fromCharCode(...b.subarray(o,o+n)):'';
+ let out={},supported=false;
+ function exif(start,end){try{if(ascii(start,6)==='Exif\0\0')start+=6;out=mergeMetadata(out,parseTiff(buffer,start,end))}catch{out.metadataFound=true;out.gpsTagsPresent=true}}
+ function xmp(start,end){try{out=mergeMetadata(out,readXmp(b.subarray(start,end)))}catch{}}
+ try{
+ if(len>=4&&v.getUint16(0)===0xffd8){supported=true;const prefix='http://ns.adobe.com/xap/1.0/\0';let p=2;
+ while(p+4<=len){if(b[p]!==255)break;while(p<len&&b[p]===255)p++;const marker=b[p++];if(marker===0xda||marker===0xd9)break;if(marker===1||marker>=0xd0&&marker<=0xd7)continue;if(p+2>len)break;const n=v.getUint16(p),start=p+2,end=p+n;if(n<2||end>len)break;if(marker===0xe1&&ascii(start,6)==='Exif\0\0')exif(start,end);else if(marker===0xe1&&ascii(start,prefix.length)===prefix)xmp(start+prefix.length,end);p=end;}
+ }else if(len>=8&&b[0]===137&&ascii(1,3)==='PNG'){supported=true;for(let p=8;p+12<=len;){const n=v.getUint32(p),type=ascii(p+4,4),start=p+8,end=start+n;if(end+4>len)break;if(type==='eXIf')exif(start,end);else if(['iTXt','tEXt','zTXt'].includes(type)&&n<=META_CHUNK_MAX){const data=await pngXmp(b.subarray(start,end),type);if(data)out=mergeMetadata(out,readXmp(data))}p=end+4}}
+ else if(len>=12&&ascii(0,4)==='RIFF'&&ascii(8,4)==='WEBP'){supported=true;for(let p=12;p+8<=len;){const type=ascii(p,4),n=v.getUint32(p+4,true),start=p+8,end=start+n;if(end>len)break;if(type==='EXIF')exif(start,end);else if(type==='XMP ')xmp(start,end);p=end+n%2}}
+ else if(len>=8&&(ascii(0,2)==='II'||ascii(0,2)==='MM')){supported=true;exif(0,len)}
+ }catch{if(!out.gps&&!out.metadataFound)return {reason:'read_error'}}
+ if(!out.gps)out.reason=!supported?'unsupported':out.gpsTagsPresent?'invalid_gps':out.metadataFound?'no_gps':'no_metadata';
+ return out;
+}
 
 let nextId=1;
 async function addFiles(files){if(busy){setStatus('Дождитесь завершения текущей обработки.');return;}busy=true;controls();const errs=[];let added=0;for(const file of files){if(!file.type.startsWith('image/')&&!/\.(jpe?g|png|webp|gif|bmp|avif|heic|heif|tiff?|svg)$/i.test(file.name)){errs.push(file.name);continue;}let src;try{src=await decode(file);let [w,h]=dims(src);if(!w||!h)throw Error();const c=document.createElement('canvas');let r=Math.min(1,240/Math.max(w,h));c.width=Math.max(1,Math.round(w*r));c.height=Math.max(1,Math.round(h*r));c.getContext('2d').drawImage(src,0,0,c.width,c.height);let thumb=URL.createObjectURL(await blobFromCanvas(c,'image/png'));let meta=await extractMetadata(file);let im={id:nextId++,file,w,h,thumb,meta,overrideRaw:null,gpsOverride:null,dateOverride:null,caption:'',rotation:0,crop:null};images.push(im);if(selected===null)selected=im.id;added++;}catch{errs.push(file.name);}finally{release(src);}}
