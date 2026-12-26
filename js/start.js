@@ -1,5 +1,19 @@
 // Стартовая страница: поиск и переключатель языков в верхней строке.
 (function () {
+  // Old Google Translate links to the homepage now use the real local pages.
+  if (/(^|\.)translate\.goog$/.test(location.hostname)) {
+    var query = new URLSearchParams(location.search);
+    var translated = query.get('_x_tr_tl');
+    if (['en', 'kk', 'ky', 'tg', 'tk', 'uz'].indexOf(translated) !== -1) {
+      Array.from(query.keys()).forEach(function (key) {
+        if (key.indexOf('_x_tr_') === 0) query.delete(key);
+      });
+      var tail = query.toString();
+      location.replace('https://batsca.org/' + translated + '/' + (tail ? '?' + tail : '') + location.hash);
+      return;
+    }
+  }
+
   // Нативная отправка формы ведёт на search.html; сохраняем язык при просмотре через прокси.
   var search = document.querySelector('.topline .search');
   if (search && /(^|\.)translate\.goog$/.test(location.hostname)) search.addEventListener('submit', function (e) {

@@ -43,7 +43,7 @@
     var photo = imageUrl(post.image_url);
     if (photo) {
       var media = externalLink('telegram-news__media', url);
-      media.setAttribute('aria-label', 'Открыть публикацию в Telegram');
+      media.setAttribute('aria-label', grid.dataset.openLabel || 'Открыть публикацию в Telegram');
       var img = element('img');
       img.alt = '';
       img.loading = 'lazy';
@@ -65,10 +65,13 @@
     body.appendChild(time);
     var excerpt = typeof post.text === 'string' ? post.text.trim() : '';
     if (!excerpt) {
-      excerpt = post.kind === 'video' ? 'Видео' : post.kind === 'photo' ? 'Фотографии' : 'Публикация';
+      excerpt = post.kind === 'video' ? (grid.dataset.videoLabel || 'Видео') : post.kind === 'photo' ? (grid.dataset.photoLabel || 'Фотографии') : (grid.dataset.postLabel || 'Публикация');
     }
-    body.appendChild(element('p', 'telegram-news__excerpt', excerpt.slice(0, 600)));
-    body.appendChild(externalLink('telegram-news__link', url, 'Читать в Telegram ↗'));
+    var paragraph = element('p', 'telegram-news__excerpt', excerpt.slice(0, 600));
+    // The feed retains the original post text; its language need not match the page.
+    if (typeof post.text === 'string' && post.text.trim()) paragraph.lang = '';
+    body.appendChild(paragraph);
+    body.appendChild(externalLink('telegram-news__link', url, (grid.dataset.readLabel || 'Читать в Telegram') + ' ↗'));
     article.appendChild(body);
     return article;
   }

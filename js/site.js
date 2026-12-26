@@ -108,12 +108,12 @@
   var base = root + (lang === 'ru' ? '' : lang + '/');
   var canonical = 'https://batsca.org/';
   var indoorsPath = 'help/indoors.html';
-  var manualIndoorsLangs = ['en', 'kk', 'ky', 'tg', 'tk', 'uz'];
+  var manualLangs = ['en', 'kk', 'ky', 'tg', 'tk', 'uz'];
   var onProxy = /(^|\.)translate\.goog$/.test(location.hostname);
   var proxyLang = onProxy ? new URLSearchParams(location.search).get('_x_tr_tl') : null;
 
   function hasManualTranslation(code, page) {
-    return page === indoorsPath && manualIndoorsLangs.indexOf(code) !== -1;
+    return (page === indoorsPath || page === 'index.html') && manualLangs.indexOf(code) !== -1;
   }
 
   function cleanSuffix(search, hash) {
@@ -129,7 +129,7 @@
     suffix = suffix || '';
     var prefix = onProxy ? canonical : root;
     if (code === 'ru') return prefix + page + suffix;
-    if (hasManualTranslation(code, page)) return prefix + code + '/' + page + suffix;
+    if (hasManualTranslation(code, page)) return prefix + code + '/' + (page === 'index.html' ? '' : page) + suffix;
     return 'https://translate.google.com/translate?sl=ru&tl=' + encodeURIComponent(code) +
       '&u=' + encodeURIComponent(canonical + page + suffix);
   }
@@ -153,7 +153,10 @@
     if (url.hostname !== 'batsca.org' && url.hostname !== 'www.batsca.org' &&
         url.hostname !== location.hostname && url.hostname !== 'batsca-org.translate.goog') return null;
     var page = url.pathname.replace(/^\//, '');
-    if (!page || !/\.html$/.test(page)) return null;
+    if (!page || page === 'index.html' || manualLangs.some(function (code) { return page === code + '/' || page === code + '/index.html'; })) {
+      return { page: 'index.html', suffix: cleanSuffix(url.search, url.hash) };
+    }
+    if (!/\.html$/.test(page)) return null;
     return { page: page, suffix: cleanSuffix(url.search, url.hash) };
   }
 
@@ -249,12 +252,12 @@
   }
 
   // Links from the automatically translated site bypass Google's proxy for
-  // the curated indoors page. The early redirect also covers direct visits.
+  // curated pages. The early redirect also covers direct visits.
   if (onProxy && hasManualTranslation(proxyLang, indoorsPath)) {
     document.querySelectorAll('a[href]').forEach(function (anchor) {
       var target = siteTarget(anchor);
-      if (target && target.page === indoorsPath) {
-        anchor.href = pageUrl(proxyLang, indoorsPath, target.suffix);
+      if (target && hasManualTranslation(proxyLang, target.page)) {
+        anchor.href = pageUrl(proxyLang, target.page, target.suffix);
       }
     });
     document.addEventListener('click', function (event) {
@@ -262,9 +265,9 @@
       if (!anchor || event.defaultPrevented || event.button !== 0 ||
           event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       var target = siteTarget(anchor);
-      if (target && target.page === indoorsPath) {
+      if (target && hasManualTranslation(proxyLang, target.page)) {
         event.preventDefault();
-        location.assign(pageUrl(proxyLang, indoorsPath, target.suffix));
+        location.assign(pageUrl(proxyLang, target.page, target.suffix));
       }
     });
   }
