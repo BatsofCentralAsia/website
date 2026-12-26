@@ -125,10 +125,13 @@
 .home-language-note a { color: var(--sand); }
 
 /* ---------- Результаты спасения под логотипом (русская главная) ---------- */
+.brand--with-rescue { container-type: inline-size; }
 .brand--with-rescue .brand__rule { margin: 25px 0 0; }
 .rescue-tally {
   width: min(100%, 340px);
-  margin: 18px auto 0;
+  margin: auto auto;
+  padding-top: 32px;
+  padding-bottom: 12px;
   text-align: center;
 }
 .rescue-tally__total {
@@ -143,7 +146,9 @@
 }
 .rescue-tally__number {
   color: #fff;
-  font: 700 clamp(4.7rem, 7.4vw, 6.2rem)/.95 var(--serif);
+  font: 700 clamp(2rem, 4vw, 4rem)/.95 var(--serif);
+  /* Keep the numeral below the letter height of BATS in the logo. */
+  font-size: min(4rem, 14cqi);
   min-width: 2.25ch;
   text-align: center;
   font-variant-numeric: lining-nums tabular-nums;
@@ -164,5 +169,10 @@
 .rescue-tally__details strong { color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
 @media (max-width: 860px) {
   .brand--with-rescue .brand__rule { margin-top: 20px; }
-  .rescue-tally { margin: 14px auto 28px; }
+  .rescue-tally { margin: 24px auto 28px; padding: 0; }
+  .rescue-tally__number {
+    font-size: clamp(1.75rem, 7.5vw, 2.625rem);
+    /* The mobile logo is 70% of the column, capped at 300px. */
+    font-size: min(2.625rem, 9.8cqi);
+  }
 }
