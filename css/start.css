@@ -119,3 +119,7 @@
   .swatch__code { font-size: .64rem; }
   .swatch__desc { font-size: .86rem; }
 }
+
+/* Language availability on static translated home pages. */
+.home-language-note { margin: 16px 0 0; font-size: .85rem; line-height: 1.5; color: var(--muted); }
+.home-language-note a { color: var(--sand); }
