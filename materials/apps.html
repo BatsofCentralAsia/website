@@ -17,7 +17,11 @@
   <style>
     .apps-list{display:grid;gap:20px;margin:32px 0 52px}
     .app-card{display:grid;grid-template-columns:148px minmax(0,1fr);align-items:start;gap:26px;border:1px solid var(--line);background:var(--night-2);border-radius:var(--radius,14px);padding:26px}
-    .app-card__logo{display:block;width:148px;height:148px;object-fit:contain;background:#11151a;border-radius:12px}
+    .app-card__logo{display:block;width:148px;height:148px;background:var(--app-logo-background,#11151a);border-radius:12px;overflow:hidden;isolation:isolate}
+    .app-card__logo img{display:block;width:100%;height:100%;object-fit:contain}
+    .app-card--coordinates{--app-logo-background:#22362f}
+    .app-card--weather{--app-logo-background:#182c43}
+    .app-card--coordinates .app-card__logo img,.app-card--weather .app-card__logo img{mix-blend-mode:lighten}
     .app-card__content h2{margin:0 0 9px;font:600 clamp(1.35rem,3vw,1.85rem)/1.2 var(--serif);color:var(--sand)}
     .app-card__content p{margin:0 0 14px;line-height:1.6;max-width:60ch}
     .app-card__actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:18px 0 14px}
@@ -38,8 +42,8 @@
       <h1>Приложения</h1>
       <p class="lead">Бесплатные инструменты, созданные Bats of Central Asia для специалистов, волонтёров и всех, кто занимается охраной и изучением природы.</p>
       <section class="apps-list" aria-label="Доступные приложения">
-        <article class="app-card">
-          <img class="app-card__logo" alt="Логотип Bats of Central Asia — робот и летучая мышь" src="../images/batsca-app-logo.webp">
+        <article class="app-card app-card--photo">
+          <div class="app-card__logo"><img alt="Логотип Bats of Central Asia — робот и летучая мышь" src="../images/batsca-app-logo.webp"></div>
           <div class="app-card__content">
             <h2>BatsCA Photo Studio</h2>
             <p>Подготовьте фотографии к публикации: добавьте авторство и отметку лицензии, описание, дату или координаты, обрежьте и поверните снимки, уменьшите размер и сохраните в WebP, JPEG или PNG. Можно обрабатывать сразу несколько фотографий.</p>
@@ -51,8 +55,8 @@
           </div>
         </article>
 
-        <article class="app-card">
-          <img class="app-card__logo" alt="Логотип BatsCA — робот и летучая мышь" src="../images/batsca-app-logo.webp" loading="lazy">
+        <article class="app-card app-card--coordinates">
+          <div class="app-card__logo"><img alt="Логотип BatsCA — робот и летучая мышь" src="../images/batsca-app-logo.webp" loading="lazy"></div>
           <div class="app-card__content">
             <h2>BatsCA Coordinates &amp; KMZ</h2>
             <p>Извлекайте GPS-координаты из фотографий, добавляйте точки вручную или импортируйте CSV. Создавайте KML и KMZ для Google Earth, в том числе с вложенными сжатыми фотографиями.</p>
@@ -63,8 +67,8 @@
             <p class="app-card__fine">Русский интерфейс. Все фотографии, координаты и архивы обрабатываются в браузере. Разработано BatsCA с помощью ChatGPT.</p>
           </div>
         </article>
-        <article class="app-card">
-          <img class="app-card__logo" alt="Логотип BatsCA — робот и летучая мышь" src="../images/batsca-app-logo.webp" loading="lazy">
+        <article class="app-card app-card--weather">
+          <div class="app-card__logo"><img alt="Логотип BatsCA — робот и летучая мышь" src="../images/batsca-app-logo.webp" loading="lazy"></div>
           <div class="app-card__content">
             <h2>BatsCA Weather Archive</h2>
             <p>Получайте почасовые погодные данные по координатам из NASA POWER и Open-Meteo. Выбирайте период, метеопараметры и режим Bat Night — от часа до заката до часа после восхода; скачивайте CSV или ZIP по точкам.</p>
