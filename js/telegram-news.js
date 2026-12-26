@@ -26,6 +26,11 @@
     } catch (_) { return ''; }
   }
 
+  function cachedImage(value) {
+    return typeof value === 'string' && value.length <= 65559 &&
+      /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(value) ? value : '';
+  }
+
   function externalLink(className, url, label) {
     var link = element('a', className, label);
     link.href = url;
@@ -40,8 +45,10 @@
     if (!Number.isFinite(date.getTime())) return null;
     var url = 'https://t.me/bats_uz/' + post.id;
     var article = element('article', 'telegram-news__card');
-    var photo = imageUrl(post.image_url);
-    if (photo) {
+    var cached = cachedImage(post.image_data);
+    var remote = imageUrl(post.image_url);
+    var photo = cached || remote;
+    if (photo || post.kind === 'photo' || post.kind === 'video') {
       var media = externalLink('telegram-news__media', url);
       media.setAttribute('aria-label', grid.dataset.openLabel || 'Открыть публикацию в Telegram');
       var img = element('img');
@@ -49,14 +56,28 @@
       img.loading = 'lazy';
       img.decoding = 'async';
       img.referrerPolicy = 'no-referrer';
-      img.addEventListener('error', function () { media.hidden = true; }, { once: true });
+      function showFallback() {
+        img.remove();
+        media.classList.add('telegram-news__media--unavailable');
+        media.appendChild(element('span', 'telegram-news__media-label',
+          (post.kind === 'video' ? (grid.dataset.videoLabel || 'Видео') :
+            (grid.dataset.photoLabel || 'Фотографии')) + ' ↗'));
+      }
+      img.addEventListener('error', function () {
+        if (cached && remote && img.src !== remote) {
+          img.src = remote;
+        } else {
+          showFallback();
+        }
+      });
       media.appendChild(img);
       if (post.kind === 'video') {
         var play = element('span', 'telegram-news__video', '▶');
         play.setAttribute('aria-hidden', 'true');
         media.appendChild(play);
       }
-      img.src = photo;
+      if (photo) img.src = photo;
+      else showFallback();
       article.appendChild(media);
     }
     var body = element('div', 'telegram-news__body');
@@ -78,7 +99,7 @@
 
   var controller = new AbortController();
   var timeout = window.setTimeout(function () { controller.abort(); }, 12000);
-  fetch(feedUrl, { signal: controller.signal, credentials: 'omit' })
+  fetch(feedUrl, { signal: controller.signal, credentials: 'omit', cache: 'no-cache' })
     .then(function (response) {
       if (!response.ok) throw new Error('Feed unavailable');
       return response.json();

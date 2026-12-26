@@ -21,14 +21,27 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up thumbnail processing
+        run: python3 -m pip install --disable-pip-version-check 'Pillow>=11,<13'
       - name: Test parser
         run: python3 -m unittest discover -s scripts -p 'test_sync_telegram_feed.py'
-      - name: Read public Telegram channel
-        run: python3 scripts/sync_telegram_feed.py --output "$RUNNER_TEMP/telegram-feed.json"
+      - name: Read prior snapshot
+        shell: bash
+        run: |
+          if git ls-remote --exit-code --heads origin refs/heads/telegram-feed >/dev/null; then
+            git fetch --depth=1 origin refs/heads/telegram-feed
+            git show FETCH_HEAD:telegram-feed.json > "$RUNNER_TEMP/telegram-feed-previous.json"
+          fi
+      - name: Read public Telegram channel and cache three small thumbnails
+        run: python3 scripts/sync_telegram_feed.py --output "$RUNNER_TEMP/telegram-feed.json" --previous "$RUNNER_TEMP/telegram-feed-previous.json"
       - name: Publish snapshot to data-only branch
         shell: bash
         run: |
