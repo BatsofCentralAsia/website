@@ -63,6 +63,16 @@
     @media(max-width:640px) { .library-page .page-title { margin-top:24px; } .library-nav { grid-template-columns:1fr; gap:10px; margin-bottom:30px; } .library-tile { min-height:100px; padding:16px 44px 16px 18px; } .library-section { margin-bottom:30px; padding-bottom:22px; } }
     @media(max-width:420px) { .library-card { grid-template-columns:90px minmax(0,1fr); gap:12px; padding:13px; } .library-title { font-size:1.13rem; } .library-cover__fallback { padding:7px 4px; gap:4px; } .library-cover__fallback strong,.library-cover--document .library-cover__fallback strong { font-size:.69rem; } .library-cover__fallback small,.library-cover__fallback .cover-kind { font-size:.52rem; } .library-cover__fallback .cover-caption { font-size:.48rem; } .library-meta li { font-size:.7rem; } }
     @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .library-tile,.library-cover { transition:none; } }
+  
+    /* Online resources use circular institutional marks, not book covers. */
+    .library-card.library-card--web { grid-template-columns:86px minmax(0,1fr); gap:18px; }
+    .library-resource-logo { position:relative; display:grid; place-items:center; width:86px; aspect-ratio:1; border-radius:50%; overflow:hidden; background:#fff; color:#233b47; text-decoration:none; isolation:isolate; box-sizing:border-box; transition:transform .18s; }
+    .library-resource-logo:hover,.library-resource-logo:focus-visible { transform:translateY(-2px); outline:2px solid var(--sand); outline-offset:3px; }
+    .library-resource-logo span { font:700 .85rem/1 var(--sans); }
+    .library-resource-logo img { position:absolute; inset:0; width:100%; height:100%; z-index:1; background:#fff; object-fit:contain; padding:15px; box-sizing:border-box; }
+    .library-resource-logo--gbif img { padding:0; object-fit:cover; }
+    @media(max-width:420px) { .library-card.library-card--web { grid-template-columns:64px minmax(0,1fr); gap:12px; } .library-resource-logo { width:64px; } .library-resource-logo img { padding:11px; } .library-resource-logo--gbif img { padding:0; } }
+    @media(prefers-reduced-motion:reduce) { .library-resource-logo { transition:none; } }
   </style>
   <link rel="canonical" href="https://batsca.org/materials/articles.html">
   <script type="application/ld+json">
@@ -119,8 +129,8 @@
                 <div class="library-links"><a class="library-pdf" href="https://batsukraine.org/wp-content/uploads/2020/01/%D0%9A%D0%BE%D0%B6%D1%83%D1%80%D0%B8%D0%BD%D0%B0_%D0%9F%D0%BE%D0%BB%D0%B5%D0%B2%D0%BE%D0%B9-%D0%BE%D0%BF%D1%80%D0%B5%D0%B4%D0%B5%D0%BB%D0%B8%D1%82%D0%B5%D0%BB%D1%8C-%D0%BB%D0%B5%D1%82%D1%83%D1%87%D0%B8%D1%85-%D0%BC%D1%8B%D1%88%D0%B5%D0%B9.pdf" target="_blank" rel="noopener noreferrer">PDF на Bats Ukraine ↗</a><a href="https://sablino.narod.ru/library/bats.htm" target="_blank" rel="noopener noreferrer">Читать на «Саблино» ↗</a></div>
               </div>
             </article>
-            <article class="library-card" style="--book-accent:#304b60">
-              <a class="library-cover" href="https://zmmu.msu.ru/bats/rusbats/rusbats.html" target="_blank" rel="noopener noreferrer" aria-label="Открыть: Рукокрылые России и сопредельных стран"><span class="library-cover__fallback" aria-hidden="true"><small class="cover-kind">Электронный справочник</small><strong>Рукокрылые России</strong><small class="cover-caption">Карточка издания</small></span></a>
+            <article class="library-card library-card--web" style="--book-accent:#304b60">
+              <a class="library-resource-logo" href="https://zmmu.msu.ru/bats/rusbats/rusbats.html" target="_blank" rel="noopener noreferrer" aria-label="Открыть: Рукокрылые России и сопредельных стран"><span aria-hidden="true">ЗММУ</span><img src="../images/library/zmmu-mark.svg" alt="" loading="lazy" decoding="async" data-logo-source="https://zmmu.msu.ru/"></a>
               <div class="library-copy">
                 <h3 class="library-title">Рукокрылые России и сопредельных стран</h3>
                 <p class="library-org">Борисенко А., Крускоп С. · Зоологический музей МГУ</p>
@@ -253,8 +263,8 @@
           </nav>
           <h3 id="lit-region">Все пять стран</h3>
           <div class="book-library">
-            <article class="library-card" style="--book-accent:#366158">
-              <a class="library-cover" href="https://www.gbif.org/dataset/c71d02ff-b756-4cc0-b089-d29ba9155619" target="_blank" rel="noopener noreferrer" aria-label="Открыть: Checklist of the mammals of Central Asia"><span class="library-cover__fallback" aria-hidden="true"><small class="cover-kind">Набор данных</small><strong>Mammals of Central Asia</strong><small>2026</small><small class="cover-caption">Карточка издания</small></span></a>
+            <article class="library-card library-card--web" style="--book-accent:#366158">
+              <a class="library-resource-logo library-resource-logo--gbif" href="https://www.gbif.org/dataset/c71d02ff-b756-4cc0-b089-d29ba9155619" target="_blank" rel="noopener noreferrer" aria-label="Открыть: Checklist of the mammals of Central Asia"><span aria-hidden="true">GBIF</span><img src="../images/library/gbif-mark.png" alt="" loading="lazy" decoding="async" data-logo-source="https://webcatalog.io/apps/gbif"></a>
               <div class="library-copy">
                 <h4 class="library-title" lang="en">Checklist of the mammals of Central Asia</h4>
                 <p class="library-org">Adzhigildyaev P. · 2026</p>
@@ -435,7 +445,7 @@
           <a class="library-back" href="#library-top">↑ К разделам</a>
         </section>
       </div>
-      <script>document.querySelectorAll('.library-cover img').forEach(function(img){function fallback(){img.hidden=true;img.style.display='none'}img.addEventListener('error',fallback);if(img.complete&&!img.naturalWidth)fallback()})</script>
+      <script>document.querySelectorAll('.library-cover img, .library-resource-logo img').forEach(function(img){function fallback(){img.hidden=true;img.style.display='none'}img.addEventListener('error',fallback);if(img.complete&&!img.naturalWidth)fallback()})</script>
     </article>
   </main>
 
