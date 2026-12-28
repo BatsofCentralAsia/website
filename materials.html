@@ -40,11 +40,12 @@
     .topic-tile__copy { display: flex; min-width: 0; flex-direction: column; gap: 6px; }
     .topic-tile__icon {
       display: grid; place-items: center; width: 100%; aspect-ratio: 1;
-      background: #11151a; border: 1px solid rgba(220,200,168,.16); border-radius: 12px;
-      overflow: hidden;
+      background: transparent; border: 0; overflow: visible;
     }
     .topic-tile__icon svg { display: block; width: 78%; height: 78%; }
-    .topic-tile__icon img { display:block; width:100%; height:100%; object-fit:contain; }
+    .topic-tile__icon img { display:block; width:100%; height:100%; object-fit:contain; mix-blend-mode:lighten; }
+    .topic-tiles--materials .topic-tile { --tile-icon-bg: var(--night-2); }
+    .topic-tiles--materials .topic-tile:hover, .topic-tiles--materials .topic-tile:focus-visible { --tile-icon-bg: var(--night-3); }
     @media (max-width: 860px) {
       .topic-tiles--materials .topic-tile { grid-template-columns: minmax(0,1fr) 66px; gap: 12px; padding: 18px; }
     }
@@ -80,28 +81,28 @@
             <span class="topic-tile__title">Строителям</span>
             <span class="topic-tile__description">Что делать, если при ремонте или сносе здания нашли летучих мышей.</span>
           </span>
-          <span class="topic-tile__icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#EAD7B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="#D7A15E" stroke="none" d="M12 37c0-12 7-21 17-23v-4h6v4c10 2 17 11 17 23z"/><path stroke="#655537" d="M25 16v15m14-15v15"/><path fill="#EAD7B7" stroke="none" d="M8 36h48v7H8z"/><path stroke="#A0A991" d="M15 49h34M15 55h34m-22-6v6m14-6v6"/></svg></span>
+          <span class="topic-tile__icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#EAD7B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="#D7A15E" stroke="none" d="M12 37c0-12 7-21 17-23v-4h6v4c10 2 17 11 17 23z"/><path stroke="#655537" d="M25 16v15m14-15v15"/><path fill="#EAD7B7" stroke="none" d="M8 36h48v7H8z"/><path stroke="#BAC5AC" d="M15 49h34M15 55h34m-22-6v6m14-6v6"/></svg></span>
         </a>
         <a class="topic-tile" href="materials/ornithologists.html">
           <span class="topic-tile__copy">
             <span class="topic-tile__title">Орнитологам</span>
             <span class="topic-tile__description">Как помочь летучей мыши, если она попала в орнитологическую сеть.</span>
           </span>
-          <span class="topic-tile__icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#EAD7B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path stroke="#8B9B7B" stroke-width="1.65" d="M7 32h50M7 40h50M7 48h50M7 56h50M13 30v26m10-26v26m10-26v26m10-26v26m10-26v26"/><path fill="#EAD7B7" stroke="none" d="M5 23c9 0 17 0 25-4 1-7 5-11 11-10 3 0 6 2 7 5l8 3-8 3c-1 7-7 12-16 12-6 0-10-2-15-3l-9 3 4-6z"/><path stroke="#A7804C" d="M23 23c8 2 13 1 17-3"/><circle cx="44" cy="14" r="1.3" fill="#11151A" stroke="none"/></svg></span>
+          <span class="topic-tile__icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#EAD7B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path stroke="#A9B998" stroke-width="1.65" d="M7 32h50M7 40h50M7 48h50M7 56h50M13 30v26m10-26v26m10-26v26m10-26v26m10-26v26"/><path fill="#EAD7B7" stroke="none" d="M5 23c9 0 17 0 25-4 1-7 5-11 11-10 3 0 6 2 7 5l8 3-8 3c-1 7-7 12-16 12-6 0-10-2-15-3l-9 3 4-6z"/><path stroke="#A7804C" d="M23 23c8 2 13 1 17-3"/><circle cx="44" cy="14" r="1.3" fill="#11151A" stroke="none"/></svg></span>
         </a>
         <a class="topic-tile" href="materials/wind-farms.html">
           <span class="topic-tile__copy">
             <span class="topic-tile__title">Ветропаркам</span>
             <span class="topic-tile__description">Как оценить и снизить риски для рукокрылых на ветроэлектростанциях.</span>
           </span>
-          <span class="topic-tile__icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#EAD7B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path stroke="#8B9B7B" d="M6 54c11-6 17-5 26 0 8-5 17-5 26 0"/><path fill="#EAD7B7" stroke="none" d="M29 29h5l2 25h-9zM33 27l-1-20c0-3 2-5 4-4l-1 24zm-2 1-19 10c-3 1-5 0-5-2l23-10zm3-1 17 8c3 2 2 5 0 5L33 30z"/><circle cx="32" cy="28" r="3.7" fill="#D7A15E" stroke="none"/><path fill="#D7A15E" stroke="none" d="M49 11c-3-2-5-3-8-3 2 2 3 4 4 6 2-1 3-1 4 1l2 3 2-3c1-2 2-2 4-1 1-2 2-4 4-6-3 0-6 1-8 3l-1-3-1 1-1-1z"/></svg></span>
+          <span class="topic-tile__icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#EAD7B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path stroke="#A9B998" d="M6 54c11-6 17-5 26 0 8-5 17-5 26 0"/><path fill="#EAD7B7" stroke="none" d="M29 29h5l2 25h-9zM33 27l-1-20c0-3 2-5 4-4l-1 24zm-2 1-19 10c-3 1-5 0-5-2l23-10zm3-1 17 8c3 2 2 5 0 5L33 30z"/><circle cx="32" cy="28" r="3.7" fill="#D7A15E" stroke="none"/><path fill="#D7A15E" stroke="none" d="M49 11c-3-2-5-3-8-3 2 2 3 4 4 6 2-1 3-1 4 1l2 3 2-3c1-2 2-2 4-1 1-2 2-4 4-6-3 0-6 1-8 3l-1-3-1 1-1-1z"/></svg></span>
         </a>
         <a class="topic-tile" href="materials/articles.html">
           <span class="topic-tile__copy">
             <span class="topic-tile__title">Специалистам</span>
             <span class="topic-tile__description">Научная литература о рукокрылых и Красные книги пяти стран Центральной Азии.</span>
           </span>
-          <span class="topic-tile__icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#EAD7B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path stroke="#8B9B7B" d="M12 15h23l8 8v28H12zM35 15v8h8M18 29h14m-14 6h12m-12 6h9"/><circle cx="42" cy="39" r="12" fill="#11151A" stroke="#EAD7B7" stroke-width="3"/><path stroke="#EAD7B7" stroke-width="5" d="m50 48 8 9"/><path fill="#D7A15E" stroke="none" d="M42 43c-2-4-5-5-8-4 0-3-2-5-4-7 4 0 8 2 11 4l1-3 1 3c3-2 7-4 11-4-2 2-4 4-4 7-3-1-6 0-8 4z"/></svg></span>
+          <span class="topic-tile__icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#EAD7B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path stroke="#A9B998" d="M12 15h23l8 8v28H12zM35 15v8h8M18 29h14m-14 6h12m-12 6h9"/><circle cx="42" cy="39" r="12" fill="var(--tile-icon-bg)" stroke="#EAD7B7" stroke-width="3"/><path stroke="#EAD7B7" stroke-width="5" d="m50 48 8 9"/><path fill="#D7A15E" stroke="none" d="M42 43c-2-4-5-5-8-4 0-3-2-5-4-7 4 0 8 2 11 4l1-3 1 3c3-2 7-4 11-4-2 2-4 4-4 7-3-1-6 0-8 4z"/></svg></span>
         </a>
         <a class="topic-tile" href="materials/veterinarians.html">
           <span class="topic-tile__copy">
@@ -116,6 +117,13 @@
             <span class="topic-tile__description">Куда обратиться за помощью, если вы нашли летучую мышь.</span>
           </span>
           <span class="topic-tile__icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#EAD7B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path stroke="#D7A15E" stroke-width="3" d="M9 36v10l12 10h11v-5c0-5-3-8-6-10l-7-5c-3-2-5 1-3 4l5 5m34-9v10L43 56H32v-5c0-5 3-8 6-10l7-5c3-2 5 1 3 4l-5 5"/><path fill="#EAD7B7" stroke="none" d="M32 36c-2-1-4-5-7-8-4-1-7-1-10 2-1-8-5-13-10-16 10 0 18 4 22 8l1-6 4 3 4-3 1 6c4-4 12-8 22-8-5 3-9 8-10 16-3-3-6-3-10-2-3 3-5 7-7 8z"/></svg></span>
+        </a>
+        <a class="topic-tile" href="materials/wildlife-websites.html">
+          <span class="topic-tile__copy">
+            <span class="topic-tile__title">Сайты о дикой природе в ЦА</span>
+            <span class="topic-tile__description">Каталоги видов, сообщества натуралистов и природоохранные проекты региона.</span>
+          </span>
+          <span class="topic-tile__icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#EAD7B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="25" stroke="#EAD7B7"/><path d="M7 32h50M32 7c-10 9-15 17-15 25m15-25c10 9 15 17 15 25M32 7v25" stroke="#A9B998"/><path fill="#D7A15E" stroke="none" d="m10 42 13-16 10 12 8-9 13 16-5 8-17 5-14-6z"/><path fill="#EAD7B7" stroke="none" d="m23 26 5 6-5-2-4 3zM41 29l5 6-5-2-4 2z"/><path stroke="#EAD7B7" d="M19 49c8-5 17-5 26 0"/></svg></span>
         </a>
         <a class="topic-tile" href="materials/apps.html">
           <span class="topic-tile__copy">
