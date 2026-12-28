@@ -17,9 +17,8 @@
     .wildlife-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
     .wildlife-card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--night-2);color:var(--text);text-decoration:none}
     .wildlife-card:hover,.wildlife-card:focus-visible{border-color:var(--sand);background:var(--night-3)}
-    .wildlife-logo{display:flex;align-items:center;justify-content:center;width:148px;max-width:100%;height:84px;box-sizing:border-box;padding:7px;border-radius:10px;background:#203744;overflow:hidden;margin-bottom:4px}
-    .wildlife-logo img{display:block;width:100%;height:100%;object-fit:contain}
-    .wildlife-logo--light{background:#f3f0e8}
+    .wildlife-logo{display:flex;align-items:center;justify-content:flex-start;width:148px;max-width:100%;height:84px;box-sizing:border-box;padding:7px 0;overflow:hidden;margin-bottom:4px}
+    .wildlife-logo img{display:block;width:100%;height:100%;object-fit:contain;object-position:left center}
     .wildlife-logo--icon img{width:32px;height:32px}
     .wildlife-card h3{font-size:1.35rem;color:var(--sand);margin:0;overflow-wrap:anywhere}
     .wildlife-card h3 span{font-family:var(--sans);font-size:.8em}
@@ -74,7 +73,7 @@
             <span class="wildlife-domain">birds.kz</span>
           </a>
           <a class="wildlife-card" href="https://mammals.kz/" target="_blank" rel="noopener noreferrer">
-            <span class="wildlife-logo wildlife-logo--light" aria-hidden="true"><img src="../images/wildlife-websites/mammals-kz.webp" alt="" width="134" height="70" loading="lazy" decoding="async"></span>
+            <span class="wildlife-logo" aria-hidden="true"><img src="../images/wildlife-websites/mammals-kz.webp" alt="" width="134" height="70" loading="lazy" decoding="async"></span>
             <h3>Млекопитающие Казахстана <span aria-hidden="true">↗</span></h3>
             <p>Сбор данных о распространении млекопитающих и подготовка атласа.</p>
             <span class="wildlife-domain">mammals.kz</span>
