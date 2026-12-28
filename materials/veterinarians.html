@@ -5,13 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ветврачам: материалы по ветеринарной помощи рукокрылым — BatsCA</title>
   <meta name="description" content="Материалы по диагностике, лечению и реабилитации рукокрылых.">
-  <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="#162D39">
   <link rel="stylesheet" href="../css/page.css?v=full-width-nav">
   <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
   <script>document.documentElement.classList.add('js')</script>
   <script src="../js/site.js?v=search-20261217" defer></script>
   <link rel="canonical" href="https://batsca.org/materials/veterinarians.html">
+  <style>
+    .book-library{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:28px 0 26px}
+    .library-card{display:grid;grid-template-columns:clamp(106px,11vw,146px) minmax(0,1fr);gap:20px;align-items:start;padding:20px;background:var(--night-2);border:1px solid var(--line);border-radius:16px;min-width:0}
+    .library-cover{position:relative;width:100%;aspect-ratio:3/4;display:block;overflow:hidden;background:var(--book-accent,#27424e);border-radius:5px 9px 9px 5px;box-shadow:0 5px 14px #0005;text-decoration:none;transition:transform .18s,box-shadow .18s;isolation:isolate}
+    .library-cover:hover,.library-cover:focus-visible{transform:translateY(-3px);box-shadow:0 9px 18px #0006;outline:2px solid var(--sand);outline-offset:3px}
+    .library-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--book-accent);z-index:1}
+    .library-cover__fallback{height:100%;padding:11px 8px;display:flex;flex-direction:column;justify-content:center;gap:9px;color:#f0e7d5;text-align:center;overflow-wrap:anywhere}
+    .library-cover__fallback strong{font:600 clamp(.85rem,1.2vw,1.1rem)/1.15 var(--serif)}
+    .library-cover__fallback small{font-size:.65rem;line-height:1.3}
+    .library-cover--document{background:#eae6da;color:#233b47}
+    .library-cover--document .library-cover__fallback{color:#233b47;justify-content:flex-start;padding-top:18px}
+    .library-cover--document .library-cover__fallback strong{font:700 .85rem/1.2 var(--sans);letter-spacing:.02em}
+    .library-cover__lines{height:44%;margin:6px 2px;background:repeating-linear-gradient(to bottom,#63747b88 0 1px,transparent 1px 10px);border:1px solid #63747b88;border-radius:2px}
+    .library-copy{min-width:0;display:flex;flex-direction:column;align-self:stretch;gap:7px}
+    .library-title{font:600 clamp(1.18rem,1.8vw,1.55rem)/1.13 var(--serif);color:var(--sand);margin:0;overflow-wrap:anywhere}
+    .library-org{font-size:.78rem;line-height:1.4;color:var(--muted);margin:0}
+    .library-meta{display:flex;flex-wrap:wrap;gap:5px 6px;margin:2px 0 0;padding:0;list-style:none}
+    .library-meta li{font-size:.72rem;line-height:1.35;padding:4px 7px;color:var(--text);border:1px solid #526779;border-radius:6px}
+    .library-meta .library-diet{border-color:#758969;color:#dbe5cd}
+    .library-description{font-size:.9rem;line-height:1.5;margin:2px 0;color:#e1d5c6}
+    .library-links{margin-top:auto;padding-top:7px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+    .library-links a{font-size:.82rem;font-weight:600}
+    .library-links .library-pdf{display:inline-flex;align-items:center;justify-content:center;padding:6px 11px;border-radius:7px;border:1px solid var(--sand);color:var(--sand);text-decoration:none}
+    .library-links .library-pdf:hover,.library-links .library-pdf:focus-visible{background:var(--sand);color:var(--night)}
+    .library-archive{color:#e1b981;font-size:.72rem;font-weight:600;letter-spacing:.035em}
+    .library-heading{font-size:1.5rem;color:var(--sand);margin:32px 0 0}
+    .book-library--reference{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
+    .library-safety{max-width:none;margin-top:18px;font-size:.86rem}
+    @media(max-width:900px){.book-library,.book-library--reference{grid-template-columns:1fr}.library-card{grid-template-columns:122px minmax(0,1fr);padding:16px;gap:16px}}
+    @media(max-width:420px){.library-card{grid-template-columns:90px minmax(0,1fr);gap:12px;padding:13px}.library-title{font-size:1.2rem}.library-meta li{font-size:.7rem}.library-cover__fallback{padding:8px 5px}.library-cover--document .library-cover__fallback strong{font-size:.66rem}}
+  </style>
 </head>
 <body>
   <header class="site-header" id="site-header"></header>
@@ -27,10 +57,85 @@
       </nav>
       <h1>Ветврачам</h1>
       <p class="lead">Материалы по диагностике, лечению и реабилитации рукокрылых.</p>
-      <div class="prose">
-        <p><em>Раздел наполняется — здесь будут размещены ветеринарные руководства и научные публикации о здоровье рукокрылых.</em></p>
-        <p><a href="rehabilitation.html">Каталог реабилитационных центров</a></p>
-      </div>
+      <h2 class="library-heading">Руководства по лечению и реабилитации</h2>
+      <section class="book-library" aria-label="Руководства по лечению и реабилитации">
+        <article class="library-card" style="--book-accent:#254868">
+          <a class="library-cover" href="https://batworldstore.org/products/the-rehabilitation-and-captive-care-of-insectivorous-bats-1" target="_blank" rel="noopener noreferrer" aria-label="Открыть: The Rehabilitation and Captive Care of Insectivorous Bats">
+            <span class="library-cover__fallback" aria-hidden="true"><strong>Insectivorous Bats</strong><small>Amanda Lollar</small></span>
+            <img src="https://batworldstore.org/cdn/shop/files/2023-RehabBookcover_6313c138-93c0-4119-ae50-36b722f9995f_1024x1024.jpg?v=1697565945" alt="Обложка: The Rehabilitation and Captive Care of Insectivorous Bats" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+          </a>
+          <div class="library-copy">
+            
+            <h3 class="library-title" lang="en">The Rehabilitation and Captive Care of Insectivorous Bats</h3>
+            <p class="library-org">Amanda Lollar · Bat World Sanctuary · 2023</p>
+            <ul class="library-meta" aria-label="Характеристики издания"><li>США</li><li>Английский</li><li class="library-diet">Насекомоядные</li></ul>
+            <p class="library-description">Обширное руководство по диагностике, травмам, лечению, кормлению и содержанию.</p>
+            <div class="library-links"><a href="https://batworldstore.org/products/the-rehabilitation-and-captive-care-of-insectivorous-bats-1" target="_blank" rel="noopener noreferrer">Сайт издания ↗</a><a class="library-pdf" href="https://batworld.org/wp-content/uploads/2025/06/The-Rehabilitation-and-Captive-Care-of-Insectivorous-Bats-2023-download.pdf" target="_blank" rel="noopener noreferrer">PDF · бесплатно ↗</a></div>
+          </div>
+        </article>
+        <article class="library-card" style="--book-accent:#392f60">
+          <a class="library-cover" href="https://www.bats.org.uk/resources/guidance-for-professionals/bat-care-guidelines-a-guide-to-bat-care-for-rehabilitators" target="_blank" rel="noopener noreferrer" aria-label="Открыть: Bat Care Guidelines">
+            <span class="library-cover__fallback" aria-hidden="true"><strong>Bat Care Guidelines</strong><small>Bat Conservation Trust</small></span>
+            <img src="https://cdn.bats.org.uk/uploads/images/Bat-care-guidelines-cover.png?v=1746798727" alt="Обложка: Bat Care Guidelines" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+          </a>
+          <div class="library-copy">
+            
+            <h3 class="library-title" lang="en">Bat Care Guidelines</h3>
+            <p class="library-org">Bat Conservation Trust · 2-е изд., 2016</p>
+            <ul class="library-meta" aria-label="Характеристики издания"><li>Великобритания</li><li>Английский</li><li class="library-diet">Насекомоядные</li></ul>
+            <p class="library-description">Первая помощь, частые заболевания, уход, реабилитация и выпуск.</p>
+            <div class="library-links"><a href="https://www.bats.org.uk/resources/guidance-for-professionals/bat-care-guidelines-a-guide-to-bat-care-for-rehabilitators" target="_blank" rel="noopener noreferrer">Сайт издания ↗</a><a class="library-pdf" href="https://cdn.bats.org.uk/uploads/images/Photo-Gallery/Bat-Care/Bat_Care_Guidelines_2016_final.pdf?v=1617818054" target="_blank" rel="noopener noreferrer">PDF · бесплатно ↗</a></div>
+          </div>
+        </article>
+        <article class="library-card" style="--book-accent:#685e45">
+          <a class="library-cover" href="https://batsukraine.org/guide-for-bat-rehabilitation-ua/" target="_blank" rel="noopener noreferrer" aria-label="Открыть: Посібник з реабілітації кажанів">
+            <span class="library-cover__fallback" aria-hidden="true"><strong>Посібник з реабілітації кажанів</strong><small>Украинский центр реабилитации рукокрылых</small></span>
+            <img src="../images/library/ukraine-bat-rehabilitation-2021.jpg" alt="Обложка: Посібник з реабілітації кажанів" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+          </a>
+          <div class="library-copy">
+            
+            <h3 class="library-title" lang="uk">Посібник з реабілітації кажанів</h3>
+            <p class="library-org">Украинский центр реабилитации рукокрылых · 2021</p>
+            <ul class="library-meta" aria-label="Характеристики издания"><li>Украина</li><li>Украинский</li><li class="library-diet">Насекомоядные</li></ul>
+            <p class="library-description">Лечение, зимовка, выкармливание детёнышей и выпуск.</p>
+            <div class="library-links"><a href="https://batsukraine.org/guide-for-bat-rehabilitation-ua/" target="_blank" rel="noopener noreferrer">Сайт издания ↗</a><a class="library-pdf" href="https://batsukraine.org/wp-content/uploads/2021/04/Manual_for_bat_rehabilitation_ua.pdf" target="_blank" rel="noopener noreferrer">PDF · бесплатно ↗</a></div>
+          </div>
+        </article>
+        <article class="library-card" style="--book-accent:#35534d">
+          <a class="library-cover" href="https://www.environment.nsw.gov.au/publications/initial-treatment-and-care-guidelines-rescued-flying-foxes" target="_blank" rel="noopener noreferrer" aria-label="Открыть: Initial Treatment and Care Guidelines for Rescued Flying-foxes">
+            <span class="library-cover__fallback" aria-hidden="true"><strong>Flying-foxes</strong><small>Правительство Нового Южного Уэльса</small></span>
+            <img src="https://www.environment.nsw.gov.au/sites/default/files/pdfpreview/40546-flying-foxes-initial-treatment-care-guidelines-210417.png" alt="Обложка: Initial Treatment and Care Guidelines for Rescued Flying-foxes" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+          </a>
+          <div class="library-copy">
+            
+            <h3 class="library-title" lang="en">Initial Treatment and Care Guidelines for Rescued Flying-foxes</h3>
+            <p class="library-org">Правительство Нового Южного Уэльса · 2021</p>
+            <ul class="library-meta" aria-label="Характеристики издания"><li>Австралия</li><li>Английский</li><li class="library-diet">Плодоядные и нектароядные (Pteropus)</li></ul>
+            <p class="library-description">Первичный осмотр, стабилизация и помощь при травмах летучих лисиц.</p>
+            <div class="library-links"><a href="https://www.environment.nsw.gov.au/publications/initial-treatment-and-care-guidelines-rescued-flying-foxes" target="_blank" rel="noopener noreferrer">Сайт издания ↗</a><a class="library-pdf" href="https://www.environment.nsw.gov.au/sites/default/files/flying-foxes-initial-treatment-care-guidelines-210417.pdf" target="_blank" rel="noopener noreferrer">PDF · бесплатно ↗</a></div>
+          </div>
+        </article>
+      </section>
+      <h2 class="library-heading">Фармакология</h2>
+      <section class="book-library book-library--reference" aria-label="Фармакологические материалы">
+        <article class="library-card" style="--book-accent:#2d4f59">
+          <a class="library-cover library-cover--document" href="https://batworld.org/wp-content/uploads/2011/07/2011-medications.pdf" target="_blank" rel="noopener noreferrer" aria-label="Открыть: Medications — Standards and Medical Management for Captive Insectivorous Bats">
+            <span class="library-cover__fallback" aria-hidden="true"><strong>MEDICATIONS</strong><small>Bat World Sanctuary · 2011</small><span class="library-cover__lines"></span></span>
+            
+          </a>
+          <div class="library-copy">
+            <span class="library-archive">Архивный справочник · 2011</span>
+            <h3 class="library-title" lang="en">Medications — Standards and Medical Management for Captive Insectivorous Bats</h3>
+            <p class="library-org">Amanda Lollar · Bat World Sanctuary · 2011</p>
+            <ul class="library-meta" aria-label="Характеристики издания"><li>США</li><li>Английский</li><li class="library-diet">Насекомоядные</li></ul>
+            <p class="library-description">Архивная таблица препаратов. Дозировки требуют проверки по современным источникам и назначения ветврача.</p>
+            <div class="library-links"><a class="library-pdf" href="https://batworld.org/wp-content/uploads/2011/07/2011-medications.pdf" target="_blank" rel="noopener noreferrer">PDF · бесплатно ↗</a></div>
+          </div>
+        </article>
+      </section>
+      <p class="note library-safety">Материалы предназначены для ветеринарных специалистов и подготовленных реабилитологов. Рекомендации, особенно дозировки, зависят от вида, состояния животного и актуальных клинических данных. Работа с рукокрылыми требует соблюдения мер биобезопасности.</p>
+      <p><a href="rehabilitation.html">Каталог реабилитационных центров</a></p>
+      <script>document.querySelectorAll('.library-cover img').forEach(function(img){function fallback(){img.hidden=true;img.style.display='none'}img.addEventListener('error',fallback);if(img.complete&&!img.naturalWidth)fallback()})</script>
     </article>
   </main>
 
