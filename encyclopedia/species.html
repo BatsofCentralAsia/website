@@ -76,12 +76,9 @@
       background:transparent; color:var(--sand); transition:background .2s,border-color .2s;
     }
     .genus-diagnosis summary::-webkit-details-marker { display:none }
-    .genus-diagnosis summary::after {
-      content:""; width:9px; height:9px; border:solid currentColor; border-width:0 1.6px 1.6px 0;
-      transform:translateY(-2px) rotate(45deg); transition:transform .2s;
-    }
-    .genus-diagnosis[open] summary::after { transform:translateY(2px) rotate(225deg) }
-    .genus-diagnosis summary:is(:hover,:focus-visible), .genus-diagnosis[open] summary { color:var(--text); background:var(--night-2); border-color:var(--sand) }
+    .genus-diagnosis summary .diagnosis-ear { display:block; width:25px; height:25px; overflow:visible }
+    .genus-diagnosis summary:is(:hover,:focus-visible) { color:var(--text); background:var(--night-2); border-color:var(--sand) }
+    .genus-diagnosis[open] summary { color:var(--night); background:var(--sand); border-color:var(--sand) }
     .genus-diagnosis summary:focus-visible { outline:2px solid var(--sand); outline-offset:3px }
     .genus-diagnosis-panel {
       margin-top:10px; padding:12px 16px; border-left:2px solid var(--sand); border-radius:0 8px 8px 0;
@@ -94,7 +91,7 @@
       .genus-title { min-height:44px; padding-right:52px }
       .genus-diagnosis summary { width:44px; height:44px }
     }
-    @media(prefers-reduced-motion:reduce) { .genus-diagnosis summary, .genus-diagnosis summary::after { transition:none } }
+    @media(prefers-reduced-motion:reduce) { .genus-diagnosis summary { transition:none } }
     .genus .species-grid { margin:0; grid-template-columns:repeat(auto-fit,minmax(min(100%,254px),1fr)) }
     .genus .species-card { min-width:0; overflow-wrap:anywhere }
     .catalog-results { container-type:inline-size }
@@ -216,7 +213,6 @@
 
       <div class="note catalog-note">
         <p><span class="redbook-key" aria-hidden="true">KZ</span> Красная метка страны означает запись в её Красной книге. Подробности — на странице вида.</p>
-        <p>Стрелка справа от названия рода раскрывает его определительные признаки. Приведены характерные признаки родов, представленных в Центральной Азии. Для надёжного определения сходных таксонов необходима оценка совокупности морфологических признаков, а иногда и генетических данных.</p>
       </div>
       <div class="catalog-layout">
         <nav class="group-nav" aria-label="Роды рукокрылых">
@@ -261,7 +257,7 @@
             <div class="genus-heading">
               <h2 class="genus-title" id="rhinolophus-title">Подковоносы <i lang="la">Rhinolophus</i></h2>
               <details class="genus-diagnosis" name="genus-diagnosis">
-                <summary aria-label="Определительные признаки рода Rhinolophus" title="Определительные признаки"><span class="visually-hidden">Определительные признаки</span></summary>
+                <summary aria-label="Определительные признаки рода Rhinolophus" title="Определительные признаки"><span class="visually-hidden">Определительные признаки</span><svg class="diagnosis-ear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.4 21.5C5.5 20.5 3.5 17 4.1 12.4 4.8 7.3 9.2 3.6 16.2 2.2c2.7 4 4 8.3 3.7 12.1-.3 4.2-2.8 7-6.2 7.5-1.2.2-2.3.1-3.3-.3Z"/><path d="M7.4 15.5c.3-4 3.1-7.6 7.5-10.1"/><path d="M10.6 21.5c.1-4.8 2.1-8.4 5.1-10.7.2 4.1-.6 8.1-2.4 10.8" fill="currentColor"/></svg></summary>
                 <div class="genus-diagnosis-panel"><p>На морде развит сложный носовой листок: подковообразная пластинка, седло, соединительный отросток и ланцет. Козелок отсутствует, противокозелок хорошо развит.</p></div>
               </details>
             </div>
@@ -347,7 +343,7 @@
             <div class="genus-heading">
               <h2 class="genus-title" id="tadarida-title">Складчатогубы <i lang="la">Tadarida</i></h2>
               <details class="genus-diagnosis" name="genus-diagnosis">
-                <summary aria-label="Определительные признаки рода Tadarida" title="Определительные признаки"><span class="visually-hidden">Определительные признаки</span></summary>
+                <summary aria-label="Определительные признаки рода Tadarida" title="Определительные признаки"><span class="visually-hidden">Определительные признаки</span><svg class="diagnosis-ear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.4 21.5C5.5 20.5 3.5 17 4.1 12.4 4.8 7.3 9.2 3.6 16.2 2.2c2.7 4 4 8.3 3.7 12.1-.3 4.2-2.8 7-6.2 7.5-1.2.2-2.3.1-3.3-.3Z"/><path d="M7.4 15.5c.3-4 3.1-7.6 7.5-10.1"/><path d="M10.6 21.5c.1-4.8 2.1-8.4 5.1-10.7.2 4.1-.6 8.1-2.4 10.8" fill="currentColor"/></svg></summary>
                 <div class="genus-diagnosis-panel"><p>Около половины хвоста выступает за свободный край межбедренной перепонки (у <i lang="la">T. teniotis</i>). Верхняя губа образует глубокие складки; ушные раковины широкие, направлены вперёд, с развитым противокозелком.</p></div>
               </details>
             </div>
@@ -370,7 +366,7 @@
             <div class="genus-heading">
               <h2 class="genus-title" id="miniopterus-title">Длиннокрылы <i lang="la">Miniopterus</i></h2>
               <details class="genus-diagnosis" name="genus-diagnosis">
-                <summary aria-label="Определительные признаки рода Miniopterus" title="Определительные признаки"><span class="visually-hidden">Определительные признаки</span></summary>
+                <summary aria-label="Определительные признаки рода Miniopterus" title="Определительные признаки"><span class="visually-hidden">Определительные признаки</span><svg class="diagnosis-ear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.4 21.5C5.5 20.5 3.5 17 4.1 12.4 4.8 7.3 9.2 3.6 16.2 2.2c2.7 4 4 8.3 3.7 12.1-.3 4.2-2.8 7-6.2 7.5-1.2.2-2.3.1-3.3-.3Z"/><path d="M7.4 15.5c.3-4 3.1-7.6 7.5-10.1"/><path d="M10.6 21.5c.1-4.8 2.1-8.4 5.1-10.7.2 4.1-.6 8.1-2.4 10.8" fill="currentColor"/></svg></summary>
                 <div class="genus-diagnosis-panel"><p>Лоб выпуклый, морда укороченная; ушные раковины короткие, не выступают или едва выступают над контуром головы. Вторая фаланга III пальца крыла приблизительно втрое длиннее первой и в покое подгибается к внутренней стороне крыла.</p></div>
               </details>
             </div>
@@ -393,7 +389,7 @@
             <div class="genus-heading">
               <h2 class="genus-title" id="myotis-title">Ночницы <i lang="la">Myotis</i></h2>
               <details class="genus-diagnosis" name="genus-diagnosis">
-                <summary aria-label="Определительные признаки рода Myotis" title="Определительные признаки"><span class="visually-hidden">Определительные признаки</span></summary>
+                <summary aria-label="Определительные признаки рода Myotis" title="Определительные признаки"><span class="visually-hidden">Определительные признаки</span><svg class="diagnosis-ear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.4 21.5C5.5 20.5 3.5 17 4.1 12.4 4.8 7.3 9.2 3.6 16.2 2.2c2.7 4 4 8.3 3.7 12.1-.3 4.2-2.8 7-6.2 7.5-1.2.2-2.3.1-3.3-.3Z"/><path d="M7.4 15.5c.3-4 3.1-7.6 7.5-10.1"/><path d="M10.6 21.5c.1-4.8 2.1-8.4 5.1-10.7.2 4.1-.6 8.1-2.4 10.8" fill="currentColor"/></svg></summary>
                 <div class="genus-diagnosis-panel"><p>Козелок обычно удлинённый, ланцетовидный; эпиблема (лопасть позади шпоры) отсутствует или слабо выражена. Характерны три премоляра на каждой стороне верхней и нижней челюстей, передние два обычно значительно меньше заднего.</p></div>
               </details>
             </div>
@@ -516,7 +512,7 @@
             <div class="genus-heading">
               <h2 class="genus-title" id="murina-title">Трубконосы <i lang="la">Murina</i></h2>
               <details class="genus-diagnosis" name="genus-diagnosis">
-                <summary aria-label="Определительные признаки рода Murina" title="Определительные признаки"><span class="visually-hidden">Определительные признаки</span></summary>
+                <summary aria-label="Определительные признаки рода Murina" title="Определительные признаки"><span class="visually-hidden">Определительные признаки</span><svg class="diagnosis-ear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.4 21.5C5.5 20.5 3.5 17 4.1 12.4 4.8 7.3 9.2 3.6 16.2 2.2c2.7 4 4 8.3 3.7 12.1-.3 4.2-2.8 7-6.2 7.5-1.2.2-2.3.1-3.3-.3Z"/><path d="M7.4 15.5c.3-4 3.1-7.6 7.5-10.1"/><path d="M10.6 21.5c.1-4.8 2.1-8.4 5.1-10.7.2 4.1-.6 8.1-2.4 10.8" fill="currentColor"/></svg></summary>
                 <div class="genus-diagnosis-panel"><p>Ноздри выступают над поверхностью морды в виде коротких трубок, отверстия направлены в стороны (латерально). Козелок узкий, ланцетовидный. Дорсальная поверхность межбедренной перепонки и задние конечности заметно опушены.</p></div>
               </details>
             </div>
@@ -533,7 +529,7 @@
             <div class="genus-heading">
               <h2 class="genus-title" id="barbastella-title">Широкоушки <i lang="la">Barbastella</i></h2>
               <details class="genus-diagnosis" name="genus-diagnosis">
-                <summary aria-label="Определительные признаки рода Barbastella" title="Определительные признаки"><span class="visually-hidden">Определительные признаки</span></summary>
+                <summary aria-label="Определительные признаки рода Barbastella" title="Определительные признаки"><span class="visually-hidden">Определительные признаки</span><svg class="diagnosis-ear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.4 21.5C5.5 20.5 3.5 17 4.1 12.4 4.8 7.3 9.2 3.6 16.2 2.2c2.7 4 4 8.3 3.7 12.1-.3 4.2-2.8 7-6.2 7.5-1.2.2-2.3.1-3.3-.3Z"/><path d="M7.4 15.5c.3-4 3.1-7.6 7.5-10.1"/><path d="M10.6 21.5c.1-4.8 2.1-8.4 5.1-10.7.2 4.1-.6 8.1-2.4 10.8" fill="currentColor"/></svg></summary>
                 <div class="genus-diagnosis-panel"><p>Ушные раковины широкие, относительно короткие, соединены у основания кожистой перемычкой на лбу. Ноздри открываются дорсально и латерально, между боковыми вздутиями морды. Козелок удлинённый, ланцетовидный.</p></div>
               </details>
             </div>
@@ -556,7 +552,7 @@
             <div class="genus-heading">
               <h2 class="genus-title" id="plecotus-title">Ушаны <i lang="la">Plecotus</i></h2>
               <details class="genus-diagnosis" name="genus-diagnosis">
-                <summary aria-label="Определительные признаки рода Plecotus" title="Определительные признаки"><span class="visually-hidden">Определительные признаки</span></summary>
+                <summary aria-label="Определительные признаки рода Plecotus" title="Определительные признаки"><span class="visually-hidden">Определительные признаки</span><svg class="diagnosis-ear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.4 21.5C5.5 20.5 3.5 17 4.1 12.4 4.8 7.3 9.2 3.6 16.2 2.2c2.7 4 4 8.3 3.7 12.1-.3 4.2-2.8 7-6.2 7.5-1.2.2-2.3.1-3.3-.3Z"/><path d="M7.4 15.5c.3-4 3.1-7.6 7.5-10.1"/><path d="M10.6 21.5c.1-4.8 2.1-8.4 5.1-10.7.2 4.1-.6 8.1-2.4 10.8" fill="currentColor"/></svg></summary>
                 <div class="genus-diagnosis-panel"><p>Ушные раковины с многочисленными поперечными складками; их длина близка к длине предплечья и у ряда видов составляет около ¾ длины головы и туловища (без хвоста). Основания ушей соединены узкой кожистой перемычкой на лбу. Козелок длинный, заострённый.</p></div>
               </details>
             </div>
@@ -602,7 +598,7 @@
             <div class="genus-heading">
               <h2 class="genus-title" id="otonycteris-title">Стрелоухи <i lang="la">Otonycteris</i></h2>
               <details class="genus-diagnosis" name="genus-diagnosis">
-                <summary aria-label="Определительные признаки рода Otonycteris" title="Определительные признаки"><span class="visually-hidden">Определительные признаки</span></summary>
+                <summary aria-label="Определительные признаки рода Otonycteris" title="Определительные признаки"><span class="visually-hidden">Определительные признаки</span><svg class="diagnosis-ear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.4 21.5C5.5 20.5 3.5 17 4.1 12.4 4.8 7.3 9.2 3.6 16.2 2.2c2.7 4 4 8.3 3.7 12.1-.3 4.2-2.8 7-6.2 7.5-1.2.2-2.3.1-3.3-.3Z"/><path d="M7.4 15.5c.3-4 3.1-7.6 7.5-10.1"/><path d="M10.6 21.5c.1-4.8 2.1-8.4 5.1-10.7.2 4.1-.6 8.1-2.4 10.8" fill="currentColor"/></svg></summary>
                 <div class="genus-diagnosis-panel"><p>Крупные гладконосые с длиной предплечья обычно более 55 мм. Ушные раковины длинные, но, в отличие от ушанов, не соединены кожистой перемычкой. Козелок ланцетовидный; светлая шерсть контрастирует с оголённой лицевой частью.</p></div>
               </details>
             </div>
@@ -625,7 +621,7 @@
             <div class="genus-heading">
               <h2 class="genus-title" id="cnephaeus-title">Кожаны <i lang="la">Cnephaeus</i></h2>
               <details class="genus-diagnosis" name="genus-diagnosis">
-                <summary aria-label="Определительные признаки рода Cnephaeus" title="Определительные признаки"><span class="visually-hidden">Определительные признаки</span></summary>
+                <summary aria-label="Определительные признаки рода Cnephaeus" title="Определительные признаки"><span class="visually-hidden">Определительные признаки</span><svg class="diagnosis-ear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.4 21.5C5.5 20.5 3.5 17 4.1 12.4 4.8 7.3 9.2 3.6 16.2 2.2c2.7 4 4 8.3 3.7 12.1-.3 4.2-2.8 7-6.2 7.5-1.2.2-2.3.1-3.3-.3Z"/><path d="M7.4 15.5c.3-4 3.1-7.6 7.5-10.1"/><path d="M10.6 21.5c.1-4.8 2.1-8.4 5.1-10.7.2 4.1-.6 8.1-2.4 10.8" fill="currentColor"/></svg></summary>
                 <div class="genus-diagnosis-panel"><p>Морда относительно массивная, козелок прямой, удлинённый. Эпиблема обычно узкая, без выраженной поперечной перегородки. На каждой стороне верхней челюсти один премоляр (малые верхние премоляры отсутствуют).</p></div>
               </details>
             </div>
@@ -678,7 +674,7 @@
             <div class="genus-heading">
               <h2 class="genus-title" id="vespertilio-title">Двухцветные кожаны <i lang="la">Vespertilio</i></h2>
               <details class="genus-diagnosis" name="genus-diagnosis">
-                <summary aria-label="Определительные признаки рода Vespertilio" title="Определительные признаки"><span class="visually-hidden">Определительные признаки</span></summary>
+                <summary aria-label="Определительные признаки рода Vespertilio" title="Определительные признаки"><span class="visually-hidden">Определительные признаки</span><svg class="diagnosis-ear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.4 21.5C5.5 20.5 3.5 17 4.1 12.4 4.8 7.3 9.2 3.6 16.2 2.2c2.7 4 4 8.3 3.7 12.1-.3 4.2-2.8 7-6.2 7.5-1.2.2-2.3.1-3.3-.3Z"/><path d="M7.4 15.5c.3-4 3.1-7.6 7.5-10.1"/><path d="M10.6 21.5c.1-4.8 2.1-8.4 5.1-10.7.2 4.1-.6 8.1-2.4 10.8" fill="currentColor"/></svg></summary>
                 <div class="genus-diagnosis-panel"><p>Козелок короткий, булавовидный; эпиблема хорошо развита, с поперечной хрящевой перегородкой. Волосы спины с тёмными основаниями и светлыми вершинами образуют серебристую рябь; брюхо светлее спины.</p></div>
               </details>
             </div>
@@ -701,7 +697,7 @@
             <div class="genus-heading">
               <h2 class="genus-title" id="hypsugo-title">Кожановидные нетопыри <i lang="la">Hypsugo</i></h2>
               <details class="genus-diagnosis" name="genus-diagnosis">
-                <summary aria-label="Определительные признаки рода Hypsugo" title="Определительные признаки"><span class="visually-hidden">Определительные признаки</span></summary>
+                <summary aria-label="Определительные признаки рода Hypsugo" title="Определительные признаки"><span class="visually-hidden">Определительные признаки</span><svg class="diagnosis-ear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.4 21.5C5.5 20.5 3.5 17 4.1 12.4 4.8 7.3 9.2 3.6 16.2 2.2c2.7 4 4 8.3 3.7 12.1-.3 4.2-2.8 7-6.2 7.5-1.2.2-2.3.1-3.3-.3Z"/><path d="M7.4 15.5c.3-4 3.1-7.6 7.5-10.1"/><path d="M10.6 21.5c.1-4.8 2.1-8.4 5.1-10.7.2 4.1-.6 8.1-2.4 10.8" fill="currentColor"/></svg></summary>
                 <div class="genus-diagnosis-panel"><p>Козелок сравнительно короткий и широкий. У <i lang="la">H. savii</i> эпиблема узкая, без поперечной перегородки. Малый верхний премоляр часто редуцирован и смещён внутрь зубного ряда, иногда отсутствует; нижние моляры миотодонтного типа.</p></div>
               </details>
             </div>
@@ -737,7 +733,7 @@
             <div class="genus-heading">
               <h2 class="genus-title" id="pipistrellus-title">Нетопыри <i lang="la">Pipistrellus</i></h2>
               <details class="genus-diagnosis" name="genus-diagnosis">
-                <summary aria-label="Определительные признаки рода Pipistrellus" title="Определительные признаки"><span class="visually-hidden">Определительные признаки</span></summary>
+                <summary aria-label="Определительные признаки рода Pipistrellus" title="Определительные признаки"><span class="visually-hidden">Определительные признаки</span><svg class="diagnosis-ear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.4 21.5C5.5 20.5 3.5 17 4.1 12.4 4.8 7.3 9.2 3.6 16.2 2.2c2.7 4 4 8.3 3.7 12.1-.3 4.2-2.8 7-6.2 7.5-1.2.2-2.3.1-3.3-.3Z"/><path d="M7.4 15.5c.3-4 3.1-7.6 7.5-10.1"/><path d="M10.6 21.5c.1-4.8 2.1-8.4 5.1-10.7.2 4.1-.6 8.1-2.4 10.8" fill="currentColor"/></svg></summary>
                 <div class="genus-diagnosis-panel"><p>Козелок продолговатый, с округлой вершиной, обычно слегка изогнут вперёд. Эпиблема развита, с поперечной хрящевой перегородкой. Малый верхний премоляр обычно сохранён; нижние моляры никталодонтного типа.</p></div>
               </details>
             </div>
@@ -781,7 +777,7 @@
             <div class="genus-heading">
               <h2 class="genus-title" id="nyctalus-title">Вечерницы <i lang="la">Nyctalus</i></h2>
               <details class="genus-diagnosis" name="genus-diagnosis">
-                <summary aria-label="Определительные признаки рода Nyctalus" title="Определительные признаки"><span class="visually-hidden">Определительные признаки</span></summary>
+                <summary aria-label="Определительные признаки рода Nyctalus" title="Определительные признаки"><span class="visually-hidden">Определительные признаки</span><svg class="diagnosis-ear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.4 21.5C5.5 20.5 3.5 17 4.1 12.4 4.8 7.3 9.2 3.6 16.2 2.2c2.7 4 4 8.3 3.7 12.1-.3 4.2-2.8 7-6.2 7.5-1.2.2-2.3.1-3.3-.3Z"/><path d="M7.4 15.5c.3-4 3.1-7.6 7.5-10.1"/><path d="M10.6 21.5c.1-4.8 2.1-8.4 5.1-10.7.2 4.1-.6 8.1-2.4 10.8" fill="currentColor"/></svg></summary>
                 <div class="genus-diagnosis-panel"><p>Козелок грибовидный: узкий у основания и расширенный дистально. Крылья длинные и узкие; пятый палец относительно укорочен. Подмышечная область крыловой перепонки выраженно опушена.</p></div>
               </details>
             </div>
