@@ -10,7 +10,7 @@
 <main class="wrap"><div class="left">
 <section class="card"><h2>1. Точки наблюдений</h2><div class="field"><label for="project">Проект</label><input class="control" id="project" placeholder="Название проекта"></div><div class="field"><label for="name">Название точки</label><input class="control" id="name" placeholder="BD01"></div><div class="two"><div class="field"><label for="lat">Широта</label><input class="control" id="lat" inputmode="decimal" placeholder="41.2995"></div><div class="field"><label for="lon">Долгота</label><input class="control" id="lon" inputmode="decimal" placeholder="69.2401"></div></div><button id="addPoint" class="btn full">Добавить точку</button>
 <div class="row" style="margin-top:9px"><button id="importCsv" class="btn grow">Импорт CSV</button><button id="template" class="btn small">Шаблон ↓</button></div><input id="csvFile" type="file" accept=".csv,.tsv,.txt" hidden><div class="hint" style="margin-top:8px">project, point_name, lat, lon; необязательно timezone. Можно импортировать CSV из BatsCA Coordinates.</div></section>
-<section class="card"><h2>2. Период и время</h2><div class="two"><div class="field"><label for="start">Начало</label><input class="control" id="start" type="date" required></div><div class="field"><label for="end">Конец включительно</label><input class="control" id="end" type="date" required></div></div><div class="field"><label for="timezone">Часовой пояс IANA</label><input id="timezone" class="control" value="Asia/Tashkent" list="zone-list"><datalist id="zone-list"><option value="Asia/Tashkent"><option value="Asia/Almaty"><option value="Asia/Bishkek"><option value="Asia/Dushanbe"><option value="Asia/Ashgabat"><option value="UTC"><option value="Europe/Moscow"></datalist><span class="hint">Применяется к точкам без собственного timezone в CSV. Исходные UTC-метки сохраняются.</span></div><div class="field"><label for="mode">Фильтр времени</label><select class="control" id="mode"><option value="all">Все часы</option><option value="day">Только день</option><option value="night">Только ночь</option><option value="bat" selected>Bat Night — ±1 ч к ночи</option></select><span class="hint">Восход/закат рассчитываются по координатам и стандартному горизонту (приближённо, без учёта рельефа). В Bat Night включаются часы от 1 ч до заката до 1 ч после восхода.</span></div></section>
+<section class="card"><h2>2. Период и время</h2><div class="two"><div class="field"><label for="start">Начало</label><input class="control" id="start" type="date" required></div><div class="field"><label for="end">Конец включительно</label><input class="control" id="end" type="date" required></div></div><div class="field"><label for="timezone">Часовой пояс IANA</label><input id="timezone" class="control" value="Asia/Tashkent" list="zone-list"><datalist id="zone-list"><option value="Asia/Tashkent"><option value="Asia/Almaty"><option value="Asia/Qostanay"><option value="Asia/Qyzylorda"><option value="Asia/Aqtobe"><option value="Asia/Aqtau"><option value="Asia/Atyrau"><option value="Asia/Oral"><option value="Asia/Bishkek"><option value="Asia/Dushanbe"><option value="Asia/Ashgabat"><option value="UTC"><option value="Europe/Moscow"><option value="Etc/GMT-5" label="Фиксированный UTC+5"><option value="Etc/GMT-6" label="Фиксированный UTC+6"></datalist><span class="hint">Для точек без собственного timezone в CSV. Даты и время переводятся из UTC по правилам выбранного пояса на дату наблюдения, включая летнее/зимнее время. В CSV есть исходное UTC, местное время и смещение UTC. При повторении часа ориентируйтесь на UTC или время со смещением. Если прибор работал с фиксированным UTC+5 или UTC+6 без перевода часов, выберите Etc/GMT-5 или Etc/GMT-6 соответственно.</span></div><div class="field"><label for="mode">Фильтр времени</label><select class="control" id="mode"><option value="all">Все часы</option><option value="day">Только день</option><option value="night">Только ночь</option><option value="bat" selected>Bat Night — ±1 ч к ночи</option></select><span class="hint">Восход/закат рассчитываются по координатам и стандартному горизонту (приближённо, без учёта рельефа). В Bat Night включаются часы от 1 ч до заката до 1 ч после восхода.</span></div></section>
 <section class="card"><h2>3. Данные</h2><fieldset><legend>Источники</legend><label class="check"><input type="checkbox" id="nasa" checked> NASA POWER</label><label class="check"><input type="checkbox" id="om"> Open-Meteo Historical Weather</label><div id="omNote" class="notice warn" hidden>Бесплатный API Open-Meteo допускает только некоммерческое использование. <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener noreferrer">Условия</a>. Для коммерческих проектов используйте соответствующий доступ к источнику; платный API здесь не подключён.<label class="check"><input id="noncommercial" type="checkbox"> Подтверждаю некоммерческое использование Open-Meteo</label></div></fieldset><fieldset><legend>Параметры</legend><div id="parameters"></div></fieldset></section>
 <section class="card"><h2>4. Загрузка</h2><button id="run" class="btn primary full">Получить погодный архив</button><button id="cancel" class="btn full" style="margin-top:8px" disabled>Остановить</button><div class="progress" id="progress" hidden><div id="progressBar"></div></div><p class="status" id="status" role="status" aria-live="polite">Добавьте точки и выберите период.</p><div class="row"><button class="btn grow" id="downloadCsv" disabled>CSV (все)</button><button class="btn grow" id="downloadZip" disabled>ZIP по точкам</button></div></section>
 </div><div class="right">
@@ -65,15 +65,50 @@ const VARIABLES=[
  {key:'wind_direction_10m_deg',label:'Направление ветра, 10 м (°)',om:'wind_direction_10m',nasa:'WD10M'}
 ];
 const pad=n=>String(n).padStart(2,'0'),DAY=86400000,HOUR=3600000;
-const formatters=new Map();
+const formatters=new Map(),midnightCache=new Map(),kazakhstanFallback=new Map();
+const KZ_UTC5_TRANSITION=Date.UTC(2024,1,29,18);
 function dateFormatter(tz){if(!formatters.has(tz))formatters.set(tz,new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}));return formatters.get(tz)}
-function localParts(ms,tz){let p={};for(let x of dateFormatter(tz).formatToParts(ms))p[x.type]=x.value;return p}
+function formatterParts(ms,tz){let p={};for(let x of dateFormatter(tz).formatToParts(ms))p[x.type]=x.value;return p}
+function partsTime(p){return p.year+'-'+p.month+'-'+p.day+'T'+p.hour+':'+p.minute+':'+p.second}
+function localParts(ms,tz){
+ // IANA tzdata 2024a: eastern Kazakhstan switched from UTC+6 to UTC+5.
+ // Guard against browsers whose timezone database still reports the old UTC+6.
+ if(ms>=KZ_UTC5_TRANSITION&&/^Asia\/(Almaty|Qostanay)$/i.test(tz)){
+  if(!kazakhstanFallback.has(tz)){
+   let probe=Date.UTC(2024,2,1,12);
+   let offset=Date.parse(partsTime(formatterParts(probe,tz))+'Z')-probe;
+   kazakhstanFallback.set(tz,offset===6*HOUR);
+  }
+  if(kazakhstanFallback.get(tz))return formatterParts(ms+5*HOUR,'UTC');
+ }
+ return formatterParts(ms,tz);
+}
 function localDate(ms,tz){let p=localParts(ms,tz);return p.year+'-'+p.month+'-'+p.day}
-function localTime(ms,tz){let p=localParts(ms,tz);return p.year+'-'+p.month+'-'+p.day+'T'+p.hour+':'+p.minute+':'+p.second}
+function localTime(ms,tz){return partsTime(localParts(ms,tz))}
+function offsetSeconds(ms,tz){return (Date.parse(localTime(ms,tz)+'Z')-Math.floor(ms/1000)*1000)/1000}
+function utcOffset(ms,tz){let s=offsetSeconds(ms,tz),n=Math.abs(s),hh=Math.floor(n/3600),mm=Math.floor(n%3600/60),ss=n%60;return (s<0?'-':'+')+pad(hh)+':'+pad(mm)+(ss?':'+pad(ss):'')}
 function isoDay(ms){return new Date(ms).toISOString().slice(0,10)}
 function nextDay(day,num=1){return isoDay(Date.parse(day+'T00:00:00Z')+num*DAY)}
-function localMidnight(day,tz){let target=Date.parse(day+'T00:00:00Z'),guess=target;for(let i=0;i<6;i++){let observed=Date.parse(localTime(guess,tz)+'Z'),shift=target-observed;if(shift===0)return guess;guess+=shift}if(localDate(guess,tz)!==day)throw Error('Не удалось определить границу даты в часовом поясе '+tz);return guess}
-function dateBounds(start,end,tz){return [localMidnight(start,tz),localMidnight(nextDay(end),tz)]}
+function localMidnight(day,tz,last=false){
+ let key=tz+'|'+day;
+ if(!midnightCache.has(key)){
+  let target=Date.parse(day+'T00:00:00Z'),offsets=new Set();
+  // Test both sides of nearby transitions, including ambiguous local midnight.
+  for(let delta of [-2*DAY,-DAY,0,DAY,2*DAY])offsets.add(offsetSeconds(target+delta,tz)*1000);
+  let matches=[...offsets].map(offset=>target-offset).filter(ms=>localTime(ms,tz)===day+'T00:00:00').sort((a,b)=>a-b);
+  if(matches.length)midnightCache.set(key,[matches[0],matches[matches.length-1]]);
+  else{
+   // Midnight may not exist (jump forwards or a skipped calendar day).
+   // Find the first available instant at or after the civil date.
+   let lo=target-2*DAY,hi=target+2*DAY;
+   if(localDate(lo,tz)>=day||localDate(hi,tz)<day)throw Error('Не удалось определить границу даты в часовом поясе '+tz);
+   while(hi-lo>1000){let mid=Math.floor((lo+hi)/2000)*1000;if(localDate(mid,tz)<day)lo=mid;else hi=mid}
+   midnightCache.set(key,[hi,hi]);
+  }
+ }
+ return midnightCache.get(key)[last?1:0];
+}
+function dateBounds(start,end,tz){return [localMidnight(start,tz),localMidnight(nextDay(end),tz,true)]}
 // Solar position equations (NOAA-style approximation); standard apparent horizon -0.833 degrees.
 function solarElevation(ms,lat,lon){
  let j=ms/DAY+2440587.5,T=(j-2451545)/36525,R=Math.PI/180,deg=180/Math.PI;
@@ -87,7 +122,7 @@ function solarElevation(ms,lat,lon){
  let sin=Math.sin(lat*R)*Math.sin(decl)+Math.cos(lat*R)*Math.cos(decl)*Math.cos(ha);return Math.asin(Math.max(-1,Math.min(1,sin)))*deg
 }
 function isDay(ms,lat,lon){return solarElevation(ms,lat,lon)>=-0.833}
-function sunEvents(day,tz,lat,lon){let [start,end]=dateBounds(day,day,tz),rise=null,set=null,prev=start,was=isDay(prev,lat,lon);for(let t=start+1800000;t<=end+1800000;t+=1800000){let current=Math.min(t,end),now=isDay(current,lat,lon);if(now!==was){let lo=prev,hi=current;for(let i=0;i<24;i++){let mid=(lo+hi)/2;if(isDay(mid,lat,lon)===was)lo=mid;else hi=mid}if(now)rise=Math.round(hi/1000)*1000;else set=Math.round(hi/1000)*1000}if(current===end)break;prev=current;was=now}return {rise,set}}
+function sunEvents(day,tz,lat,lon){let [start,end]=dateBounds(day,day,tz),rise=null,set=null,prev=start,was=isDay(prev,lat,lon);for(let t=start+1800000;t<=end+1800000;t+=1800000){let current=Math.min(t,end),now=isDay(current,lat,lon);if(now!==was){let lo=prev,hi=current;for(let i=0;i<24;i++){let mid=(lo+hi)/2;if(isDay(mid,lat,lon)===was)lo=mid;else hi=mid}let event=Math.round(hi/1000)*1000;if(localDate(event,tz)===day){if(now)rise=event;else set=event}}if(current===end)break;prev=current;was=now}return {rise,set}}
 function sunClass(ms,lat,lon){let day=isDay(ms,lat,lon),bat=!day||!isDay(ms-HOUR,lat,lon)||!isDay(ms+HOUR,lat,lon);return {day,bat}}
 function matchesMode(s,mode){return mode==='all'||mode==='day'&&s.day||mode==='night'&&!s.day||mode==='bat'&&s.bat}
 function providerUrl(provider,p,a,b,vars){
@@ -106,10 +141,10 @@ function normalizeWeather(provider,j,vars){
 }
 function makeWeatherRows(provider,p,data,vars,mode,start,end,tz){
  let [a,b]=dateBounds(start,end,tz),days=new Map(),rows=[];
- for(let r of data){if(r.ms<a||r.ms>=b||r.ms>Date.now())continue;let sun=sunClass(r.ms,p.lat,p.lon);if(!matchesMode(sun,mode))continue;let date=localDate(r.ms,tz);if(!days.has(date))days.set(date,sunEvents(date,tz,p.lat,p.lon));let ev=days.get(date),row={project:p.project||'',point_name:p.name,lat:p.lat,lon:p.lon,source:provider,timezone:tz,time_utc:new Date(r.ms).toISOString(),time_local:localTime(r.ms,tz),date_local:date,sunrise_local:ev.rise===null?'':localTime(ev.rise,tz),sunset_local:ev.set===null?'':localTime(ev.set,tz),is_daytime:sun.day?1:0,is_bat_night:sun.bat?1:0,...r.vals};rows.push(row)}
+ for(let r of data){if(r.ms<a||r.ms>=b||r.ms>Date.now())continue;let sun=sunClass(r.ms,p.lat,p.lon);if(!matchesMode(sun,mode))continue;let date=localDate(r.ms,tz);if(date<start||date>end)continue;if(!days.has(date))days.set(date,sunEvents(date,tz,p.lat,p.lon));let ev=days.get(date),row={project:p.project||'',point_name:p.name,lat:p.lat,lon:p.lon,source:provider,timezone:tz,time_utc:new Date(r.ms).toISOString(),time_local:localTime(r.ms,tz),utc_offset:utcOffset(r.ms,tz),time_local_with_offset:localTime(r.ms,tz)+utcOffset(r.ms,tz),date_local:date,sunrise_local:ev.rise===null?'':localTime(ev.rise,tz),sunset_local:ev.set===null?'':localTime(ev.set,tz),is_daytime:sun.day?1:0,is_bat_night:sun.bat?1:0,...r.vals};rows.push(row)}
  return rows
 }
-function weatherHeader(vars){const core=['project','point_name','lat','lon','source','timezone','time_utc','time_local','date_local','sunrise_local','sunset_local','is_daytime','is_bat_night'];for(let v of vars){if(v.key==='precipitation')core.push('precipitation_value','precipitation_unit');else core.push(v.key)}return core}
+function weatherHeader(vars){const core=['project','point_name','lat','lon','source','timezone','time_utc','time_local','date_local','sunrise_local','sunset_local','is_daytime','is_bat_night'];for(let v of vars){if(v.key==='precipitation')core.push('precipitation_value','precipitation_unit');else core.push(v.key)}return core.concat('utc_offset','time_local_with_offset')}
 function weatherRow(row,header){return header.map(k=>k==='precipitation_value'?row.precipitation??'':k==='precipitation_unit'?row.precipitation==null?'':row.source==='nasa_power'?'mm/h':'mm':row[k]??'')}
 
 let points=[],busy=false,controller=null,results=[],groups=[],headers=[],successN=0,failN=0,skippedN=0;
@@ -126,7 +161,7 @@ $('importCsv').onclick=()=>$('csvFile').click();$('csvFile').onchange=async e=>{
 $('template').onclick=()=>download(new Blob([csvText([['project','point_name','lat','lon','timezone'],['Example','BD01',41.2995,69.2401,'Asia/Tashkent']])],{type:'text/csv;charset=utf-8'}),'BatsCA_weather_template.csv');
 $('clearPoints').onclick=()=>{if(!busy){points=[];showPoints()}};
 function updateResults(){let preview=results.slice(0,30);$('statRows').textContent=results.length.toLocaleString('ru');$('statOk').textContent=successN;$('statFail').textContent=failN+skippedN;$('resultEmpty').hidden=!!preview.length;$('resultTable').hidden=!preview.length;
- let displayHeaders=['point_name','source','time_local',...headers.filter(x=>!['project','point_name','lat','lon','source','timezone','time_utc','time_local','date_local','sunrise_local','sunset_local','is_daytime','is_bat_night'].includes(x))],tr=document.createElement('tr');for(let key of displayHeaders){let th=document.createElement('th');th.textContent=key;tr.append(th)}$('resultHead').replaceChildren(tr);$('resultBody').replaceChildren();for(let r of preview){let row=document.createElement('tr');for(let v of weatherRow(r,displayHeaders)){let td=document.createElement('td');td.textContent=v===''?'—':typeof v==='number'?String(Math.round(v*1000000)/1000000):v;row.append(td)}$('resultBody').append(row)}
+ let displayHeaders=['point_name','source','time_local','utc_offset',...headers.filter(x=>!['project','point_name','lat','lon','source','timezone','time_utc','time_local','utc_offset','time_local_with_offset','date_local','sunrise_local','sunset_local','is_daytime','is_bat_night'].includes(x))],tr=document.createElement('tr');for(let key of displayHeaders){let th=document.createElement('th');th.textContent=key;tr.append(th)}$('resultHead').replaceChildren(tr);$('resultBody').replaceChildren();for(let r of preview){let row=document.createElement('tr');for(let v of weatherRow(r,displayHeaders)){let td=document.createElement('td');td.textContent=v===''?'—':typeof v==='number'?String(Math.round(v*1000000)/1000000):v;row.append(td)}$('resultBody').append(row)}
  $('previewHint').textContent=preview.length?'Первые '+preview.length+' строк из '+results.length.toLocaleString('ru')+'. В экспорте сохраняются все столбцы и записи.':'При экспорте сохраняются все полученные строки и единицы измерения.'}
 async function fetchJSON(url,signal){let local=new AbortController(),abort=()=>local.abort();signal.addEventListener('abort',abort,{once:true});if(signal.aborted)local.abort();let timeout=setTimeout(()=>local.abort(),90000);try{let res=await fetch(url,{signal:local.signal,credentials:'omit',referrerPolicy:'no-referrer'});if(!res.ok){let detail='';try{let data=await res.json();detail=data.reason||data.message||data.messages?.join('; ')||''}catch(_){}throw Error('HTTP '+res.status+(detail?' — '+String(detail).slice(0,350):''))}return await res.json()}finally{clearTimeout(timeout);signal.removeEventListener('abort',abort)}}
 function checkConfig(){
@@ -143,7 +178,7 @@ function checkConfig(){
 $('run').onclick=async()=>{if(busy)return;let cfg;try{cfg=checkConfig()}catch(err){status($('status'),err.message,'error');return}
  results=[];groups=[];successN=failN=skippedN=0;headers=weatherHeader(cfg.vars);$('log').textContent='';$('errorLinks').replaceChildren();updateResults();controller=new AbortController();setBusy(true);$('progress').hidden=false;$('progressBar').style.width='0%';let done=0,expected=cfg.p.length*cfg.providers.length;
  try{for(let p of cfg.p){for(let provider of cfg.providers){if(controller.signal.aborted)break;let link='',params=cfg.vars.filter(v=>provider==='nasa_power'?v.nasa:v.om);try{if(!params.length){skippedN++;log(p.name+' · '+provider+': нет поддерживаемых параметров.');continue}
- let [a,b]=dateBounds(cfg.start,cfg.end,p.timezone);link=providerUrl(provider,p,a,b,params);status($('status'),'Запрос '+(done+1)+' из '+expected+': '+p.name+' · '+provider);let json=await fetchJSON(link,controller.signal);let data=normalizeWeather(provider,json,params);let rows=makeWeatherRows(provider,p,data,params,cfg.mode,cfg.start,cfg.end,p.timezone);
+ let [a,b]=dateBounds(cfg.start,cfg.end,p.timezone);if(b<=a){skippedN++;log(p.name+' · '+provider+': выбранная календарная дата отсутствует в часовом поясе.');continue}link=providerUrl(provider,p,a,b,params);status($('status'),'Запрос '+(done+1)+' из '+expected+': '+p.name+' · '+provider);let json=await fetchJSON(link,controller.signal);let data=normalizeWeather(provider,json,params);let rows=makeWeatherRows(provider,p,data,params,cfg.mode,cfg.start,cfg.end,p.timezone);
  results.push(...rows);groups.push({point:p,source:provider,rows});successN++;log(p.name+' · '+provider+': '+rows.length+' записей'+(!rows.length?' (после фильтра)':'')+'.');
  }catch(err){if(controller.signal.aborted){log('Остановлено пользователем.');break}failN++;log(p.name+' · '+provider+': '+(err.name==='AbortError'?'Время ожидания истекло.':err.message));if(link)errorLink(link,p.name+' · открыть запрос '+provider)}
  finally{done++;$('progressBar').style.width=Math.round(100*done/expected)+'%';updateResults()}
