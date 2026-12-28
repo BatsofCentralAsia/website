@@ -28,6 +28,16 @@
   }
 }
   </script>
+  <style>
+    .wind-resources { margin-top: 38px; max-width: 92ch; }
+    .wind-resources > section { padding: 16px 0; border-top: 1px solid var(--line); }
+    .wind-resources h3 { margin: 0 0 12px; color: var(--sand); }
+    .wind-resources ul { padding-left: 20px; margin: 0 0 12px; }
+    .wind-resources li + li { margin-top: 12px; }
+    .wind-resources li a { font-weight: 600; overflow-wrap: anywhere; }
+    .wind-resources__format { font-size: .82em; color: var(--muted); white-space: nowrap; }
+    .wind-resources__source { margin: 0; font-size: .9em; }
+  </style>
 </head>
 <body>
   <header class="site-header" id="site-header"></header>
@@ -51,6 +61,53 @@
           <li>Ведите послепроектный мониторинг гибели животных и делитесь данными со специалистами.</li>
         </ul>
       </div>
+      <section class="prose wind-resources" aria-labelledby="wind-guidelines">
+        <h2 id="wind-guidelines">Методические руководства и инструменты</h2>
+        <p>Документы для планирования обследований, оценки воздействия, разработки мер по снижению риска и мониторинга смертности рукокрылых на ВЭС. Все ссылки ведут на сайты издателей и разработчиков; руководства преимущественно на английском языке.</p>
+        <section>
+          <h3>Европа — UNEP/EUROBATS</h3>
+          <ul>
+            <li><a href="https://www.eurobats.org/sites/default/files/documents/publications/publication_series/pubseries_no6_english.pdf" target="_blank" rel="noopener noreferrer">Rodrigues et al. (2015). Guidelines for consideration of bats in wind farm projects. Revision 2014 (EUROBATS Publication Series No. 6).</a> <span class="wind-resources__format">(PDF)</span><br>Предпроектные исследования, оценка воздействия, мониторинг и меры снижения риска.</li>
+          </ul>
+          <p class="wind-resources__source"><a href="https://www.eurobats.org/publications/eurobats_publication_series/eurobats_publication_series_no6" target="_blank" rel="noopener noreferrer">Страница публикации EUROBATS</a></p>
+        </section>
+        <section>
+          <h3>Великобритания — NatureScot</h3>
+          <ul>
+            <li><a href="https://www.nature.scot/sites/default/files/2021-08/Bats%20and%20onshore%20wind%20turbines%20-%20survey%2C%20assessment%20and%20mitigation_0.pdf" target="_blank" rel="noopener noreferrer">Bats and onshore wind turbines: survey, assessment and mitigation (2021).</a> <span class="wind-resources__format">(PDF)</span><br>Руководство по обследованиям на наземных ВЭС, оценке рисков и мерам их снижения.</li>
+          </ul>
+          <p class="wind-resources__source"><a href="https://www.nature.scot/doc/bats-and-onshore-wind-turbines-survey-assessment-and-mitigation" target="_blank" rel="noopener noreferrer">Руководство NatureScot онлайн</a></p>
+        </section>
+        <section>
+          <h3>Южная Африка — SABAA (South African Bat Assessment Association)</h3>
+          <ul>
+            <li><a href="https://sabaa.org.za/documents/SABAA_Pre-construction_Bat_Monitoring_Guidelines_5thEd_June2020.pdf" target="_blank" rel="noopener noreferrer">South African Best Practice Guidelines for Pre-construction Monitoring of Bats at Wind Energy Facilities. 5th edition (2020).</a> <span class="wind-resources__format">(PDF)</span><br>Предпроектный мониторинг, в том числе размещение акустических детекторов на разных высотах.</li>
+            <li><a href="https://sabaa.org.za/documents/SABAA_Operational_Bat_Monitoring_Guidelines_2ndEd_June2020.pdf" target="_blank" rel="noopener noreferrer">South African Good Practice Guidelines for Operational Monitoring for Bats at Wind Energy Facilities. 2nd edition (2020).</a> <span class="wind-resources__format">(PDF)</span><br>Акустический мониторинг и поиск погибших животных на действующих ветропарках.</li>
+            <li><a href="https://www.sabaa.org.za/documents/Aronson_etal_Mitigation%20Guidance_2nd%20Edition.pdf" target="_blank" rel="noopener noreferrer">Mitigation Guidance for Bats at Wind Energy Facilities in South Africa. 2nd edition (2018).</a> <span class="wind-resources__format">(PDF)</span><br>Рекомендации по снижению риска гибели рукокрылых.</li>
+            <li><a href="https://www.sabaa.org.za/documents/201810_SABAABatThresholdDocument_edition%202_Final.pdf" target="_blank" rel="noopener noreferrer">South African Bat Fatality Threshold Guidelines. 2nd edition (2018).</a> <span class="wind-resources__format">(PDF)</span><br>Подходы к установлению пороговых значений смертности для Южной Африки.</li>
+          </ul>
+          <p class="wind-resources__source"><a href="https://sabaa.org.za/pages/3_currentguidelines.html" target="_blank" rel="noopener noreferrer">Все актуальные руководства SABAA</a></p>
+        </section>
+        <section>
+          <h3>Международные финансовые институты — IFC, EBRD и KfW</h3>
+          <ul>
+            <li><a href="https://www.ebrd.com/content/dam/ebrd_dxp/assets/pdfs/environment---sustainability/implement-performance-requirements/prs/pr6/pr6-handbook.pdf" target="_blank" rel="noopener noreferrer">Good Practice Handbook on Post-construction Bird and Bat Fatality Monitoring for Onshore Wind Energy Facilities in Emerging Market Countries (2023).</a> <span class="wind-resources__format">(PDF)</span><br>Руководство по послестроительному мониторингу гибели птиц и рукокрылых (PCFM).</li>
+          </ul>
+          <p class="wind-resources__source"><a href="https://www.ifc.org/en/insights-reports/2023/bird-bat-fatality-monitoring-onshore-wind-energy-facilities" target="_blank" rel="noopener noreferrer">Страница IFC: руководство и инструменты расчёта (Excel)</a></p>
+        </section>
+        <section>
+          <h3>GenEst — оценка смертности (USGS)</h3>
+          <ul>
+            <li><a href="https://pubs.usgs.gov/tm/7c19/tm7c19.pdf" target="_blank" rel="noopener noreferrer">Simonis et al. (2018). GenEst user guide — Software for a generalized estimator of mortality.</a> <span class="wind-resources__format">(PDF)</span><br>Руководство пользователя программы GenEst.</li>
+            <li><a href="https://pubs.usgs.gov/tm/7a2/tm7a2.pdf" target="_blank" rel="noopener noreferrer">Dalthorp et al. (2018). GenEst statistical models — A generalized estimator of mortality.</a> <span class="wind-resources__format">(PDF)</span><br>Описание статистических моделей, лежащих в основе расчёта смертности.</li>
+            <li><a href="https://cran.r-project.org/web/packages/GenEst/index.html" target="_blank" rel="noopener noreferrer">Скачать пакет GenEst для R (CRAN)</a></li>
+            <li><a href="https://code.usgs.gov/ecosystems/GenEst/-/releases" target="_blank" rel="noopener noreferrer">Релизы и исходный код USGS</a></li>
+            <li><a href="https://cran.r-project.org/web/packages/GenEst/vignettes/wind-examples.html" target="_blank" rel="noopener noreferrer">Практический пример расчёта для ветропарков</a></li>
+          </ul>
+          <p class="wind-resources__source"><a href="https://www.usgs.gov/software/genest-a-generalized-estimator-of-mortality" target="_blank" rel="noopener noreferrer">Официальная страница программы GenEst (USGS)</a></p>
+        </section>
+        <p>При использовании зарубежных руководств в Центральной Азии необходимо учитывать региональный видовой состав, сезонную активность, климатические особенности и недостаток локальных данных. Зарубежные пороговые значения и нормативные требования нельзя автоматически переносить на местные проекты.</p>
+      </section>
     </article>
   </main>
 
