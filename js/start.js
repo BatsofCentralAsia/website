@@ -14,6 +14,19 @@
     }
   }
 
+  // Ссылка на статистику посещений на всех языковых версиях главной.
+  var analyticsLabels = {"ru":"Статистика посещений","en":"Visitor statistics","kk":"Кіру статистикасы","ky":"Сайтка кирүү статистикасы","tg":"Омори боздидҳо","tk":"Giriş statistikasy","uz":"Tashriflar statistikasi"};
+  var footerMeta = document.querySelector('.landscape__meta');
+  if (footerMeta) {
+    var statsLink = document.createElement('a');
+    statsLink.href = 'https://bca.goatcounter.com/';
+    statsLink.target = '_blank';
+    statsLink.rel = 'noopener noreferrer';
+    statsLink.textContent = analyticsLabels[document.documentElement.lang] || analyticsLabels.ru;
+    footerMeta.appendChild(document.createTextNode(' · '));
+    footerMeta.appendChild(statsLink);
+  }
+
   // Нативная отправка формы ведёт на search.html; сохраняем язык при просмотре через прокси.
   var search = document.querySelector('.topline .search');
   if (search && /(^|\.)translate\.goog$/.test(location.hostname)) search.addEventListener('submit', function (e) {

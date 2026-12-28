@@ -46,7 +46,7 @@
         var f = n % 10 === 1 && n % 100 !== 11 ? 'вид' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'вида' : 'видов';
         return n + ' ' + f + ' из ' + total;
       },
-      footerDraft: 'Сайт в разработке.'
+      footerDraft: 'Сайт в разработке.', footerStats: 'Статистика посещений'
     },
     en: {
       nav: { 'encyclopedia.html': 'Bats of Central Asia', 'help.html': 'Help bats', 'myths.html': 'Are they dangerous?', 'materials.html': 'Materials', 'about.html': 'About us' },
@@ -54,7 +54,7 @@
       contact: 'Contact us', search: 'Search the site',
       skip: 'Skip to content', menu: 'Menu', mainNav: 'Main navigation', language: 'Language', langs: 'Choose language', social: 'Social media',
       speciesCount: function (n, total) { return n + ' of ' + total + ' species'; },
-      footerDraft: 'Site under construction.'
+      footerDraft: 'Site under construction.', footerStats: 'Visitor statistics'
     },
     kk: {
       nav: { 'encyclopedia.html': 'Орталық Азия жарқанаттары', 'help.html': 'Жарқанаттарға көмек', 'myths.html': 'Олар қауіпті ме?', 'materials.html': 'Материалдар', 'about.html': 'Біз туралы' },
@@ -62,7 +62,7 @@
       contact: 'Бізбен байланысу', search: 'Сайттан іздеу',
       skip: 'Негізгі мазмұнға өту', menu: 'Мәзір', mainNav: 'Басты мәзір', language: 'Тіл', langs: 'Тілді таңдау', social: 'Әлеуметтік желілер',
       speciesCount: function (n, total) { return total + ' түрдің ' + n + '-і'; },
-      footerDraft: 'Сайт әзірленуде.'
+      footerDraft: 'Сайт әзірленуде.', footerStats: 'Кіру статистикасы'
     },
     ky: {
       nav: { 'encyclopedia.html': 'Борбордук Азиянын жарганаттары', 'help.html': 'Жарганаттарга жардам', 'myths.html': 'Алар коркунучтуубу?', 'materials.html': 'Материалдар', 'about.html': 'Биз жөнүндө' },
@@ -70,7 +70,7 @@
       contact: 'Биз менен байланышуу', search: 'Сайттан издөө',
       skip: 'Негизги мазмунга өтүү', menu: 'Меню', mainNav: 'Башкы меню', language: 'Тил', langs: 'Тилди тандоо', social: 'Социалдык тармактар',
       speciesCount: function (n, total) { return total + ' түрдүн ичинен ' + n; },
-      footerDraft: 'Сайт иштелип чыгууда.'
+      footerDraft: 'Сайт иштелип чыгууда.', footerStats: 'Сайтка кирүү статистикасы'
     },
     tg: {
       nav: { 'encyclopedia.html': 'Кӯршабпаракҳои Осиёи Марказӣ', 'help.html': 'Кумак ба кӯршабпаракҳо', 'myths.html': 'Оё онҳо хатарноканд?', 'materials.html': 'Маводҳо', 'about.html': 'Дар бораи мо' },
@@ -78,7 +78,7 @@
       contact: 'Бо мо тамос гиред', search: 'Ҷустуҷӯ дар сомона',
       skip: 'Гузаштан ба муҳтавои асосӣ', menu: 'Меню', mainNav: 'Менюи асосӣ', language: 'Забон', langs: 'Интихоби забон', social: 'Шабакаҳои иҷтимоӣ',
       speciesCount: function (n, total) { return n + ' намуд аз ' + total; },
-      footerDraft: 'Сомона дар ҳоли таҳия қарор дорад.'
+      footerDraft: 'Сомона дар ҳоли таҳия қарор дорад.', footerStats: 'Омори боздидҳо'
     },
     tk: {
       nav: { 'encyclopedia.html': 'Merkezi Aziýanyň ýarganatlary', 'help.html': 'Ýarganatlara kömek', 'myths.html': 'Olar howplumy?', 'materials.html': 'Materiallar', 'about.html': 'Biz barada' },
@@ -86,7 +86,7 @@
       contact: 'Biz bilen habarlaşmak', search: 'Saýtda gözlemek',
       skip: 'Esasy mazmuna geçmek', menu: 'Menýu', mainNav: 'Esasy menýu', language: 'Dil', langs: 'Dil saýlamak', social: 'Sosial ulgamlar',
       speciesCount: function (n, total) { return total + ' görnüşden ' + n; },
-      footerDraft: 'Saýt taýýarlanylýar.'
+      footerDraft: 'Saýt taýýarlanylýar.', footerStats: 'Giriş statistikasy'
     },
     uz: {
       nav: { 'encyclopedia.html': 'Markaziy Osiyo koʻrshapalaklari', 'help.html': 'Koʻrshapalaklarga yordam', 'myths.html': 'Ular xavflimi?', 'materials.html': 'Materiallar', 'about.html': 'Biz haqimizda' },
@@ -94,7 +94,7 @@
       contact: 'Biz bilan bogʻlanish', search: 'Saytdan qidirish',
       skip: 'Asosiy mazmunga oʻtish', menu: 'Menyu', mainNav: 'Asosiy menyu', language: 'Til', langs: 'Tilni tanlash', social: 'Ijtimoiy tarmoqlar',
       speciesCount: function (n, total) { return total + ' ta turdan ' + n + ' tasi'; },
-      footerDraft: 'Sayt ishlab chiqilmoqda.'
+      footerDraft: 'Sayt ishlab chiqilmoqda.', footerStats: 'Tashriflar statistikasi'
     }
   };
 
@@ -279,7 +279,7 @@
     footer.innerHTML =
       '<img class="landscape__art" src="' + root + 'images/landscape.jpg" alt="" width="1086" height="560" loading="lazy" decoding="async">' +
       '<div class="landscape__bar">' +
-        '<p class="landscape__meta">© ' + new Date().getFullYear() + ' Bats of Central Asia · ' + t.footerDraft + '</p>' +
+        '<p class="landscape__meta">© ' + new Date().getFullYear() + ' Bats of Central Asia · ' + t.footerDraft + ' · <a href="https://bca.goatcounter.com/" target="_blank" rel="noopener noreferrer">' + t.footerStats + '</a></p>' +
         '<nav class="social landscape__links" aria-label="' + t.social + '">' + social + '</nav>' +
       '</div>';
   }
