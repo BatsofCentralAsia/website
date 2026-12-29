@@ -4,7 +4,6 @@
   var tally = document.querySelector('.rescue-tally');
   var number = tally && tally.querySelector('.rescue-tally__number');
   if (!number || typeof window.requestAnimationFrame !== 'function') return;
-  var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   var counters = Array.from(tally.querySelectorAll('[data-rescue-count]')).map(function (node) {
     return { node: node, target: Number(node.textContent.trim()) };
@@ -33,14 +32,14 @@
   }
 
   function schedule() {
-    if (!armed || !visible || document.hidden || motion.matches ||
+    if (!armed || !visible || document.hidden ||
         timer !== null || frame !== null) return;
     // A short pause makes the start noticeable rather than completing while
     // only the heading is at the edge of the screen.
     render(0);
     timer = window.setTimeout(function () {
       timer = null;
-      if (!visible || document.hidden || motion.matches) {
+      if (!visible || document.hidden) {
         render(1);
         return;
       }
@@ -95,10 +94,4 @@
       schedule();
     }
   });
-  function motionChanged() {
-    if (motion.matches) { stop(); armed = true; }
-    else schedule();
-  }
-  if (typeof motion.addEventListener === 'function') motion.addEventListener('change', motionChanged);
-  else if (typeof motion.addListener === 'function') motion.addListener(motionChanged);
 })();
