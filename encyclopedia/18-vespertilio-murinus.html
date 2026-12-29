@@ -15,6 +15,10 @@
     .species-layout .species-head { margin:0 0 28px }
     .species-details { grid-column:1; min-width:0 }
     .species-details .lead { margin-top:0 }
+    .species-sources h2 { font-family:var(--sans); font-size:1rem; font-weight:600; margin:0 0 10px; color:var(--text) }
+    .species-sources p { margin:0; line-height:1.6 }
+    .species-sources p + p { margin-top:10px }
+    .species-sources strong { color:var(--text); font-weight:600 }
     .gallery { grid-column:2; grid-row:1 / span 2; min-width:0; margin:0; color:var(--text) }
     .gallery button,.viewer button { padding:0; border:none; cursor:pointer; background:none; color:white; display:grid; place-items:center }
     .gallery button:focus-visible,.viewer button:focus-visible { outline:3px solid var(--sand); outline-offset:3px }
@@ -193,11 +197,14 @@
         <dt>Национальная Красная книга</dt><dd><ul><li>Таджикистан, 2017 — VU (с. 430)</li></ul></dd>
         <dt>Риск столкновения с ветряками</dt><dd>Высокий</dd>
       </dl>
-      <p class="note"><a href="https://www.eurobats.org/sites/default/files/documents/publications/publication_series/pubseries_no6_english.pdf#page=11">EUROBATS, 2014, табл. 3</a> — для открытых местообитаний Европы и Средиземноморья. Для Центральной Азии эти оценки служат ориентиром.</p>
-      <p class="note">Источники: <a href="https://www.mammaldiversity.org/taxon/1005792/">Mammal Diversity Database</a>; <a href="https://www.eurobats.org/species/vespertilio-murinus">EUROBATS</a>. Сверено 16.11.2026. Поля «Уточняется» оставлены для дальнейшего заполнения.</p>
+      <section class="note species-sources" aria-labelledby="species-sources-title">
+        <h2 id="species-sources-title">Источники</h2>
+        <p><strong>Общие сведения:</strong> <a href="https://www.mammaldiversity.org/taxon/1005792/">Mammal Diversity Database</a>; <a href="https://www.eurobats.org/species/vespertilio-murinus">EUROBATS</a>. Сверено 16.11.2026. Поля «Уточняется» оставлены для дальнейшего заполнения.</p>
+        <p><strong>Риск столкновения с ветряками:</strong> <a href="https://www.eurobats.org/sites/default/files/documents/publications/publication_series/pubseries_no6_english.pdf#page=11">EUROBATS, 2014, табл. 3</a> — для открытых местообитаний Европы и Средиземноморья. Для Центральной Азии эти оценки служат ориентиром.</p>
+        <p><strong>Английское название:</strong> <a href="https://www.eurobats.org/sites/default/files/documents/publications/publication_series/EUROBATS_PublSeries_No7_2nd_edition_2017.pdf">EUROBATS, вып. 7 (2017)</a>.</p>
+      </section>
       </div>
       </div>
-      <p class="note">Источник английского названия: <a href="https://www.eurobats.org/sites/default/files/documents/publications/publication_series/EUROBATS_PublSeries_No7_2nd_edition_2017.pdf">EUROBATS, вып. 7 (2017)</a>.</p>
     </article>
   </main>
 
