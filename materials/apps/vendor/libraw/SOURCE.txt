@@ -1,0 +1,10 @@
+LibRaw WASM local browser decoder
+Package: libraw-wasm-nothread@1.6.0-nothread.1
+npm tarball: https://registry.npmjs.org/libraw-wasm-nothread/-/libraw-wasm-nothread-1.6.0-nothread.1.tgz
+Integrity (SHA-512, base64): yiT0J6a0PZQmRNGviCtEUl8Fq0+UxNZkSVklIDkCtq8SPxhQVZFDUDO7rSEafr+bItfzIUVmYB5ttYnvY9nucQ==
+Exact wrapper/build source: https://github.com/garbarok/libraw-wasm-nothread/tree/d03be9f0eb0efda42e807a87045b4ac18ad8ca98
+LibRaw 0.22.1 (CDDL-1.0 or LGPL-2.1): https://github.com/LibRaw/LibRaw/tree/0.22.1
+Little CMS 2.19.1 (MIT): https://github.com/mm2/Little-CMS/tree/lcms2.19.1
+The shipped WASM is unmodified; source-map comments were removed from JS.
+The runtime is separate from Photo Studio and can be replaced by rebuilding the
+upstream project with its compileLibraw.sh and build.js scripts.
