@@ -10,6 +10,43 @@
   <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
   <script>document.documentElement.classList.add('js')</script>
   <script src="../js/site.js?v=search-20261217" defer></script>
+  <style>
+    .species-layout { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); column-gap:clamp(28px,4vw,60px); align-items:start; margin-top:28px }
+    .species-layout .species-head { margin:0 0 28px }
+    .species-details { grid-column:1; min-width:0 }
+    .species-details .lead { margin-top:0 }
+    .gallery { grid-column:2; grid-row:1 / span 2; min-width:0; margin:0; color:var(--text) }
+    .gallery button,.viewer button { padding:0; border:none; cursor:pointer; background:none; color:white; display:grid; place-items:center }
+    .gallery button:focus-visible,.viewer button:focus-visible { outline:3px solid var(--sand); outline-offset:3px }
+    .gallery .enlarge { position:relative; width:100%; border-radius:var(--radius); cursor:zoom-in }
+    .enlarge img { width:100%; height:auto; aspect-ratio:1024/725; object-fit:contain; background:var(--night); border-radius:inherit }
+    .enlarge svg,.viewer button { position:absolute; width:44px; height:44px; background:#10242fe0; border-radius:50%; padding:11px }
+    .enlarge svg,.viewer .close { top:12px; right:12px }
+    .thumbs { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:14px 2px }
+    .thumbs button { border-radius:9px; opacity:.68 }
+    .thumbs button:hover,.thumbs button[aria-pressed="true"] { opacity:1 }
+    .thumbs button[aria-pressed="true"] { box-shadow:0 0 0 2px var(--night),0 0 0 4px var(--sand) }
+    .thumbs img { width:100%; height:auto; aspect-ratio:1.5; object-fit:cover; border-radius:inherit }
+    .gallery figcaption { font-size:.92rem; margin-top:18px }
+    .credit { display:block; font-size:.8rem; color:var(--muted); margin-top:5px }
+    .viewer { background:var(--night); color:var(--text); border:1px solid var(--line); border-radius:16px; padding:0; width:min(96vw,1024px); max-width:96vw; text-align:center }
+    .viewer::backdrop { background:#041219e8 }
+    .viewer img { width:100%; height:auto; max-height:75dvh; object-fit:contain }
+    .viewer p { margin:12px; font-size:.92rem }
+    .viewer .prev,.viewer .next { top:45%; transform:translateY(-50%); font:32px/1 sans-serif; padding:0 }
+    .prev { left:10px } .next { right:10px }
+    .viewer button:hover,.enlarge:hover svg { background:var(--night-3) }
+    @media(max-width:1180px) { .species-details .facts { grid-template-columns:minmax(0,1fr) minmax(0,1fr) } .species-head h1 { font-size:clamp(2rem,3.7vw,2.8rem) } }
+    @media(max-width:960px) {
+      .species-layout { grid-template-columns:minmax(0,1fr) }
+      .gallery { grid-area:auto; width:100%; max-width:560px; margin:0 auto 24px }
+      .species-layout .species-head { flex-direction:row; align-items:center; gap:16px; margin-bottom:20px }
+      .species-layout .species-avatar { width:clamp(52px,15vw,100px); height:auto; flex-shrink:0 }
+      .species-layout .species-avatar img { width:100%; height:auto }
+    }
+    @media(max-width:640px) { .species-details .facts { grid-template-columns:1fr } .species-head .status-badge { font-size:.7rem } .thumbs img { min-height:44px } }
+    @media(max-width:420px) { .species-layout .species-avatar { display:none } }
+  </style>
   <link rel="canonical" href="https://batsca.org/encyclopedia/18-vespertilio-murinus.html">
   <script type="application/ld+json">
 {
@@ -29,8 +66,69 @@
   "about": {
     "@type": "Thing",
     "name": "Vespertilio murinus",
-    "alternateName": ["Двухцветный кожан","Parti-coloured Bat"]
-  }
+    "alternateName": [
+      "Двухцветный кожан",
+      "Parti-coloured Bat"
+    ]
+  },
+  "image": [
+    {
+      "@type": "ImageObject",
+      "contentUrl": "https://batsca.org/images/vespertilio-murinus/UZB06505-web.jpg",
+      "caption": "Двухцветный кожан на камне",
+      "creator": {
+        "@type": "Person",
+        "name": "Елизавета Игнатьева"
+      },
+      "creditText": "Елизавета Игнатьева",
+      "copyrightNotice": "© Елизавета Игнатьева",
+      "width": 1024,
+      "height": 732,
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "ImageObject",
+      "contentUrl": "https://batsca.org/images/vespertilio-murinus/UZB06470-web.webp",
+      "caption": "Голова в профиль",
+      "creator": {
+        "@type": "Person",
+        "name": "Елизавета Игнатьева"
+      },
+      "creditText": "Елизавета Игнатьева",
+      "copyrightNotice": "© Елизавета Игнатьева",
+      "width": 1024,
+      "height": 725,
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "ImageObject",
+      "contentUrl": "https://batsca.org/images/vespertilio-murinus/UZB08556-web.jpg",
+      "caption": "Общий вид",
+      "creator": {
+        "@type": "Person",
+        "name": "Елизавета Игнатьева"
+      },
+      "creditText": "Елизавета Игнатьева",
+      "copyrightNotice": "© Елизавета Игнатьева",
+      "width": 1024,
+      "height": 666,
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "ImageObject",
+      "contentUrl": "https://batsca.org/images/vespertilio-murinus/UZB08560-web.jpg",
+      "caption": "Ушная раковина и козелок крупным планом",
+      "creator": {
+        "@type": "Person",
+        "name": "Елизавета Игнатьева"
+      },
+      "creditText": "Елизавета Игнатьева",
+      "copyrightNotice": "© Елизавета Игнатьева",
+      "width": 1024,
+      "height": 724,
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ]
 }
   </script>
 </head>
@@ -47,6 +145,7 @@
           <li aria-current="page">Двухцветный кожан</li>
         </ol>
       </nav>
+      <div class="species-layout">
       <header class="species-head">
         <div class="species-avatar species-avatar--lg" style="--c: #f1ddd6"><img src="../images/VMUR.JPG" alt=""></div>
         <div>
@@ -56,6 +155,30 @@
           <p class="status-badge status-badge--lg">IUCN: LC — вызывает наименьшие опасения</p>
         </div>
       </header>
+      <figure class="gallery" aria-label="Фотографии двухцветного кожана">
+        <button type="button" class="enlarge" aria-label="Увеличить фотографию" aria-haspopup="dialog">
+          <img src="../images/vespertilio-murinus/UZB06505-web.jpg" alt="Двухцветный кожан на поверхности камня, вид спереди" width="1024" height="732">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>
+        </button>
+        <div class="thumbs" role="group" aria-label="Выберите фотографию">
+          <button type="button" aria-pressed="true" aria-label="Двухцветный кожан на камне"><img src="../images/vespertilio-murinus/UZB06505-web.jpg" alt="Двухцветный кожан на поверхности камня, вид спереди" width="1024" height="732"></button>
+          <button type="button" aria-pressed="false" aria-label="Голова в профиль"><img src="../images/vespertilio-murinus/UZB06470-web.webp" alt="Голова двухцветного кожана в профиль, видны ушная раковина, козелок и зубы" width="1024" height="725"></button>
+          <button type="button" aria-pressed="false" aria-label="Общий вид"><img src="../images/vespertilio-murinus/UZB08556-web.jpg" alt="Двухцветный кожан на ткани, видны шерсть, мордочка и сложенное крыло" width="1024" height="666"></button>
+          <button type="button" aria-pressed="false" aria-label="Ушная раковина и козелок крупным планом"><img src="../images/vespertilio-murinus/UZB08560-web.jpg" alt="Крупный план мордочки, ушной раковины и козелка двухцветного кожана" width="1024" height="724"></button>
+        </div>
+        <figcaption>
+          <span class="photo-title" aria-live="polite">Двухцветный кожан на камне</span>
+          <span class="credit">© Елизавета Игнатьева · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+        </figcaption>
+      </figure>
+      <dialog class="viewer" aria-label="Просмотр фотографий">
+        <img alt="">
+        <button class="close" type="button" aria-label="Закрыть" autofocus>✕</button>
+        <button class="prev" type="button" aria-label="Предыдущее фото">‹</button>
+        <button class="next" type="button" aria-label="Следующее фото">›</button>
+        <p><span class="viewer-title" aria-live="polite"></span><span class="credit">© Елизавета Игнатьева · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></p>
+      </dialog>
+      <div class="species-details">
       <div class="prose">
         <p class="lead">Светлые кончики волос придают спине серебристый оттенок. Использует в том числе убежища в зданиях и способен к перемещениям на тысячи километров.</p>
         
@@ -72,11 +195,59 @@
       </dl>
       <p class="note"><a href="https://www.eurobats.org/sites/default/files/documents/publications/publication_series/pubseries_no6_english.pdf#page=11">EUROBATS, 2014, табл. 3</a> — для открытых местообитаний Европы и Средиземноморья. Для Центральной Азии эти оценки служат ориентиром.</p>
       <p class="note">Источники: <a href="https://www.mammaldiversity.org/taxon/1005792/">Mammal Diversity Database</a>; <a href="https://www.eurobats.org/species/vespertilio-murinus">EUROBATS</a>. Сверено 16.11.2026. Поля «Уточняется» оставлены для дальнейшего заполнения.</p>
+      </div>
+      </div>
       <p class="note">Источник английского названия: <a href="https://www.eurobats.org/sites/default/files/documents/publications/publication_series/EUROBATS_PublSeries_No7_2nd_edition_2017.pdf">EUROBATS, вып. 7 (2017)</a>.</p>
     </article>
   </main>
 
   <footer class="site-footer" id="site-footer"></footer>
+  <script>
+    (() => {
+      const gallery = document.querySelector('.gallery');
+      const viewer = document.querySelector('.viewer');
+      const thumbs = [...gallery.querySelectorAll('.thumbs button')];
+      let index = 0;
+      function select(n) {
+        index = (n + thumbs.length) % thumbs.length;
+        const button = thumbs[index];
+        const photo = button.querySelector('img');
+        const title = button.getAttribute('aria-label');
+        thumbs.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+        for (const img of [gallery.querySelector('.enlarge img'), viewer.querySelector('img')]) {
+          img.src = photo.src;
+          img.alt = photo.alt;
+          img.width = photo.width;
+          img.height = photo.height;
+        }
+        gallery.querySelector('.photo-title').textContent = title;
+        viewer.querySelector('.viewer-title').textContent = (index+1) + ' / ' + thumbs.length + ' · ' + title;
+      }
+      thumbs.forEach((b,i) => b.addEventListener('click', () => select(i)));
+      gallery.querySelector('.enlarge').addEventListener('click', () => { select(index); viewer.showModal(); });
+      viewer.querySelector('.close').onclick = () => viewer.close();
+      viewer.querySelector('.prev').onclick = () => select(index-1);
+      viewer.querySelector('.next').onclick = () => select(index+1);
+      viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+      for (const area of [gallery,viewer]) {
+        area.addEventListener('keydown', e => {
+          if (!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+          e.preventDefault();
+          select(index + (e.key === 'ArrowLeft' ? -1 : 1));
+          if (thumbs.includes(e.target)) thumbs[index].focus();
+        });
+        let start;
+        area.addEventListener('touchstart', e => { start = e.touches[0]; }, {passive:true});
+        area.addEventListener('touchend', e => {
+          if (!start || e.touches.length) return;
+          const dx = e.changedTouches[0].clientX - start.clientX;
+          const dy = e.changedTouches[0].clientY - start.clientY;
+          if (Math.abs(dx) > Math.max(48, Math.abs(dy)*1.5)) select(index + (dx < 0 ? 1 : -1));
+          start = null;
+        }, {passive:true});
+      }
+    })();
+  </script>
   <script data-goatcounter="https://bca.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
