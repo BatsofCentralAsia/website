@@ -360,4 +360,7 @@
   <url><loc>https://batsca.org/materials/apps/weather.html</loc></url>
   <url><loc>https://batsca.org/materials/wildlife-websites.html</loc></url>
   <url><loc>https://batsca.org/materials/veterinarians.html</loc></url>
+  <url><loc>https://batsca.org/specialists/elizaveta-ignatieva.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://batsca.org/specialists/elizaveta-ignatieva.html" /><xhtml:link rel="alternate" hreflang="en" href="https://batsca.org/en/specialists/elizaveta-ignatieva.html" /><xhtml:link rel="alternate" hreflang="uz" href="https://batsca.org/uz/specialists/elizaveta-ignatieva.html" /></url>
+  <url><loc>https://batsca.org/en/specialists/elizaveta-ignatieva.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://batsca.org/specialists/elizaveta-ignatieva.html" /><xhtml:link rel="alternate" hreflang="en" href="https://batsca.org/en/specialists/elizaveta-ignatieva.html" /><xhtml:link rel="alternate" hreflang="uz" href="https://batsca.org/uz/specialists/elizaveta-ignatieva.html" /></url>
+  <url><loc>https://batsca.org/uz/specialists/elizaveta-ignatieva.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://batsca.org/specialists/elizaveta-ignatieva.html" /><xhtml:link rel="alternate" hreflang="en" href="https://batsca.org/en/specialists/elizaveta-ignatieva.html" /><xhtml:link rel="alternate" hreflang="uz" href="https://batsca.org/uz/specialists/elizaveta-ignatieva.html" /></url>
 </urlset>
