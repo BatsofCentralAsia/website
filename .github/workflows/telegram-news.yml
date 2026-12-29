@@ -2,7 +2,7 @@ name: Daily Telegram news
 
 on:
   schedule:
-    - cron: '23 3 * * *' # 08:23 Tashkent time
+    - cron: '0 8 * * *' # 13:00 Tashkent time
   workflow_dispatch:
   push:
     branches: [main]
