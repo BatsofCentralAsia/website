@@ -102,18 +102,29 @@
   var lang = doc.lang;
   var root = doc.getAttribute('data-root') || '';
   var path = doc.getAttribute('data-path') || 'index.html';
-  var t = T[lang] || T.ru;
   var automaticTitle = { ru: 'Автоматический перевод Google', en: 'Automatic Google translation', kk: 'Google автоматты аудармасы', ky: 'Google автоматтык котормосу', tg: 'Тарҷумаи худкори Google', tk: 'Google-yň awtomatik terjimesi', uz: 'Google avtomatik tarjimasi' };
 
   var base = root + (lang === 'ru' ? '' : lang + '/');
   var canonical = 'https://batsca.org/';
   var indoorsPath = 'help/indoors.html';
   var manualLangs = ['en', 'kk', 'ky', 'tg', 'tk', 'uz'];
+  var profilePath = 'specialists/elizaveta-ignatieva.html';
+
+  function supportedLanguage(code) {
+    return code === 'ru' || manualLangs.indexOf(code) !== -1;
+  }
   var onProxy = /(^|\.)translate\.goog$/.test(location.hostname);
   var proxyLang = onProxy ? new URLSearchParams(location.search).get('_x_tr_tl') : null;
+  if (!supportedLanguage(proxyLang)) proxyLang = null;
+  // The search page has its own translated interface, selected by the lang parameter.
+  var searchLang = path === 'search.html' ? new URLSearchParams(location.search).get('lang') : null;
+  if (!supportedLanguage(searchLang)) searchLang = null;
+  var currentLang = proxyLang || searchLang || (supportedLanguage(lang) ? lang : 'ru');
+  var t = T[searchLang || lang] || T.ru;
 
   function hasManualTranslation(code, page) {
-    return (page === indoorsPath || page === 'index.html') && manualLangs.indexOf(code) !== -1;
+    return ((page === indoorsPath || page === 'index.html') && manualLangs.indexOf(code) !== -1) ||
+      (page === profilePath && (code === 'en' || code === 'uz'));
   }
 
   function cleanSuffix(search, hash) {
@@ -128,6 +139,13 @@
   function pageUrl(code, page, suffix) {
     suffix = suffix || '';
     var prefix = onProxy ? canonical : root;
+    if (page === 'search.html') {
+      var query = new URLSearchParams(suffix.split('#')[0]);
+      if (code === 'ru') query.delete('lang'); else query.set('lang', code);
+      var tail = query.toString();
+      var hash = suffix.indexOf('#') === -1 ? '' : suffix.slice(suffix.indexOf('#'));
+      return prefix + page + (tail ? '?' + tail : '') + hash;
+    }
     if (code === 'ru') return prefix + page + suffix;
     if (hasManualTranslation(code, page)) return prefix + code + '/' + (page === 'index.html' ? '' : page) + suffix;
     return 'https://translate.google.com/translate?sl=ru&tl=' + encodeURIComponent(code) +
@@ -142,7 +160,7 @@
 
   var manualPage = hasManualTranslation(lang, path);
   function navUrl(page) {
-    return manualPage || proxyLang ? pageUrl(proxyLang || lang, page).replace(/&/g, '&amp;') : base + page;
+    return manualPage || proxyLang || searchLang ? pageUrl(currentLang, page).replace(/&/g, '&amp;') : base + page;
   }
 
   function siteTarget(anchor) {
@@ -152,7 +170,11 @@
     if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
     if (url.hostname !== 'batsca.org' && url.hostname !== 'www.batsca.org' &&
         url.hostname !== location.hostname && url.hostname !== 'batsca-org.translate.goog') return null;
+    // Explicit language links must not be rewritten to the current language.
+    if (anchor.hasAttribute('hreflang') || anchor.hasAttribute('lang')) return null;
     var page = url.pathname.replace(/^\//, '');
+    var parts = page.split('/');
+    if (manualLangs.indexOf(parts[0]) !== -1) page = parts.slice(1).join('/');
     if (!page || page === 'index.html' || manualLangs.some(function (code) { return page === code + '/' || page === code + '/index.html'; })) {
       return { page: 'index.html', suffix: cleanSuffix(url.search, url.hash) };
     }
@@ -185,7 +207,7 @@
       var href = pageUrl(L.code, path, suffix);
       var isManual = hasManualTranslation(L.code, path);
       langs += '<li><a href="' + href.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;') + '" hreflang="' + L.code + '" lang="' + L.code + '"' +
-        (L.code === (proxyLang || lang) ? ' aria-current="true"' : '') +
+        (L.code === currentLang ? ' aria-current="true"' : '') +
         (L.code === 'ru' || isManual ? '' : ' title="' + (automaticTitle[lang] || automaticTitle.ru) + '"') + '>' + L.code.toUpperCase() + ' · ' + L.name + '</a></li>';
     }
 
@@ -208,7 +230,7 @@
                 '<input class="search__input" type="search" name="q" maxlength="150" required aria-label="' + t.search + '" placeholder="' + t.search + '">' +
               '</form>' +
               '<details class="lang">' +
-                '<summary class="lang__current" aria-label="' + t.langs + '">' + t.language + '</summary>' +
+                '<summary class="lang__current notranslate" translate="no" aria-label="' + T[currentLang].langs + '">' + currentLang.toUpperCase() + '</summary>' +
                 '<ul class="lang__list" translate="no">' + langs + '</ul>' +
               '</details>' +
             '</div>' +
@@ -230,7 +252,7 @@
       e.preventDefault();
       var q = this.q.value.trim();
       if (!q) return;
-      var code = proxyLang || lang || 'ru';
+      var code = currentLang;
       location.assign((onProxy ? canonical : root) + 'search.html?q=' + encodeURIComponent(q) + (code !== 'ru' ? '&lang=' + encodeURIComponent(code) : ''));
     });
 
