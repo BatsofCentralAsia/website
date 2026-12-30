@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Нашли летучую мышь в Ташкенте: бесплатная помощь и контакты — BatsCA</title>
-  <meta name="description" content="Нашли летучую мышь в Ташкенте? Бесплатная помощь специалиста Елизаветы Игнатьевой, обращения днём и ночью. Что делать и куда звонить.">
+  <meta name="description" content="Что делать, если нашли летучую мышь? Бесплатная помощь специалистов в Ташкенте, круглосуточные обращения и дистанционные консультации по Узбекистану.">
   <meta name="theme-color" content="#162D39">
   <link rel="stylesheet" href="css/page.css?v=full-width-nav">
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
@@ -238,6 +238,51 @@
         overflow: visible;
       }
     }
+
+    /* Контакты и описание помощи — две самостоятельные карточки. */
+    .rescue-support {
+      max-width: 1000px; margin: 24px auto 0;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+      align-items: stretch;
+    }
+    .rescue-card {
+      min-width: 0; padding: clamp(20px, 3vw, 30px);
+      border: 1px solid var(--line); border-radius: 14px; background: var(--night-2);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .rescue-card h2 { margin: 0; font-size: clamp(1.5rem, 2.35vw, 1.9rem); }
+    .rescue-card p { margin: 0; font-size: .96rem; line-height: 1.65; }
+    .rescue-card .rescue-small { font-size: .85rem; color: var(--muted); }
+    .rescue-phone {
+      color: var(--sand); text-decoration: none; letter-spacing: .025em;
+      font-family: var(--sans); font-weight: 600; font-size: clamp(1.14rem, 2.2vw, 1.48rem);
+      align-self: flex-start; max-width: 100%; overflow-wrap: anywhere;
+    }
+    .rescue-phone:hover { text-decoration: underline; }
+    .rescue-messengers { display: flex; flex-wrap: wrap; gap: 8px; }
+    .rescue-messengers a {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 42px; padding: 8px 16px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--night); color: var(--text);
+      font-size: .87rem; font-weight: 600; text-decoration: none;
+      transition: border-color .2s, background-color .2s;
+    }
+    .rescue-messengers a:hover { border-color: var(--sand); background: var(--night-3); }
+    .rescue-project-links {
+      margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .85rem;
+    }
+    .rescue-request {
+      margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line);
+    }
+    .rescue-safety-note {
+      max-width: 1000px; margin: 18px auto 0; color: var(--muted);
+      font-size: .83rem; line-height: 1.65;
+    }
+    @media (max-width: 700px) {
+      .rescue-support { grid-template-columns: minmax(0, 1fr); }
+      .rescue-card { padding: 20px; }
+    }
   </style>
   <link rel="canonical" href="https://batsca.org/help.html">
   <script type="application/ld+json">
@@ -263,8 +308,9 @@
   "@id": "https://batsca.org/help.html#bat-rescue",
   "name": "Бесплатная помощь летучим мышам в Ташкенте",
   "serviceType": "Bat rescue and rehabilitation assistance",
+  "description": "Бесплатные выезды специалистов по рукокрылым в пределах Ташкента и бесплатные дистанционные консультации по Узбекистану, круглосуточно.",
   "provider": {
-    "@id": "https://batsca.org/specialists/elizaveta-ignatieva.html#person"
+    "@id": "https://batsca.org/#organization"
   },
   "areaServed": {
     "@type": "City",
@@ -347,20 +393,31 @@
           <span>Летучие мыши живут в доме, который собираются снести или отремонтировать</span>
         </a>
       </nav>
-      <p class="help-page__cta"><a class="gold-btn" href="help/viruses.html">Летучие мыши, вирусы и бешенство: вопросы и ответы</a></p>
-      <p class="help-page__cta"><a class="gold-btn" href="#contacts">Контакты специалистов (бесплатно, круглосуточно)</a></p>
-
-      <section class="help-contacts" id="contacts" aria-labelledby="contacts-title">
-        <h2 id="contacts-title">Контакты специалистов</h2>
-<p class="local-rescue-answer"><strong>Куда обратиться за помощью летучей мыши в Ташкенте?</strong><br>В Ташкенте можно обратиться к специалисту по рукокрылым <a href="specialists/elizaveta-ignatieva.html">Елизавете Игнатьевой</a> (Bats of Central Asia). Помощь и выезды по городу бесплатны; обращаться можно и ночью. Позвоните или напишите в Telegram, отправьте геолокацию и, если это безопасно, фотографию животного. <a href="tel:+998974795752">+998 97 479 57 52</a>.</p>
-<p class="local-rescue-safety">Не трогайте летучую мышь голыми руками, не подпускайте детей и домашних животных. При укусе, царапине, попадании слюны на повреждённую кожу или слизистые либо возможном незамеченном контакте срочно обратитесь за медицинской помощью. Рану промывайте водой с мылом 15 минут. Не выпускайте животное до консультации с медицинскими специалистами.</p>
-
-        <p>Бесплатно, круглосуточно.</p>
-        <p><a href="tel:+998974795752">+998 97 479 57 52</a> (Telegram, WhatsApp)</p>
-        <p>Если мы не ответили по телефону, вы можете получить консультацию у <a href="https://batsukraine.org/ru/contacts/">Bats Ukraine</a>.</p>
-        <p>Telegram проекта: <a href="https://t.me/bats_uz" target="_blank" rel="noopener">@bats_uz</a></p>
-		<p>Instagram проекта: <a href="https://www.instagram.com/bats.uz" target="_blank" rel="noopener">@bats.uz</a></p>
-      </section>
+      <div class="rescue-support">
+        <section class="rescue-card" id="contacts" aria-labelledby="contacts-title">
+          <h2 id="contacts-title">Контакты специалистов</h2>
+          <p class="rescue-small">Обращаться можно круглосуточно.</p>
+          <a class="rescue-phone" href="tel:+998974795752" translate="no">+998 97 479 57 52</a>
+          <div class="rescue-messengers" aria-label="Мессенджеры для обращений">
+            <a href="https://t.me/+998974795752" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <a href="https://wa.me/998974795752" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
+          <p class="rescue-small">Если не удалось связаться с нами, за консультацией также можно обратиться в <a href="https://batsukraine.org/ru/contacts/">Bats Ukraine</a>.</p>
+          <nav class="rescue-project-links" aria-label="Социальные сети проекта">
+            <a href="https://t.me/bats_uz" target="_blank" rel="noopener noreferrer">Telegram проекта</a>
+            <a href="https://www.instagram.com/bats.uz" target="_blank" rel="noopener noreferrer">Instagram проекта</a>
+          </nav>
+        </section>
+        <section class="rescue-card" aria-labelledby="rescue-title">
+          <h2 id="rescue-title">Помощь в Ташкенте</h2>
+          <p>Специалисты по рукокрылым выезжают по Ташкенту, помогают безопасно забрать найденных летучих мышей и организовать дальнейшую помощь животным.</p>
+          <p>Выезды и консультации бесплатны. Для жителей других городов Узбекистана доступны дистанционные консультации.</p>
+          <div class="rescue-request">
+            <p class="rescue-small">При обращении отправьте геолокацию и, если это безопасно и возможно, фотографию летучей мыши.</p>
+          </div>
+        </section>
+      </div>
+      <p class="rescue-safety-note">Не трогайте летучую мышь голыми руками, не подпускайте детей и домашних животных. При укусе, царапине или возможном прямом контакте срочно обратитесь к врачу; при наличии ранки промывайте её водой с мылом не менее 15 минут. <a href="help/indoors.html#touch">Подробнее о действиях после контакта.</a></p>
     </div>
   </main>
 
